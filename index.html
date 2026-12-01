@@ -2031,7 +2031,7 @@ function makeCard(win,ms){
   const mons=[...(S.monTypes||['goldfish','blank','fear']),'nian'];const sz=m=>m==='nian'?[130,110]:[96,96];const tot=mons.reduce((a,m)=>a+sz(m)[0],0)+(mons.length-1)*40;let mx=W/2-tot/2;
   for(const m of mons){const [w,h]=sz(m);c.drawImage(msprite(m),mx,1130-h,w,h);mx+=w+40}
   // discount
-  const d='現折 NT$'+discountFor(chargeScore().total).toLocaleString('en-US');pbox(px+40,1160,pw-80,140,YEL,DARK,10);fit(d,'900 #px "Noto Sans TC", sans-serif',108,pw-160);c.fillStyle=DARK;c.textBaseline='middle';c.fillText(d,W/2,1233);c.textBaseline='alphabetic';
+  const d='現折 NT$'+discountFor(chargeScore().total).toLocaleString('en-US');fit(d,'900 #px "Noto Sans TC", sans-serif',72,pw-260);const dw=c.measureText(d).width+110;pbox(W/2-dw/2,1178,dw,104,YEL,DARK,8);c.fillStyle=DARK;c.textBaseline='middle';c.fillText(d,W/2,1232);c.textBaseline='alphabetic';
   return cv2;
 }
 function buildShare(win,ms){
