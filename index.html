@@ -61,6 +61,34 @@ button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid 
 .lvbtns{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
 .lvbtns:empty{display:none}
 .card .eyebrow{font:400 clamp(11px,1.6vw,14px)/1.4 var(--dot);color:#a8dadc;margin-bottom:6px}
+#charge{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(6,10,20,.86);user-select:none;-webkit-user-select:none;touch-action:manipulation;padding:16px;box-sizing:border-box}
+#charge[hidden]{display:none}
+#charge .cbox{width:min(100%,420px);text-align:center;color:var(--paper);font-family:var(--zh);position:relative}
+#charge h2{font:700 clamp(28px,7vw,42px)/1.1 "Pixelify Sans",var(--zh);color:var(--gold);margin:0 0 6px;text-shadow:3px 3px 0 var(--line)}
+#charge .csub{font:500 14px/1.5 var(--zh);color:#cfd7ea;margin:0 0 16px}
+#cMeter{position:relative;height:26px;background:#22304f;border:3px solid var(--line);box-shadow:4px 4px 0 var(--line);margin:0 0 26px}
+#cFill{height:100%;width:0;background:linear-gradient(90deg,#4aa3ff,#9fe08a 35%,#f2c443 60%,#ff5a3c);transition:width .08s}
+#cMeter.max #cFill{box-shadow:0 0 18px 4px #ff5a3c}
+#cMeter .tick{position:absolute;top:-5px;bottom:-5px;width:2px;background:#fff}
+#cMeter .tick span{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:3px;font:700 10px/1 Silkscreen,monospace;color:#cfd7ea;white-space:nowrap}
+#cTier{font:700 16px/1.4 var(--zh);color:var(--gold);min-height:22px;margin:0 0 6px}
+#cTime{font:700 44px/1 Silkscreen,monospace;color:#ff8a80;min-height:44px}
+#cBtn{width:min(56vw,210px);height:min(56vw,210px);border-radius:50%;border:6px solid var(--line);background:radial-gradient(circle at 40% 35%,#ffe08a,#f2c443 45%,#e0483e);font:700 34px/1 "Pixelify Sans",var(--zh);color:#17203a;box-shadow:0 8px 0 var(--line);cursor:pointer;margin:12px auto;display:block;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#cBtn.hit{transform:translateY(5px) scale(.96);box-shadow:0 3px 0 var(--line)}
+#cBtn:disabled{filter:saturate(.4) brightness(.8);cursor:default}
+#cCount{font:700 20px/1 Silkscreen,var(--zh);color:#fff}
+.cpop{position:fixed;pointer-events:none;font:700 20px Silkscreen,monospace;color:var(--gold);text-shadow:2px 2px 0 var(--line);animation:cpop .6s ease-out forwards;z-index:61}
+@keyframes cpop{to{transform:translateY(-56px);opacity:0}}
+#final10{position:fixed;inset:0;pointer-events:none;z-index:40;display:flex;align-items:center;justify-content:center}
+#final10[hidden]{display:none}
+#final10{animation:f10 1s infinite}
+@keyframes f10{0%{box-shadow:inset 0 0 70px 24px rgba(224,72,62,.6)}100%{box-shadow:inset 0 0 20px 4px rgba(224,72,62,.08)}}
+#f10n{font:700 min(40vw,220px)/1 Silkscreen,monospace;color:rgba(255,90,60,.3);animation:f10n 1s infinite}
+@keyframes f10n{0%{transform:scale(1.25);opacity:1}100%{transform:scale(.9);opacity:.45}}
+.timer.final{color:#ff5a3c;animation:shake .25s infinite;font-size:clamp(26px,5vw,44px)}
+#chBanner{background:#3a1f2a;border:3px solid #ff5a3c;box-shadow:4px 4px 0 var(--line);padding:10px 12px;margin:10px 0;font:700 15px/1.5 var(--zh);color:#ffd1c4}
+#chBanner[hidden],#chResult[hidden]{display:none}
+#chResult{font:700 15px/1.5 var(--zh);color:#ffd1c4;margin:0 0 12px}
 .share{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;margin-bottom:14px}
 .share img{width:min(100%,260px);height:auto;border:3px solid var(--line);box-shadow:4px 4px 0 var(--line);image-rendering:auto;background:#111a2e}
 .share .sbtns{display:flex;flex-direction:column;gap:10px;flex:1;min-width:180px}
@@ -241,11 +269,13 @@ button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid 
       <div>
         <h1>Zombie Speak Run</h1>
         <p class="sub">今年，開口把年獸打回去！</p>
+        <div id="chBanner" hidden></div>
         <ul class="rules">
           <li><b>抽角色：</b>9 種角色，街景和題目都不一樣。</li>
           <li><b>2 分鐘、3 個時段：</b>夜晚打倒年獸就通關。</li>
           <li><b>碰到怪獸才答題：</b>30 秒內完成，超時扣 1 顆心（共 3 顆）。卡住可以按「求救」看答案（3 次）。</li>
-          <li><b>目標：</b>打倒怪獸、跟 3 個人聊天、在房子裡找 3 張優惠條（集滿送折扣）。</li>
+          <li><b>目標：</b>打倒怪獸、跟 3 個人聊天、加速集氣（集氣越高折扣越高，最高現折 1200 元）。</li>
+          <li><b>加速集氣：</b>每 30 秒跳出一次，5 秒內狂按按鈕，集氣條會一直累積。</li>
           <li><b>路人、攤位、房子：</b>走近就會用英文跟你聊天，每間房子都藏著小彩蛋。</li>
           <li><b>Speak HQ：</b>回血、複習錯題。</li>
         </ul>
@@ -300,6 +330,9 @@ button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid 
     </div>
   </div>
 
+  <div id="charge" hidden role="dialog" aria-label="加速集氣"><div class="cbox"><h2>⚡ 加速集氣！</h2><p class="csub" id="cSub"></p><div id="cMeter"><div id="cFill"></div></div><div id="cTier"></div><div id="cTime">3</div><button id="cBtn" type="button" disabled>預備</button><div id="cCount">這次 0 下</div></div></div>
+  <div id="final10" hidden><span id="f10n">10</span></div>
+
   <!-- END -->
   <section class="screen px" id="end" hidden>
     <div class="col">
@@ -308,7 +341,8 @@ button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid 
         <p class="sub" id="endSub"></p>
         <div class="stats" id="endStats"></div>
         <div class="epi" id="epi"></div>
-        <div class="share" id="share"><img id="shareImg" alt="Your shareable result card"><div class="sbtns"><button class="btn go" id="dlCard">下載圖卡</button><button class="btn ghost" id="copyText">複製分享文字</button><textarea id="shareText" readonly aria-label="Share text"></textarea><p id="shareNote">圖卡可以直接貼到 Threads、IG 限動。</p></div></div>
+        <p id="chResult" hidden></p>
+        <div class="share" id="share"><img id="shareImg" alt="Your shareable result card"><div class="sbtns"><button class="btn go" id="shareCh">分享挑戰給朋友</button><button class="btn ghost" id="dlCard">下載圖卡</button><button class="btn ghost" id="copyText">複製分享文字</button><textarea id="shareText" readonly aria-label="Share text"></textarea><p id="shareNote">圖卡可以直接貼到 Threads、IG 限動。</p></div></div>
         <div class="form"><button class="btn go" id="againBtn">重新抽角色</button><button class="btn ghost" id="homeBtn">回首頁</button></div>
       </div>
     </div>
@@ -328,6 +362,39 @@ button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid 
 (()=>{
 const $=s=>document.querySelector(s);
 const TOTAL=120000, TS=16, MAXL=3;
+/* ---------- 加速集氣 (charge) ----------
+   每 30 秒跳一次（第 20/50/80/110 秒），每次 5 秒連按，累積。
+   折扣門檻（總集氣下數 → 現折）：大多數人約 100–179 下 → 1000 元。 */
+const CHARGE_AT=[20000,50000,80000,110000],CHARGE_MS=5000,CHARGE_MAX=210,HOUSE_BONUS=10;
+const TIERS=[[0,800],[70,900],[100,1000],[180,1100],[210,1200]];
+const SITE='https://ginger-cc-chen.github.io/zombie-speak-run/';
+const CH=(()=>{try{const q=new URLSearchParams(location.search);const c=parseInt(q.get('c'),10);if(!(c>0&&c<1000))return null;return{c,r:q.get('r')||'',n:(q.get('n')||'').trim().slice(0,12)||'朋友'}}catch{return null}})();
+function discountFor(n){let d=TIERS[0][1];for(const [t,v] of TIERS)if(n>=t)d=v;return d}
+function chargeRaw(){return S?(S.cTaps||0)+(S.cBonus||0):0}
+function chargeScore(){const b=S.cBursts||0,avg=b?S.cTaps/b:0,fill=b&&b<CHARGE_AT.length?Math.round(avg*(CHARGE_AT.length-b)):0;return{raw:chargeRaw(),fill,total:chargeRaw()+fill}}
+let actx=null;function beep(f,d){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();const o=actx.createOscillator(),g=actx.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.05,actx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+d);o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+d)}catch{}}
+let chargeTap=()=>{};
+function paintCharge(){const raw=chargeRaw(),m=document.getElementById('cMeter'),fl=document.getElementById('cFill'),frac=Math.min(1,raw/CHARGE_MAX);
+  fl.style.width=(frac*100)+'%';fl.style.backgroundSize=(frac>0?100/frac:100)+'% 100%';m.classList.toggle('max',raw>=CHARGE_MAX);
+  if(!m.dataset.ticks){m.dataset.ticks=1;for(const [t,v] of TIERS.slice(1,-1)){const k=document.createElement('i');k.className='tick';k.style.left=(t/CHARGE_MAX*100)+'%';const sp=document.createElement('span');sp.textContent='$'+v;k.append(sp);m.append(k)}}
+  const nx=TIERS.find(t=>t[0]>raw);document.getElementById('cTier').textContent='目前可折 NT$'+discountFor(raw)+(nx?'・再 '+(nx[0]-raw)+' 下 → NT$'+nx[1]:'・已達最高！');}
+function openCharge(final,cb){
+  S.cOn=true;if(typeof dict!=='undefined'&&dict&&dict.active())dict.stop().catch(()=>{});if(S.keys)S.keys.clear();
+  const t0=performance.now(),ov=document.getElementById('charge'),btn=document.getElementById('cBtn'),$t=document.getElementById('cTime'),$c=document.getElementById('cCount');
+  document.getElementById('cSub').textContent=final?'結算前最後一次！5 秒內狂按，決定你的折扣':'第 '+(S.cBursts+1)+'/'+CHARGE_AT.length+' 次・5 秒內狂按，集氣條會一直累積';
+  ov.hidden=false;let taps=0,phase='ready',stamps=[];btn.disabled=true;btn.textContent='預備';$c.textContent='這次 0 下';paintCharge();
+  let n=3;$t.textContent=n;beep(520,.08);
+  const cd=setInterval(()=>{n--;if(n>0){$t.textContent=n;beep(520,.08)}else{clearInterval(cd);go()}},700);
+  function go(){phase='go';btn.disabled=false;btn.textContent='按！';beep(880,.15);const endT=performance.now()+CHARGE_MS;
+    const tk=setInterval(()=>{const r=endT-performance.now();$t.textContent=(Math.max(0,r)/1000).toFixed(1);if(r<=0){clearInterval(tk);finish()}},50)}
+  chargeTap=e=>{if(phase!=='go')return;const now=performance.now();stamps=stamps.filter(s=>now-s<1000);if(stamps.length>=15||(stamps.length&&now-stamps[stamps.length-1]<30))return;stamps.push(now);
+    taps++;S.cTaps++;$c.textContent='這次 '+taps+' 下';paintCharge();renderGoals();btn.classList.add('hit');setTimeout(()=>btn.classList.remove('hit'),50);
+    beep(300+Math.min(chargeRaw(),CHARGE_MAX)*3,.03);try{navigator.vibrate&&navigator.vibrate(8)}catch{}
+    const r=btn.getBoundingClientRect(),pp=document.createElement('div');pp.className='cpop';pp.textContent='+1';pp.style.left=((e&&e.clientX)||r.left+r.width/2)-10+'px';pp.style.top=((e&&e.clientY)||r.top+r.height/3)-20+'px';document.body.append(pp);setTimeout(()=>pp.remove(),600)};
+  btn.onpointerdown=e=>{e.preventDefault();chargeTap(e)};
+  function finish(){phase='done';btn.disabled=true;S.cBursts++;btn.textContent=taps+' 下！';$t.textContent='';beep(1200,.2);
+    setTimeout(()=>{ov.hidden=true;S.cOn=false;chargeTap=()=>{};const paused=performance.now()-t0;if(S.freezeUntil>t0)S.freezeUntil+=paused;last=performance.now();renderGoals();toast('集氣 +'+taps+'！目前可折 NT$'+discountFor(chargeRaw()),2000);if(cb)cb()},1300)}
+}
 
 /* ---------- monsters (from the Team Speak 打年獸 design) ---------- */
 const MPAL={k:'#1a1423',w:'#f4f1de',r:'#e63946',R:'#9d0208',o:'#f4a261',O:'#e76f51',y:'#ffd166',g:'#2a9d8f',G:'#8ac926',b:'#457b9d',B:'#1d3557',p:'#9d4edd',P:'#5a189a',s:'#f1c9a5',n:'#8d5524',d:'#8d99ae',D:'#4a4e69',l:'#a8dadc'};
@@ -987,8 +1054,8 @@ function drawFood(){$('#foodPill').textContent='攤位 '+S.foods.size+'/'+(STALL
 function renderGoals(){if(!S)return;const el=$('#goals');el.innerHTML='';
   const h=document.createElement('div');h.className='gh';h.textContent='目標';el.append(h);
   const total=LEVELS.reduce((a,l)=>a+(l.boss?MONS.nian.hp:l.list.length),0);
-  const items=[['怪獸＋年獸',Math.min(S.goalKills||0,total),total,'白天、黃昏的怪獸和夜晚的年獸，全部加起來'],['聊天',Math.min(S.chats,3),3,'跟 3 個人用英文聊天（含房子裡的人）'],['優惠條',Math.min(S.coupons.size,3),3,'在房子裡找到 3 張優惠條']];
-  for(const [t,n,m,full] of items){const d=document.createElement('div');d.className='goal'+(n>=m?' done':'');d.title=full;const gt=document.createElement('div');gt.className='gt';const sp=document.createElement('span');sp.textContent=(n>=m?'✓ ':'')+t;const bb=document.createElement('b');bb.textContent=n+'/'+m;gt.append(sp,bb);
+  const items=[['怪獸＋年獸',Math.min(S.goalKills||0,total),total,'白天、黃昏的怪獸和夜晚的年獸，全部加起來'],['聊天',Math.min(S.chats,3),3,'跟 3 個人用英文聊天（含房子裡的人）'],['集氣',Math.min(chargeRaw(),CHARGE_MAX),CHARGE_MAX,'每 30 秒跳出一次加速集氣，集氣越高折扣越高','NT$'+discountFor(chargeRaw())]];
+  for(const [t,n,m,full,lab] of items){const d=document.createElement('div');d.className='goal'+(n>=m?' done':'');d.title=full;const gt=document.createElement('div');gt.className='gt';const sp=document.createElement('span');sp.textContent=(n>=m?'✓ ':'')+t;const bb=document.createElement('b');bb.textContent=lab||n+'/'+m;gt.append(sp,bb);
     const gb=document.createElement('div');gb.className='gb';const i=document.createElement('i');i.style.width=Math.round(n/m*100)+'%';gb.append(i);d.append(gt,gb);el.append(d)}}
 function drawGoal(){renderGoals();const g=$('#goalPill');
   if(cur().boss){const b=S.boss;const hp=b?Math.max(0,b.hp):MONS.nian.hp;g.textContent='年獸 '+'■'.repeat(hp)+'□'.repeat(MONS.nian.hp-hp)}
@@ -1312,7 +1379,7 @@ function drawCat(c,now){const x=Math.round(c.x-camx),y=Math.round(c.y-camy),w=Ma
 
 
 /* ---------- enterable buildings + hidden coupon quest ---------- */
-const PROMO={title:'Speak 最高現折 1000 元'};
+const PROMO={title:'Speak 最高現折 1200 元'};
 function catOf(l){l=(l||'').toUpperCase();if(/SUSHI|ROOFTOP|TEA HOUSE|NOODLES|BAKERY|COFFEE|BISTRO|CAFE|RAMEN|BREAKFAST|COOKING|FOOD/.test(l))return'food';if(/MART|MARKET|TOY|PET|PRINT|BOOKS|DUTY|WATCH|CAR|FLOWERS|CAMERA|MERCH|RECORDS|GUITARS|PHOTO/.test(l))return'shop';if(/HOME|DORM|APARTMENT|HOTEL|CAMP/.test(l))return'home';return'work'}
 const GREET={food:'Welcome! Table for one?',shop:'Hi! Looking for anything special?',home:'Oh, hi! Come on in.',work:'Hello! How can I help you today?'};
 /* ---------- interiors: one room recipe per building type ---------- */
@@ -1491,16 +1558,16 @@ function houseTalk(){
   const bi=S.house.bi,b=BUILDINGS[bi],cat=catOf(b.label),has=S.coupons.has(bi),n=S.coupons.size;
   S.talk={kind:'resident',res:true};
   const parts=['「',{en:LABEL_GREET[(b.label||'').toUpperCase()]||GREET[cat]},'」 '];
-  if(!has)parts.push('他靠過來小聲說：「看到牆邊那台金色機器嗎？按下去就能累積一張優惠條，集滿三張會有神秘優惠喔。」');
-  else parts.push('（這裡的優惠條你已經領過了。）');
-  dlg(S.house.npc.title,parts,[{label:S.house.npc.done?'已經聊過了':'用英文聊聊',disabled:S.house.npc.done,on:()=>{closeTalk();openFolk(S.house.npc)}},{label:has?'優惠條已領取':'按下優惠機（'+n+'/3）',cls:'main',disabled:has,on:collectCoupon},{label:'離開',on:closeTalk}]);
+  if(!has)parts.push('他靠過來小聲說：「看到牆邊那台金色機器嗎？按下去可以偷偷集氣 +'+HOUSE_BONUS+'，折扣會更高喔。」');
+  else parts.push('（這裡的集氣機你已經按過了。）');
+  dlg(S.house.npc.title,parts,[{label:S.house.npc.done?'已經聊過了':'用英文聊聊',disabled:S.house.npc.done,on:()=>{closeTalk();openFolk(S.house.npc)}},{label:has?'已經集氣過了':'按下集氣機（+'+HOUSE_BONUS+'）',cls:'main',disabled:has,on:collectCoupon},{label:'離開',on:closeTalk}]);
 }
 function collectCoupon(){
   if(!S.house)return;const bi=S.house.bi;
-  if(S.coupons.has(bi)){toast('這裡的優惠條已經領過了');return}
-  S.coupons.add(bi);const n=S.coupons.size;$('#couponPill').hidden=false;$('#couponPill').textContent='優惠條 '+Math.min(n,3)+'/3';renderGoals();
+  if(S.coupons.has(bi)){toast('這裡的集氣機已經按過了');return}
+  S.coupons.add(bi);S.cBonus+=HOUSE_BONUS;renderGoals();
   heartBurst(S.house.mach.x,S.house.mach.y-14,8,'#f2c443');
-  if(n===3){toast('神秘優惠解鎖了！結果頁就能領',3000)}else if(n<3)toast('累積一張優惠條！('+n+'/3)');
+  toast('偷偷集氣 +'+HOUSE_BONUS+'！目前可折 NT$'+discountFor(chargeRaw()),2200);
   if(S.talk&&S.talk.res)houseTalk();
 }
 
@@ -1515,7 +1582,7 @@ let rafId=0,last=0;
 async function start(name){
   try{await Promise.race([Promise.all([document.fonts.load('600 8px "Pixelify Sans"'),document.fonts.load('700 8px Silkscreen')]),new Promise(r=>setTimeout(r,1800))])}catch{}
   if(!STREET.bg)buildStreetBg();
-  S=newState(name);store.set('zsr_name',name);G=STREET;makeFolk();resetCrew();buildRoomBg();
+  S=newState(name);Object.assign(S,{cTaps:0,cBursts:0,cIdx:0,cBonus:0,cOn:false,lastSec:0});$('#final10').hidden=true;$('#charge').hidden=true;store.set('zsr_name',name);G=STREET;makeFolk();resetCrew();buildRoomBg();
   $('#battle').hidden=true;$('#stage').classList.remove('battling');$('#lvCard').hidden=true;
   drawHearts();drawFood();$('#couponPill').hidden=true;$('#hintline').textContent='';$('#dlg').hidden=true;$('#ctrlHint').hidden=false;setHQBtn();
   show('game');rebirthCard();cancelAnimationFrame(rafId);last=performance.now();rafId=requestAnimationFrame(loop);
@@ -1575,6 +1642,7 @@ function leaveHQ(silent){
 /* ---------- input ---------- */
 const KEYMAP={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0],W:[0,-1],S:[0,1],A:[-1,0],D:[1,0]};
 addEventListener('keydown',e=>{
+  if(S&&S.cOn){if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();chargeTap(null)}return}
   if(!S||!S.running||$('#game').hidden)return;
   if(e.target.tagName==='INPUT')return;
   if(e.key==='Escape'&&S.talk){closeTalk();return}
@@ -1607,6 +1675,7 @@ $('#hqBtn').onclick=()=>{if(!S||!S.running||S.transition)return;if(S.battle){ope
 function update(dt,now){
   const frozen=now<S.freezeUntil;
   if(S.started&&!frozen)S.elapsed+=dt;
+  if(S.cIdx<CHARGE_AT.length&&S.elapsed>=CHARGE_AT[S.cIdx]&&!S.transition&&S.running){S.cIdx++;openCharge(false);return}
   if(S.inv>0)S.inv-=dt;
   const p=S.p;p.moving=false;
   if(S.battle&&!S.transition){if(!frozen)S.battle.t-=dt;drawBattle();if(S.battle.t<=0)battleFail()}
@@ -1657,6 +1726,7 @@ function update(dt,now){
   for(const pt of S.parts){pt.x+=pt.vx*dt/1000;pt.y+=pt.vy*dt/1000;pt.life-=dt}
   S.parts=S.parts.filter(pt=>pt.life>0);
   const rem=TOTAL-S.elapsed,tm=$('#timer');tm.textContent=fmt(rem);tm.classList.toggle('low',rem<30000&&!frozen);tm.classList.toggle('frozen',frozen);
+  {const f=rem<=10000&&rem>0&&S.running,fe=$('#final10');if(f===fe.hidden){fe.hidden=!f;if(f)toast('最後 10 秒！衝刺！',1500)}tm.classList.toggle('final',f);if(f){const sec=Math.ceil(rem/1000);if(sec!==S.lastSec){S.lastSec=sec;$('#f10n').textContent=sec;beep(sec<=3?990:660,.08)}}}
   if(rem<=0&&S.running)end(false,'time');
 }
 function drawSpr(spr,e,now,blink,w=10,h=14){
@@ -1789,12 +1859,18 @@ function drawHQScreens(now){
 }
 function loop(t){
   if(!S||!S.running)return;
+  if(S.cOn){last=t;rafId=requestAnimationFrame(loop);return}
   const dt=Math.min(100,t-last);last=t;update(dt,t);if(S.running)render(t);rafId=requestAnimationFrame(loop);
 }
 
 /* ---------- end ---------- */
 function end(win,reason){
   if(!S.running)return;S.running=false;if(S.battle)endBattle();if(S.talk)closeTalk();if(dict&&dict.active())dict.stop().catch(()=>{});
+  $('#final10').hidden=true;$('#timer').classList.remove('final');
+  if(!S.cBursts){openCharge(true,()=>endScreen(win,reason));return}
+  endScreen(win,reason);
+}
+function endScreen(win,reason){
   const ms=S.elapsed;
   $('#endTitle').textContent=win?'Nian Down!':reason==='time'?"Time's up!":'Caught!';
   {const v=verdict(win);$('#endSub').textContent='';const tag=document.createElement('b');tag.textContent=v.label+'｜';tag.style.color=['#9fe08a','#f2c443','#a8dadc'][v.lv];$('#endSub').append(tag,v.txt)}
@@ -1807,6 +1883,8 @@ function end(win,reason){
   if(win){P1.append('一年後，你'+S.future+'開口說：');const q=document.createElement('span');q.className='en';q.textContent=' "'+cl.line+'" ';P1.append(q)}
   else P1.textContent='這局你'+said+'。一年後'+S.future+'，你會更敢開口。';
   ep.append(P1);
+  const cr=$('#chResult');cr.hidden=true;
+  if(CH){const me=chargeScore().total;cr.hidden=false;cr.textContent=me>CH.c?'🏆 你集氣 '+me+' 下，贏過 '+CH.n+' 的 '+CH.c+' 下！快把挑戰丟回去':me===CH.c?'🤝 你跟 '+CH.n+' 一樣集氣 '+me+' 下，平手！':'😤 你集氣 '+me+' 下，再 '+(CH.c-me)+' 下就贏 '+CH.n+' 了，再玩一次？'}
   show('end');buildShare(win,ms);renderLead(win);
 }
 $('#againBtn').onclick=()=>start(S.name);
@@ -1822,7 +1900,7 @@ $('#startForm').addEventListener('submit',e=>{e.preventDefault();const n=$('#nam
 
 /* ---------- shareable result card ---------- */
 let cardBlob=null,cardUrl=null,downloadsApi=null;
-use('downloads').then(d=>{downloadsApi=d;if(!d){$('#dlCard').hidden=true;$('#shareNote').textContent='這裡不能直接下載，請長按（或右鍵）圖卡另存。'}});
+use('downloads').then(d=>{downloadsApi=d;if(!d&&!window.claude){$('#shareNote').textContent='圖卡可以直接貼到 Threads、IG 限動。';return}if(!d){$('#dlCard').hidden=true;$('#shareNote').textContent='這裡不能直接下載，請長按（或右鍵）圖卡另存。'}});
 function wrapText(c,text,x,y,maxW,lh){let line='',yy=y;for(const ch of [...text]){const t=line+ch;if(c.measureText(t).width>maxW&&line){c.fillText(line,x,yy);line=ch;yy+=lh}else line=t}if(line)c.fillText(line,x,yy);return yy+lh}
 const VERDICT={
  engineer:['閣下英文了得，分紅有理！','英文穩穩進帳，後勢看漲！','今日敢開口，明日有紅利！'],
@@ -1835,7 +1913,7 @@ const VERDICT={
  overtime:['你一開口，老闆準時放你走！','英文漸入佳境，加班費有望！','今天敢開口，明天準時下班！'],
  retiree:['叔叔一開口，全團有靠山！','問路問得好，旅伴都說讚！','有膽開口問，叔叔前途無量！']};
 /* 全部通關 = 英文很好；目標完成一半以上 = 英文中等；其餘 = 英文普通 */
-function verdict(win){const tot=LEVELS.reduce((a,l)=>a+(l.boss?MONS.nian.hp:l.list.length),0),done=Math.min(S.goalKills||0,tot)/tot*3+Math.min(S.chats,3)+Math.min(S.coupons.size,3);const lv=win?0:done>=4.5?1:2;
+function verdict(win){const tot=LEVELS.reduce((a,l)=>a+(l.boss?MONS.nian.hp:l.list.length),0),done=Math.min(S.goalKills||0,tot)/tot*3+Math.min(S.chats,3)+Math.min(3,chargeScore().total/140*3);const lv=win?0:done>=4.5?1:2;
   return{lv,label:['英文很好','英文中等','英文普通'][lv],txt:(VERDICT[S.cls]||VERDICT.office)[lv]}}
 function cardTitle(win){return verdict(win).txt}
 function _oldTitle(win){if(win&&S.kills&&S.voiceKills>=S.kills)return'金麥克風';if(S.foods.size>=6)return'夜市美食家';if(S.chats>=8)return'夜市社交王';if(win&&S.bitten===0)return'毫髮無傷';return win?'年獸剋星':'明年再戰'}
@@ -1856,7 +1934,7 @@ function makeCard(win,ms){
   // title badge
   const t=cardTitle(win);c.font='700 40px "Noto Sans TC", sans-serif';const tw=Math.min(W-120,c.measureText(t).width+80);c.fillStyle=['#7bc24f','#f2c443','#a8dadc'][verdict(win).lv];c.fillRect(W/2-tw/2,y,tw,64);c.fillStyle='#17203a';c.fillText(t,W/2,y+47);y+=96;
   // stats
-  const stats=[[win?fmtRun(ms):'—','通關時間'],[S.kills+'','打倒怪獸'],S.voiceAll?[S.voiceAll+'','開口說英文']:[S.okAll+'','答對題數'],[S.foods.size+'/6','逛過攤位']];
+  const stats=[[win?fmtRun(ms):'—','通關時間'],[S.kills+'','打倒怪獸'],S.voiceAll?[S.voiceAll+'','開口說英文']:[S.okAll+'','答對題數'],[chargeScore().total+'','集氣']];
   const cw=(W-200)/4;stats.forEach(([v,l],i)=>{const x=100+cw*i+cw/2;c.fillStyle='#ffffff';c.font='700 58px Silkscreen, monospace';c.fillText(v,x,y+40);c.fillStyle='#9aa6c4';c.font='400 26px DotGothic16, "Noto Sans TC", sans-serif';c.fillText(l,x,y+82)});y+=122;
   // one year later
   c.fillStyle='#22304f';c.fillRect(100,y,W-200,196);c.fillStyle='#f2c443';c.font='400 30px DotGothic16, "Noto Sans TC", sans-serif';c.textAlign='left';c.fillText('一年後的我',130,y+46);
@@ -1865,7 +1943,7 @@ function makeCard(win,ms){
   y+=244;c.textAlign='center';
   // monster parade
   const mons=['goldfish','blank','fear','nian'];let mx=W/2-((3*80+120)+3*28)/2;for(const m of mons){const s=msprite(m),w=m==='nian'?120:80,hh=m==='nian'?100:80;c.drawImage(s,mx,H-170-hh,w,hh);mx+=w+28}
-  c.fillStyle='#9aa6c4';c.font='400 26px DotGothic16, "Noto Sans TC", sans-serif';c.fillText((S.name||'Player')+' · 你會抽到哪個角色？',W/2,H-96);
+  c.fillStyle='#9aa6c4';c.font='400 26px DotGothic16, "Noto Sans TC", sans-serif';c.fillStyle='#ffd1c4';c.font='700 34px "Noto Sans TC", sans-serif';c.fillText('集氣 '+chargeScore().total+' 下・現折 NT$'+discountFor(chargeScore().total)+'，你能贏我嗎？',W/2,H-112);c.fillStyle='#9aa6c4';c.font='400 24px Silkscreen, monospace';c.fillText(SITE.replace('https://','').replace(/\/$/,''),W/2,H-70);
   return cv2;
 }
 function buildShare(win,ms){
@@ -1873,10 +1951,13 @@ function buildShare(win,ms){
   if(cardUrl)URL.revokeObjectURL(cardUrl);cardBlob=null;
   cv2.toBlob(b=>{if(!b)return;cardBlob=b;cardUrl=URL.createObjectURL(b);$('#shareImg').src=cardUrl},'image/png');
   const cl=CLASSES[S.cls];
-  $('#shareText').value='我在 Zombie Speak Run 抽到【'+cl.name+'】，'+(win?'打倒了年獸！':'被年獸打敗了！')+(S.voiceAll?'說了 '+S.voiceAll+' 句英文':'答對 '+S.okAll+' 題')+'，結果是：「'+cardTitle(win)+'」你會抽到哪個角色？';
+  const sc=chargeScore().total;
+  S.shareMsg='我在 Zombie Speak Run 抽到【'+cl.name+'】，集氣 '+sc+' 下拿到現折 NT$'+discountFor(sc)+'！結果是：「'+cardTitle(win)+'」'+(CH&&sc>CH.c?'（還贏了 '+CH.n+'）':'')+'你能贏我嗎？';
+  $('#shareText').value=S.shareMsg+' 👉 '+challengeUrl();
 }
 $('#dlCard').onclick=()=>{
-  if(!downloadsApi||!cardBlob){toast('圖卡還在產生，再按一次');return}
+  if(!cardBlob){toast('圖卡還在產生，再按一次');return}
+  if(!downloadsApi){const a=document.createElement('a');a.href=cardUrl;a.download='zombie-speak-run-'+S.cls+'.png';document.body.append(a);a.click();a.remove();$('#shareNote').textContent='已存好圖卡。';return}
   downloadsApi.save({filename:'zombie-speak-run-'+S.cls+'.png',data:cardBlob}).then(()=>{$('#shareNote').textContent='已存好圖卡。'}).catch(e=>{const c=e&&e.code;
     if(c==='declined')return;if(c==='rate_limited'){$('#shareNote').textContent='請稍等一下再按一次。';return}
     $('#dlCard').hidden=true;$('#shareNote').textContent='這裡不能直接下載，請長按（或右鍵）圖卡另存。'});
@@ -1886,17 +1967,25 @@ $('#copyText').onclick=()=>{const ta=$('#shareText');
   catch{ta.focus();ta.select()}};
 
 /* ---------- discount form (Google Form) ----------
-   FORM_URL: paste the form link. For a pre-filled link, fill the role field with ROLE and the coupon field with COUPONS. */
+   FORM_URL: paste the form link. For a pre-filled link, fill the role field with ROLE and the discount field with DISCOUNT (NT$ amount). */
 const FORM_URL='';
 function renderLead(win){
-  const n=S.coupons.size,cl=CLASSES[S.cls];
-  $('#leadTitle').textContent=n>=3?PROMO.title:'Speak 專屬折扣';
-  $('#leadTxt').textContent=n>=3?'你集滿 3 張優惠條！填表留下 email，我們把最高 1000 元的折扣寄給你。':'填表留下 email，我們會把 Speak 折扣寄給你。'+(n?'（優惠條 '+n+'/3，集滿 3 張可解鎖最高現折 1000 元）':'（小提示：房子裡藏著優惠條）');
+  const cs=chargeScore(),d=discountFor(cs.total),n=d,cl=CLASSES[S.cls];
+  $('#leadTitle').textContent='Speak 現折 NT$'+d;
+  $('#leadTxt').textContent='你總共集氣 '+cs.total+' 下'+(cs.fill?'（提早結束，剩下的集氣用你的平均補上 '+cs.fill+' 下）':'')+'，解鎖現折 NT$'+d+'！填表留下 email，我們把折扣寄給你。'
   const a=$('#leadBtn'),note=$('#leadNote');
   if(!/^https:\/\//.test(FORM_URL)){a.removeAttribute('href');a.setAttribute('aria-disabled','true');note.textContent='表單準備中，請截圖這個畫面保留紀錄。';return}
-  a.href=FORM_URL.replace('ROLE',encodeURIComponent(cl.name)).replace('COUPONS',String(n));a.removeAttribute('aria-disabled');
-  note.textContent='會開一個新分頁，留下 email 我們就把折扣寄給你。'+(n>=3&&!FORM_URL.includes('COUPONS')?'表單裡請勾選「集滿 3 張」。':'');
+  a.href=FORM_URL.replace('ROLE',encodeURIComponent(cl.name)).replace('COUPONS',String(d)).replace('DISCOUNT',String(d));a.removeAttribute('aria-disabled');
+  note.textContent='會開一個新分頁，留下 email 我們就把折扣寄給你。'
 }
+
+$('#shareCh').onclick=async()=>{const url=challengeUrl(),msg=S.shareMsg||$('#shareText').value;
+  if(navigator.share){try{const data={text:msg,url};if(cardBlob){const f=[new File([cardBlob],'zombie-speak-run.png',{type:'image/png'})];if(navigator.canShare&&navigator.canShare({files:f}))data.files=f}await navigator.share(data);return}catch(e){if(e&&e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(msg+' 👉 '+url);$('#shareNote').textContent='已複製挑戰文字和連結，貼給朋友吧！'}catch{const ta=$('#shareText');ta.focus();ta.select();$('#shareNote').textContent='已選取挑戰文字，按複製貼給朋友。'}};
+
+/* ---------- challenge link ---------- */
+function challengeUrl(){const q=new URLSearchParams({c:String(chargeScore().total),r:S.cls,n:(S.name||'').slice(0,12)});return SITE+'?'+q}
+if(CH){const b=$('#chBanner');b.hidden=false;b.textContent='🔥 '+CH.n+(CH.r&&CLASSES[CH.r]?'（'+CLASSES[CH.r].name+'）':'')+' 集氣 '+CH.c+' 下、拿到現折 NT$'+discountFor(CH.c)+'，你能贏嗎？'}
 
 /* ---------- role list on title ---------- */
 (function(){const ul=$('#roleList');for(const k of Object.keys(CLASSES)){const li=document.createElement('li');const c=msprite(k),cn=document.createElement('canvas');cn.width=32;cn.height=32;const x=cn.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(c,0,0,32,32);const sp=document.createElement('span');sp.textContent=CLASSES[k].name;li.append(cn,sp);ul.append(li)}})();
