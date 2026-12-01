@@ -65,40 +65,57 @@ button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid 
 #charge[hidden]{display:none}
 #charge::before{content:"";position:absolute;inset:-60%;background:repeating-conic-gradient(rgba(242,196,67,.08) 0 9deg,transparent 9deg 18deg);animation:crot 16s linear infinite;pointer-events:none}
 @keyframes crot{to{transform:rotate(1turn)}}
-#charge .cbox{position:relative;width:min(100%,380px);text-align:center;color:#fff;font-family:var(--zh);background:linear-gradient(180deg,#202a52,#2d1a4a);border:3px solid var(--gold);border-radius:20px;padding:14px 18px 16px;box-sizing:border-box;box-shadow:0 0 0 4px var(--line),0 0 48px rgba(242,196,67,.35);animation:cin .4s cubic-bezier(.2,1.5,.4,1)}
-@keyframes cin{from{transform:scale(.6);opacity:0}}
-#charge .ctop{display:flex;align-items:center;justify-content:space-between;gap:8px}
-#charge h2{margin:0;font:700 clamp(24px,6.5vw,32px)/1.15 "Pixelify Sans",var(--zh);background:linear-gradient(180deg,#fff6c4,#f2c443 55%,#ff8a3c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(2px 2px 0 var(--line))}
-#charge .cbadge{min-width:46px;font:700 11px/1 Silkscreen,var(--zh);color:#17203a;background:#a8dadc;border-radius:99px;padding:5px 8px;white-space:nowrap}
+#charge .cbox{position:relative;width:min(100%,360px);text-align:center;font-family:var(--zh);color:#3a2a22;background:linear-gradient(180deg,#f3ead6,#e8dcc0);border-radius:26px 26px 26px 60px;padding:14px 16px 14px;box-sizing:border-box;box-shadow:inset 0 3px 0 #fffaf0,inset 0 -5px 0 #cdbd9a,0 0 0 3px #3a2a22,0 18px 40px rgba(0,0,0,.5);animation:cin .4s cubic-bezier(.2,1.5,.4,1)}
+@keyframes cin{from{transform:scale(.6) rotate(-4deg);opacity:0}}
+#charge .gbtop{display:flex;align-items:center;gap:8px;padding:0 2px 8px;border-bottom:3px solid #e0483e}
+#charge .grill{font:900 18px/1 monospace;color:#8a7b66;letter-spacing:-2px;transform:skewX(-20deg)}
+#charge h2{margin:0;flex:1;text-align:left;font:900 22px/1 var(--zh);color:#3a2a22;background:none;-webkit-background-clip:initial;background-clip:initial;filter:none}
+#charge h2 i{font-style:normal;color:#e0483e}
+#charge .gbtime{font:700 13px/1 var(--zh);color:#26401f;background:#a9c98a;border:2px solid #5e7a4a;border-radius:8px;padding:5px 8px;white-space:nowrap}
+#charge .gbtime b{font:900 20px/1 var(--zh);margin:0 2px}
+#charge .gbtime.hot{background:#f4b0a2;border-color:#b0483a;color:#5a1a12}
+#charge .screen{position:relative;margin:12px 0 10px;background:#d7dfc4;background-image:linear-gradient(rgba(60,80,40,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(60,80,40,.06) 1px,transparent 1px);background-size:8px 8px;border-radius:12px;padding:10px 12px 10px;box-shadow:inset 0 0 0 3px #8e9a7a,inset 0 4px 10px rgba(0,0,0,.18)}
+#charge .scrtop{display:flex;justify-content:space-between;align-items:center;font:700 12px/1 var(--zh);color:#4a5a3a}
+#charge .cbadge{font:700 11px/1 var(--zh);color:#4a5a3a;background:none;padding:0;min-width:0}
 #charge .cbadge:empty{visibility:hidden}
-#charge .csub{font:500 13px/1.5 var(--zh);color:#cfd7ea;margin:4px 0 10px}
-#charge .cprize{display:flex;align-items:baseline;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-#charge .cprize small{font:500 13px var(--zh);color:#cfd7ea}
-#cPrize{display:inline-block;font:700 clamp(34px,9vw,44px)/1 Silkscreen,monospace;color:var(--gold);text-shadow:0 0 16px rgba(242,196,67,.6),3px 3px 0 var(--line)}
+#charge .csub{margin:0;font:700 13px/1.3 var(--zh);color:#3a4a2e}
+#charge .cprize{display:flex;align-items:center;gap:8px;margin:10px 0 2px;font:700 13px/1 var(--zh);color:#3a2a22}
+#charge .cprize::after{content:"";flex:1;height:2px;background:#3a2a22;opacity:.7}
+#cPrize{display:block;text-align:center;font:900 clamp(40px,12vw,54px)/1.05 "Noto Sans TC",var(--zh);color:#c62f25;letter-spacing:1px;text-shadow:2px 2px 0 rgba(120,20,10,.25)}
 #cPrize.up{animation:cup .55s}
-@keyframes cup{35%{transform:scale(1.35);color:#fff}}
-#cNext{flex-basis:100%;font:700 13px/1.4 var(--zh);font-style:normal;color:#ffd1c4}
-#cMeter{position:relative;height:20px;border-radius:99px;background:#0e1430;box-shadow:inset 0 2px 6px rgba(0,0,0,.7),0 0 0 2px rgba(242,196,67,.45);overflow:hidden}
-#cFill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;overflow:hidden;background:linear-gradient(90deg,#4aa3ff,#9fe08a 35%,#f2c443 65%,#ff5a3c);transition:width .12s ease-out}
-#cFill::after{content:"";position:absolute;top:0;bottom:0;left:-32px;right:-32px;background:repeating-linear-gradient(115deg,rgba(255,255,255,.28) 0 8px,transparent 8px 16px);animation:cstripe .5s linear infinite}
-@keyframes cstripe{to{transform:translateX(17px)}}
+@keyframes cup{35%{transform:scale(1.2);color:#ff5a3c}}
+#cMeter{position:relative;height:18px;margin:8px 0 0;border-radius:99px;background:#e9edd9;box-shadow:inset 0 0 0 2px #3a2a22;overflow:hidden}
+#cFill{position:absolute;left:2px;top:2px;bottom:2px;width:0;border-radius:99px;overflow:hidden;background:linear-gradient(90deg,#7fd8f0,#c4f06e 30%,#f6de27 60%,#ff8a3c 85%,#ef4a3b);transition:width .12s ease-out}
+#cFill::after{content:"";position:absolute;top:0;bottom:0;left:-24px;right:-24px;background:repeating-linear-gradient(115deg,rgba(255,255,255,.35) 0 6px,transparent 6px 12px);animation:cstripe .5s linear infinite}
+@keyframes cstripe{to{transform:translateX(13px)}}
 #cMeter.max{animation:cglow .45s infinite alternate}
-@keyframes cglow{to{box-shadow:inset 0 2px 6px rgba(0,0,0,.7),0 0 18px 5px #ff5a3c}}
-#cChips{position:relative;height:28px;margin:9px 8px 2px}
-#cChips span{position:absolute;top:0;transform:translateX(-50%);font:700 11px/1 Silkscreen,monospace;color:#8a93b0;background:#141b35;border:1px solid #3a4560;border-radius:99px;padding:4px 6px;white-space:nowrap;transition:.2s}
-#cChips span.on{color:#17203a;background:var(--gold);border-color:#fff6c4;box-shadow:0 0 10px rgba(242,196,67,.75)}
-#cRing{--p:1;width:min(54vw,210px);aspect-ratio:1/1;margin:4px auto 8px;border-radius:50%;padding:8px;box-sizing:border-box;background:conic-gradient(#ff5a3c calc(var(--p)*360deg),rgba(255,255,255,.1) 0)}
-#cBtn{width:100%;height:100%;border-radius:50%;border:4px solid var(--line);background:radial-gradient(circle at 38% 30%,#fff7c2,#f2c443 42%,#ff7a3c 88%);box-shadow:0 7px 0 #8a3a1c,inset 0 -6px 0 rgba(0,0,0,.15);color:#17203a;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .05s}
-#cBtn b{font:700 clamp(40px,12vw,58px)/1 Silkscreen,monospace}
-#cBtn span{font:700 16px/1 var(--zh)}
+@keyframes cglow{to{box-shadow:inset 0 0 0 2px #3a2a22,0 0 14px 3px #ef4a3b}}
+#cChips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 6px;height:auto}
+#cChips span{position:static;transform:none;font:800 14px/1 "Noto Sans TC",var(--zh);color:#8a2a20;background:transparent;border:2px solid #b0483a;border-radius:99px;padding:5px 0;white-space:nowrap;transition:.2s}
+#cChips span.on{color:#fff;background:#c62f25;border-color:#c62f25;box-shadow:0 0 8px rgba(198,47,37,.5)}
+#cNext{display:flex;align-items:center;gap:8px;justify-content:center;font:800 14px/1.4 var(--zh);font-style:normal;color:#3a2a22}
+#cNext::before,#cNext::after{content:"";flex:1;max-width:40px;height:2px;background:#3a2a22;opacity:.5}
+#cNext b{color:#c62f25;font-size:20px;margin:0 2px}
+#charge .pad{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:4px 0 6px}
+#charge .dpad{position:relative;width:50px;height:50px;flex:none}
+#charge .dpad::before,#charge .dpad::after{content:"";position:absolute;background:#6e6258;border-radius:4px;box-shadow:inset 0 -3px 0 #4a4038}
+#charge .dpad::before{left:17px;top:0;width:16px;height:50px}
+#charge .dpad::after{left:0;top:17px;width:50px;height:16px}
+#charge .ab{display:flex;flex-direction:column;gap:8px;flex:none;transform:rotate(-20deg)}
+#charge .ab i{display:block;width:24px;height:24px;border-radius:50%;background:#7a6e66;box-shadow:inset 0 -3px 0 #4a4038,0 1px 0 #fffaf0}
+#cRing{--p:1;width:min(48vw,184px);aspect-ratio:1/1;margin:0;border-radius:50%;padding:7px;box-sizing:border-box;background:#d6c7a6;box-shadow:inset 0 3px 6px rgba(0,0,0,.2)}
+#cBtn{width:100%;height:100%;border-radius:50%;border:none;background:radial-gradient(circle at 35% 28%,#ff8a7a,#e0483e 45%,#b52a20 90%);box-shadow:0 8px 0 #7a1a12,inset 0 -6px 0 rgba(0,0,0,.18),inset 0 4px 0 rgba(255,255,255,.25);color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .05s;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+#cBtn b{font:900 clamp(40px,12vw,56px)/1 "Noto Sans TC",var(--zh)}
+#cBtn b:empty{display:none}
+#cBtn span{font:900 clamp(22px,6.5vw,28px)/1.1 "Noto Sans TC",var(--zh)}
 #cBtn.go{animation:cpulse .45s infinite alternate}
-@keyframes cpulse{to{box-shadow:0 7px 0 #8a3a1c,0 0 30px 8px rgba(255,200,80,.75)}}
-#cBtn.hit{transform:translateY(5px) scale(.95);box-shadow:0 2px 0 #8a3a1c}
+@keyframes cpulse{to{box-shadow:0 8px 0 #7a1a12,inset 0 -6px 0 rgba(0,0,0,.18),0 0 26px 6px rgba(239,74,59,.55)}}
+#cBtn.hit{transform:translateY(6px) scale(.96);box-shadow:0 2px 0 #7a1a12,inset 0 -3px 0 rgba(0,0,0,.18)}
 #cBtn:disabled{cursor:default}
-#cCount{font:700 14px/1 Silkscreen,var(--zh);color:#cfd7ea}
-.cpop{position:fixed;pointer-events:none;font:700 20px Silkscreen,monospace;color:#fff6c4;text-shadow:0 0 8px #ff8a3c,2px 2px 0 var(--line);animation:cpop .6s ease-out forwards;z-index:61}
-@keyframes cpop{to{transform:translateY(-60px) scale(1.3);opacity:0}}
-.cflash{position:absolute;left:50%;top:34%;font:700 26px/1.2 "Pixelify Sans",var(--zh);color:#fff;text-shadow:0 0 14px #ff5a3c,3px 3px 0 var(--line);white-space:nowrap;pointer-events:none;animation:cflash .9s ease-out forwards;z-index:2}
+#charge .gbbot{display:flex;align-items:center;justify-content:space-between}
+#cCount{font:900 18px/1 "Noto Sans TC",var(--zh);color:#c62f25;border:2px solid #b0483a;border-radius:99px;padding:6px 18px;background:#f6efe0;min-width:64px}
+.cpop{position:fixed;pointer-events:none;font:900 22px "Noto Sans TC",monospace;color:#fff;text-shadow:0 0 6px #e0483e,2px 2px 0 #7a1a12;animation:cpop .6s ease-out forwards;z-index:61}
+.cflash{position:absolute;left:50%;top:30%;font:900 24px/1.2 "Noto Sans TC",var(--zh);color:#fff;background:#c62f25;border-radius:12px;padding:6px 12px;box-shadow:0 4px 0 #7a1a12;white-space:nowrap;pointer-events:none;animation:cflash .9s ease-out forwards;z-index:2}
 @keyframes cflash{0%{transform:translate(-50%,-50%) scale(.4);opacity:0}25%{transform:translate(-50%,-50%) scale(1.15);opacity:1}100%{transform:translate(-50%,-120%) scale(1);opacity:0}}
 #final10{position:fixed;inset:0;pointer-events:none;z-index:40;display:flex;align-items:center;justify-content:center}
 #final10[hidden]{display:none}
@@ -110,6 +127,11 @@ button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid 
 #chBanner{background:#3a1f2a;border:3px solid #ff5a3c;box-shadow:4px 4px 0 var(--line);padding:10px 12px;margin:10px 0;font:700 15px/1.5 var(--zh);color:#ffd1c4}
 #chBanner[hidden],#chResult[hidden]{display:none}
 #chResult{font:700 15px/1.5 var(--zh);color:#ffd1c4;margin:0 0 12px}
+.qbox{position:relative}
+.qclose{position:absolute;top:6px;right:6px;z-index:2;font:700 12px/1 var(--zh);color:var(--line);background:#e8e2d0;border:2px solid var(--line);padding:5px 8px;cursor:pointer}
+.qclose[hidden]{display:none}
+#lvlPill.lvf{animation:lvflash 1.2s ease-out}
+@keyframes lvflash{0%,40%{background:var(--gold);color:#17203a;transform:scale(1.15)}}
 .share{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;margin-bottom:14px}
 .share img{width:min(100%,260px);height:auto;border:3px solid var(--line);box-shadow:4px 4px 0 var(--line);image-rendering:auto;background:#111a2e}
 .share .sbtns{display:flex;flex-direction:column;gap:10px;flex:1;min-width:180px}
@@ -268,6 +290,7 @@ button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid 
 .lead a.btn{align-self:flex-start;text-decoration:none}
 .lead a.btn[aria-disabled=true]{background:#3a4560;color:var(--mute);box-shadow:none;pointer-events:none}
 .lead input{flex:1;min-width:0;font:500 16px/1 var(--zh);padding:12px;border:3px solid var(--line);background:#0a0f1c;color:var(--paper)}
+.leadform{display:flex;gap:8px;flex-wrap:wrap}.leadform .btn{flex:none}
 .lead small{font:400 12px/1.5 var(--dot);color:var(--mute)}
 .lead small.ok{color:#9fe08a}.lead small.err{color:#ff8a80}
 
@@ -292,12 +315,8 @@ button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid 
         <p class="sub">今年，開口把年獸打回去！</p>
         <div id="chBanner" hidden></div>
         <ul class="rules">
-          <li><b>抽角色：</b>9 種角色，街景和題目都不一樣。</li>
-          <li><b>2 分鐘、3 個時段：</b>夜晚打倒年獸就通關。</li>
-          <li><b>碰到怪獸才答題：</b>30 秒內完成，超時扣 1 顆心（共 3 顆）。卡住可以按「求救」看答案（3 次）。</li>
           <li><b>目標：</b>打倒怪獸、跟 3 個人聊天、加速集氣（集氣越高折扣越高，最高現折 1200 元）。</li>
-          <li><b>加速集氣：</b>每 30 秒跳出一次，5 秒內狂按按鈕，集氣條會一直累積。</li>
-          <li><b>路人、攤位、房子：</b>走近就會用英文跟你聊天，每間房子都藏著小彩蛋。</li>
+          <li><b>加速集氣：</b>開場和最後 30 秒各跳出一次，5 秒內狂按按鈕，集氣條會一直累積。</li>
           <li><b>Speak HQ：</b>回血、複習錯題。</li>
         </ul>
       </div>
@@ -332,7 +351,7 @@ button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid 
 
     <div class="console px" style="margin-top:14px">
       <div class="goals" id="goals" aria-label="目標"></div>
-      <div class="qbox" id="qbox"><span class="who" id="qWho">ZOMBIE</span><div class="txt"><span class="lbl" id="qLabel"></span><div class="en" id="qEn">…</div><div class="cn" id="qZh"></div></div>
+      <div class="qbox" id="qbox"><button class="qclose" id="qClose" type="button" hidden>不聊了</button><span class="who" id="qWho">ZOMBIE</span><div class="txt"><span class="lbl" id="qLabel"></span><div class="en" id="qEn">…</div><div class="cn" id="qZh"></div></div>
         <button class="say-btn" id="sayBtn" aria-label="Hear this line"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></div>
             <button class="mic" id="micBtn" disabled>
         <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1a7 7 0 0 0 6-6.9h-2z"/></svg>
@@ -351,7 +370,7 @@ button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid 
     </div>
   </div>
 
-  <div id="charge" hidden role="dialog" aria-label="加速集氣"><div class="cbox"><div class="ctop"><span class="cbadge" id="cRound">1/4</span><h2>⚡ 加速集氣</h2><span class="cbadge" id="cBonus"></span></div><p class="csub" id="cSub"></p><div class="cprize"><small>目前可折</small><b id="cPrize">NT$800</b><em id="cNext"></em></div><div id="cMeter"><div id="cFill"></div></div><div id="cChips"></div><div id="cRing"><button id="cBtn" type="button" disabled><b id="cBig">3</b><span id="cLbl">預備</span></button></div><div id="cCount"></div></div></div>
+  <div id="charge" hidden role="dialog" aria-label="加速集氣"><div class="cbox"><div class="gbtop"><span class="grill">///</span><h2><i>⚡</i> 加速集氣</h2><span class="gbtime" id="cTimeB">⏱ 剩 <b id="cSec">5</b> 秒</span></div><div class="screen"><div class="scrtop"><span class="cbadge" id="cRound">1/4</span><p class="csub" id="cSub"></p><span class="cbadge" id="cBonus"></span></div><div class="cprize">目前可折</div><b id="cPrize">NT$800</b><div id="cMeter"><div id="cFill"></div></div><div id="cChips"></div><div id="cNext"></div></div><div class="pad"><span class="dpad" aria-hidden="true"></span><div id="cRing"><button id="cBtn" type="button" disabled><b id="cBig">3</b><span id="cLbl">預備</span></button></div><span class="ab" aria-hidden="true"><i></i><i></i></span></div><div class="gbbot"><span class="grill">///</span><span id="cCount">+0</span><span class="grill">\\\</span></div></div></div>
   <div id="final10" hidden><span id="f10n">10</span></div>
 
   <!-- END -->
@@ -372,7 +391,7 @@ button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid 
         <h3 id="leadHead">領取 Speak 折扣</h3>
         <b id="leadTitle"></b>
         <p id="leadTxt"></p>
-        <a class="btn go" id="leadBtn" target="_blank" rel="noopener">填表領折扣</a>
+        <form class="leadform" id="leadForm"><input id="leadEmail" type="email" inputmode="email" autocomplete="email" placeholder="your@email.com" required aria-label="Email"><button class="btn go" id="leadBtn" type="submit">寄折扣給我</button></form>
         <small id="leadNote">會開一個新分頁，留下 email 我們就把折扣寄給你。</small>
       </div>
     </div>
@@ -384,10 +403,10 @@ button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid 
 const $=s=>document.querySelector(s);
 const TOTAL=120000, TS=16, MAXL=3;
 /* ---------- 加速集氣 (charge) ----------
-   每 30 秒跳一次（第 20/50/80/110 秒），每次 5 秒連按，累積。
-   折扣門檻（總集氣下數 → 現折）：大多數人約 60–119 下 → 1000 元。 */
-const CHARGE_AT=[20000,50000,80000,110000],CHARGE_MS=5000,CHARGE_MAX=150,HOUSE_BONUS=10;
-const TIERS=[[0,800],[30,900],[60,1000],[120,1100],[150,1200]];
+   開場與最後 30 秒各跳一次（第 20、95 秒），每次 5 秒連按，累積。
+   折扣門檻（總集氣下數 → 現折）：0 下 900、10 下 1000、30 下 1100、55 下 1200。 */
+const CHARGE_AT=[20000,95000],CHARGE_MS=5000,CHARGE_MAX=55,HOUSE_BONUS=5;
+const TIERS=[[0,900],[10,1000],[30,1100],[55,1200]];
 const SITE='https://ginger-cc-chen.github.io/zombie-speak-run/';
 const CH=(()=>{try{const q=new URLSearchParams(location.search);const c=parseInt(q.get('c'),10);if(!(c>0&&c<1000))return null;return{c,r:q.get('r')||'',n:(q.get('n')||'').trim().slice(0,12)||'朋友'}}catch{return null}})();
 function discountFor(n){let d=TIERS[0][1];for(const [t,v] of TIERS)if(n>=t)d=v;return d}
@@ -397,48 +416,52 @@ let actx=null;function beep(f,d){try{actx=actx||new (window.AudioContext||window
 let chargeTap=()=>{};
 const $id=i=>document.getElementById(i);
 function paintCharge(){const raw=chargeRaw(),frac=Math.min(1,raw/CHARGE_MAX);$id('cFill').style.width=(frac*100)+'%';$id('cMeter').classList.toggle('max',raw>=CHARGE_MAX);
-  const ch=$id('cChips');if(!ch.dataset.ok){ch.dataset.ok=1;for(const [t,v] of TIERS.slice(1)){const sp=document.createElement('span');sp.dataset.t=t;sp.textContent='$'+v;sp.style.left=Math.min(t/CHARGE_MAX*100,96)+'%';ch.append(sp)}}
+  const ch=$id('cChips');if(!ch.dataset.ok){ch.dataset.ok=1;for(const [t,v] of TIERS.slice(1)){const sp=document.createElement('span');sp.dataset.t=t;sp.textContent='$'+v;ch.append(sp)}}
   for(const sp of ch.children)sp.classList.toggle('on',raw>=+sp.dataset.t);
   const d=discountFor(raw),pz=$id('cPrize');let up=false;if(pz.dataset.d!==String(d)){up=!!pz.dataset.d&&+pz.dataset.d<d;pz.textContent='NT$'+d;pz.dataset.d=d;if(up){pz.classList.remove('up');void pz.offsetWidth;pz.classList.add('up')}}
-  const nx=TIERS.find(t=>t[0]>raw);$id('cNext').textContent=nx?'再 '+(nx[0]-raw)+' 下 → NT$'+nx[1]:'🔥 已達最高折扣！';return up}
+  const nx=TIERS.find(t=>t[0]>raw),cn=$id('cNext');cn.textContent='';if(nx){const b=document.createElement('b');b.textContent=nx[0]-raw;cn.append('再按',b,'下，折 NT$'+nx[1])}else cn.append('🔥 已達最高折扣！');return up}
 function openCharge(final,cb){
   S.cOn=true;if(typeof dict!=='undefined'&&dict&&dict.active())dict.stop().catch(()=>{});if(S.keys)S.keys.clear();
   const t0=performance.now(),ov=$id('charge'),box=ov.querySelector('.cbox'),btn=$id('cBtn'),big=$id('cBig'),lbl=$id('cLbl'),ring=$id('cRing'),cnt=$id('cCount');
   $id('cRound').textContent=final?'FINAL':(S.cBursts+1)+'/'+CHARGE_AT.length;$id('cBonus').textContent=S.cBonus?'+'+S.cBonus+' 加成':'';
-  $id('cSub').textContent=final?'結算前最後一次！5 秒狂按決定折扣':'5 秒內狂按，集氣會一直累積';
+  $id('cSub').textContent=final?'最後一次！5 秒內連按':'5 秒內連按';$id('cSec').textContent='5';$id('cTimeB').classList.remove('hot');
   ov.hidden=false;box.style.animation='none';void box.offsetWidth;box.style.animation='';
-  let taps=0,phase='ready',stamps=[];btn.disabled=true;btn.classList.remove('go');ring.style.setProperty('--p',1);cnt.textContent='準備好手指…';$id('cPrize').dataset.d='';paintCharge();
+  let taps=0,phase='ready',stamps=[];btn.disabled=true;btn.classList.remove('go');cnt.textContent='+0';$id('cPrize').dataset.d='';paintCharge();
   let n=3;big.textContent=n;lbl.textContent='預備';beep(520,.08);
   const cd=setInterval(()=>{n--;if(n>0){big.textContent=n;beep(520,.08)}else{clearInterval(cd);go()}},700);
   function flash(t){const f=document.createElement('div');f.className='cflash';f.textContent=t;box.append(f);setTimeout(()=>f.remove(),900)}
-  function go(){phase='go';btn.disabled=false;btn.classList.add('go');big.textContent='0';lbl.textContent='狂按！';beep(880,.15);const endT=performance.now()+CHARGE_MS;
-    const tk=setInterval(()=>{const r=Math.max(0,endT-performance.now());ring.style.setProperty('--p',r/CHARGE_MS);cnt.textContent=(r/1000).toFixed(1)+' 秒';if(r<=0){clearInterval(tk);finish()}},40)}
+  function go(){phase='go';btn.disabled=false;btn.classList.add('go');big.textContent='';lbl.textContent='連按集氣';beep(880,.15);const endT=performance.now()+CHARGE_MS;
+    const tk=setInterval(()=>{const r=Math.max(0,endT-performance.now());$id('cSec').textContent=Math.ceil(r/1000);$id('cTimeB').classList.toggle('hot',r<2000);if(r<=0){clearInterval(tk);finish()}},40)}
   chargeTap=e=>{if(phase!=='go')return;const now=performance.now();stamps=stamps.filter(s=>now-s<1000);if(stamps.length>=15||(stamps.length&&now-stamps[stamps.length-1]<30))return;stamps.push(now);
-    taps++;S.cTaps++;big.textContent=taps;const up=paintCharge();renderGoals();btn.classList.add('hit');setTimeout(()=>btn.classList.remove('hit'),50);
+    taps++;S.cTaps++;cnt.textContent='+'+taps;const up=paintCharge();renderGoals();btn.classList.add('hit');setTimeout(()=>btn.classList.remove('hit'),50);
     beep(300+Math.min(chargeRaw()/CHARGE_MAX,1)*700,.03);try{navigator.vibrate&&navigator.vibrate(8)}catch{}
     if(up){flash('升級！NT$'+discountFor(chargeRaw()));beep(1320,.12);try{navigator.vibrate&&navigator.vibrate([20,30,20])}catch{}}
     const r=btn.getBoundingClientRect(),pp=document.createElement('div');pp.className='cpop';pp.textContent='+1';pp.style.left=((e&&e.clientX)||r.left+r.width/2)-12+(Math.random()*24-12)+'px';pp.style.top=((e&&e.clientY)||r.top+r.height/3)-24+'px';document.body.append(pp);setTimeout(()=>pp.remove(),600)};
   btn.onpointerdown=e=>{e.preventDefault();chargeTap(e)};
-  function finish(){phase='done';btn.disabled=true;btn.classList.remove('go');S.cBursts++;lbl.textContent='這次';cnt.textContent='集氣 +'+taps+'！';beep(1200,.2);
+  function finish(){phase='done';btn.disabled=true;btn.classList.remove('go');S.cBursts++;big.textContent='';lbl.textContent='完成！';cnt.textContent='+'+taps;beep(1200,.2);
     setTimeout(()=>{ov.hidden=true;S.cOn=false;chargeTap=()=>{};const paused=performance.now()-t0;if(S.freezeUntil>t0)S.freezeUntil+=paused;last=performance.now();renderGoals();toast('集氣 +'+taps+'！目前可折 NT$'+discountFor(chargeRaw()),2000);if(cb)cb()},1400)}
 }
 
 /* ---------- monsters (from the Team Speak 打年獸 design) ---------- */
-const MPAL={k:'#1a1423',w:'#f4f1de',r:'#e63946',R:'#9d0208',o:'#f4a261',O:'#e76f51',y:'#ffd166',g:'#2a9d8f',G:'#8ac926',b:'#457b9d',B:'#1d3557',p:'#9d4edd',P:'#5a189a',s:'#f1c9a5',n:'#8d5524',d:'#8d99ae',D:'#4a4e69',l:'#a8dadc'};
+const MPAL={S:'#1C49FF',T:'#021F59',Y:'#F6DE27',L:'#C4F06E',E:'#EF4A3B',A:'#A0C8FF',F:'#FDFFFB',k:'#1a1423',w:'#f4f1de',r:'#e63946',R:'#9d0208',o:'#f4a261',O:'#e76f51',y:'#ffd166',g:'#2a9d8f',G:'#8ac926',b:'#457b9d',B:'#1d3557',p:'#9d4edd',P:'#5a189a',s:'#f1c9a5',n:'#8d5524',d:'#8d99ae',D:'#4a4e69',l:'#a8dadc'};
 const MSPR={
  engineer:["................","....kkkkkk......","...kDDDDDDk.....","..kDDDDDDDDk....","..kDssssssDk....","..kkkkskkkkk....","..ksksssksk.....","...ksssssk......","..kkbbbbbbk.....",".kbbbbbbbbkyyk..",".kbkbbbbbbkyyyk.",".kskbbbbbbkyyyk.","..kkBBBBBBk.....","...kBBkkBBk.....","...kwwk.kwwk....","...kkkk.kkkk...."],
- kid:["................","....kkkkkk......","...kyyyyyyk.....","..kyyyyyyyykk...","..kkkkkkkkkkyk..","..ksksssksk.....","..ksssssssk.....","...ksssssk......","..kkwwwwwwkr....",".kswwwwwwwkrr...",".kskwwwwwwkrr...","..kkrwwwwrk.....","...kbbbbbbk.....","...ksskkssk.....","...kwwk.kwwk....","...kkkk.kkkk...."],
+ kid:["................", "....kkkkkk......", "...knnnnnnk.....", "..knnnnnnnnk....", "..knnssssnnk....", "..ksksssksk.....", "..ksssssssk.....", "...ksssssk......", "..kkwwrrwwkk....", ".kswwwrrwwwsk...", ".kskwwrwwwksk...", "..kkwwwwwwkk....", "...kBBBBBBk.....", "...kBBkkBBk.....", "...kkkk.kkkk....", "................"],
+ kidGF:["................", "....kkkkkk......", "...knnnnnnk.....", "..knnnnnnnnk....", "..knssssssnk....", "..nksksskskn....", "..nssssssssn....", "..nnsssssnn.....", "..nkwwrrwwkn....", ".kswwwrrwwwsk...", ".kskwwwwwwksk...", "..kBBBBBBBBk....", ".kBBBBBBBBBBk...", "...kssk.kssk....", "...kwwk.kwwk....", "...kkkk.kkkk...."],
+ dogPet:["................", "................", "................", "................", "................", "................", ".........kk.kk..", "........kookook.", "..k.....koooook.", ".kok....kowkwok.", ".kook...koowook.", "..kookkkkkwwwk..", "...kooooooowk...", "...kooooooook...", "...ko.kok.kok...", "...kk..kk..kk..."],
+ kidOLD:["................","....kkkkkk......","...kyyyyyyk.....","..kyyyyyyyykk...","..kkkkkkkkkkyk..","..ksksssksk.....","..ksssssssk.....","...ksssssk......","..kkwwwwwwkr....",".kswwwwwwwkrr...",".kskwwwwwwkrr...","..kkrwwwwrk.....","...kbbbbbbk.....","...ksskkssk.....","...kwwk.kwwk....","...kkkk.kkkk...."],
  office:["................","....kkkkkk......","...knnnnnnk.....","..knnnnnnnnk....","..knssssssnk....","..ksksssksk.....","..ksssssssk.....","...ksssssk......","..kBBwrwBBk.....",".kBBBwrwBBBk....",".kBkBBrBBkBk....",".kskBBBBBksk.dd.","..kkDDDDDDk..dd.","...kDDkkDDk.....","...kkkk.kkkk....","................"],
- grad:["......k.........",".kkkkkkkkkk.....","kBBBBBBBBBBk....",".kkkkkkkkkky....","..knssssssnky...","..ksksssksk.y...","..ksssssssk.....","...ksssssk......","..kBBBwwBBBk....",".kBBBBwwBBBBk...",".kBBBBBBBBBwwwk.",".ksBBBBBBBBkwk..","..kBBBBBBBBk....","...kBBBBBBk.....","...kkk..kkk.....","................"],
+ grad:["................", "....kkkkkk......", "...kggggggk.....", "..kggggggggkkk..", "..kkkkkkkkkk....", "..ksksssksk.....", "..ksssssssk.....", "...ksssssk......", "..kkOOOOOOkk....", ".kOOOOOOOOOOk...", ".kOkOOOOOOkOsk..", ".kskOOOOOOkkk...", "..kkDDDDDDk.....", "...kDDkkDDk.....", "...kwwk.kwwk....", "...kkkk.kkkk...."],
+ gradOLD:["......k.........",".kkkkkkkkkk.....","kBBBBBBBBBBk....",".kkkkkkkkkky....","..knssssssnky...","..ksksssksk.y...","..ksssssssk.....","...ksssssk......","..kBBBwwBBBk....",".kBBBBwwBBBBk...",".kBBBBBBBBBwwwk.",".ksBBBBBBBBkwk..","..kBBBBBBBBk....","...kBBBBBBk.....","...kkk..kkk.....","................"],
  mom:["......kkkk......",".....knnnnk.....","....kkkkkkkk....","...knnnnnnnnk...","...knsssssssnk..","...kskssskssk...","...kssssrssssk..","....kssssssk....","...kkoooooookk..","..kooowwwooook..","..ksoooooookGGk.","..kkoooooookyGk.","...kooooooookk..","...kooooooook...","....kssk.kssk...","....kkkk.kkkk..."],
  retiree:["................","....kkkkkk......","...kBBBBBBk.....","..kBBBBBBBBkk...","..kkkkkkkkkkk...","..kdssssssdk....","..kkkskkkskk....","..kssssssssk....","...ksddddsk.....","..kkGGGGGGkk....",".kGGGGwwGGGGk.n.",".kGkGGwwGGkGk.n.",".kskGGGGGGksknn.","..kDDDDDDDDk.n..","...kDDkkDDk..n..","...kwwk.kwwk.n.."],
  band:["................","....kkkkkk......","...kDDDDDDk.....","..kDDDDDDDDk....","..kkkkkkkkkk....","..knssssssnk....","..ksksssksk.....","..ksssssssk.....","...ksssssk......","..kkDDDDDDkk....",".kDDDwwwDDDk..n.",".kDkDwrwDkDk.nn.",".kskDDDDDkskn...","..kbbbbbbbk.....","...kbbkbbk......","...kkkk.kkkk...."],
  kpop:["....kkkkkk......","...kppppppk.....","..kppppppppk....",".kpkssssssspk...",".kpksksssksk.k..",".kpkssssssspk...",".kp.kssrssk.pk..",".kp..kssssk..pk.","..kkrrwwrrkk..y.",".krrrrwwrrrrk.y.",".kskrrrrrrksk.k.","..kkwwwwwwkk....","..kwwwwwwwwk....","...kssk.kssk....","...kwwk.kwwk....","...kkkk.kkkk...."],
  overtime:["................","....kkkkkk......","...knnnnnnk.....","..knnnnnnnnk....","..knssssssnk....","..ksDsssDsk.....","..ksksssksk.....","...kssDssk......","..kwwwrwwwk.....",".kwwwwrwwwwk.yy.",".kwkwwrwwkwkkyk.",".kskwwwwwksk.yy.","..kDDDDDDDk.....","...kDDkkDDk.....","...kkkk.kkkk....","................"],
  swordsman:["................","....kkkkkk......","...kddddddk.....","..kddddddddk....","..kdssssssdk....","..ksksssksk.....","..ksssssssk.....","...ksssssk......","..kkrrrrrrk.....",".krrrrrrrrrssk..",".krkrrrrrrkkk...",".kskrrrrrrk.....","..kkbbbbbbk.....","...kbbkkbbk.....","...knnk.knnk....","...kkkk.kkkk...."],ranger:["......kk........",".....kGGk.......","....kGGGGkk.....","...kGGGGGGGk....","..kkkkkkkkkk....","...ksssssssk....","...ksksskssk....","...ksssssssk....","....ksssssk.....","...kkGGGGGkksk..","..kGGGGGGGGssk..","..kGkGGGGGkk....","..kskGnnGGk.....","...kkbbbbbk.....","....kbbkbbk.....","....knnkknnk...."],mage:[".......kk.......","......kppk......",".....kppppk.....","....kppyyppk....","...kppppppppk...",".kkkkkkkkkkkkk..","...kssssssssk...","...kskssskssk...","...kwwwwwwwwksk.","....kwwwwwwk....","...kkpwwwwpkk...","..kpppkwwkpppk..","..kskpppppkk....","...kkppppppk....","...kppppppppk...","...kkkkkkkkkk..."],bard:["..........rr....","....kkkkkkrrr...","...kyyyyyykr....","..kkkkkkkkkkk...","...kssssssssk...","...kskssskssk...","...kssssssssk...","....ksskksk.....","...kkooooookk...","..kooooooook....","..kokooooooksk..","..kskooooookkk..","...koooooook....","....kbbkbbk.....","....kbbkbbk.....","....knnkknnk...."],
- blank:["................","...kkkkkkkkkk...","..kwwwwwwwwwwk..",".kwwwwwwwwwwwwk.",".kwwwwwwwwwwwwk.",".kwwkkwwwwkkwwk.",".kwwkkwwwwkkwwk.",".kwwwwwwwwwwwwk.",".kwwwwwwwwwwwwk.",".kwwdwwdwwdwwwk.",".kwwwwwwwwwwwwk.","..kwwwwwwwwwwk..","...kkkwwwkkkk...",".....kwwk.......","....kwk.........","....kk.........."],
- goldfish:["................",".......kkk......",".....kkOOOk.....","...kkooooookk..k","..koooooooooOkkO",".kowwkoooooooOOk",".kowkkooyoyooOOk",".koookoooyoooOk.",".koooooyoyoooOOk",".krrooooooooOOOk","..koooooooooOkkO","...kkooooookk..k",".....kkOOkk.....",".......kk.......",".l..l...........","..l............."],
- fear:["................","......kkkk....l.","....kkppppkk.lll","...kppppppppk.l.","..kppppppppppk..","..kpwwwppwwwpk..",".kppwkwppwkwppk.",".kppwwwppwwwppk.",".kppppppppppppk.",".kpppprpprppppk.",".kppppprrpppppk.",".kpppprpprppppk.",".kPppppppppppPk.",".kPkPPkPPkPPkPk.",".kk.kk.kk.kk.kk.","................"],
+ blank:["................", "...kkkkkkkkkk...", "..kFFFFFFFFFFk..", ".kFFFFFFFFFFFFk.", ".kFFkkFFFFkkFFk.", ".kFFkkFFFFkkFFk.", ".kFFFFFFFFFFFFk.", ".kFFFSSSSSFFFFk.", ".kFFSSSSSSSFFFk.", ".kFFSSSSSSSFFFk.", ".kFFFFSFSFFFFFk.", "..kFFFFFFFFFFk..", "...kkkFFFkkkk...", ".....kFFk.......", "....kFk.........", "....kk.........."],
+ goldfish:["................", ".......kkk......", ".....kkTTTk.....", "...kkSSSSSSkk..k", "..kSSSSSSSSSTkkT", ".kSwwkSSSSSSSTTk", ".kSwkkSSYSYSSTTk", ".kSSSkSSSYSSSTk.", ".kSSSSSYSYSSSTTk", ".kEESSSSSSSSTTTk", "..kSSSSSSSSSTkkT", "...kkSSSSSSkk..k", ".....kkTTkk.....", ".......kk.......", ".A..A...........", "..A............."],
+ fear:["................", "......kkkk....A.", "....kkLLLLkk.AAA", "...kLLLLLLLLk.A.", "..kLLLLLLLLLLk..", "..kLwwwLLwwwLk..", ".kLLwkwLLwkwLLk.", ".kLLwwwLLwwwLLk.", ".kLLLLLLLLLLLLk.", ".kLLLLELLELLLLk.", ".kLLLLLEELLLLLk.", ".kLLLLELLELLLLk.", ".kGLLLLLLLLLLGk.", ".kGkGGkGGkGGkGk.", ".kk.kk.kk.kk.kk.", "................"],
  nian:[".kk..................kk.","kyyk................kyyk","kyyyk....kkkkkk....kyyyk",".kyyyk.kkrrrrrrkk.kyyyk.","..kyyykrrrrrrrrrrkyyyk..","...kykrrrrrrrrrrrrkyk...","..kkkrrrrrrrrrrrrrrkkk..",".kOorrkkkkrrrrkkkkrroOk.","kOoorkyyyykrrkyyyykrooOk","kOoorkykkykrrkykkykrooOk","kOoorrkkkkrrrrkkkkrrooOk","kOooorrrrrkkkkrrrrroooOk","kOooorrrrrrkkrrrrrroooOk",".kOookkkkkkkkkkkkkkoooOk",".kOokwwkwwkRRkwwkwwkoOk.","..kOkwkRRRRRRRRRRkwkOk..","..kOokRRRRRRRRRRRRkoOk..","...kOokkkkkkkkkkkkoOk...","....kkoooooooooooOkk....","......kkkkkkkkkkkk......"]
 };
 const MONS={
@@ -447,6 +470,10 @@ const MONS={
  fear:{name:'怕錯怪',tag:'#c9a0ef',obstacle:'怕講錯、怕丟臉',task:'say',taunts:['文法錯了，大家都在笑你喔。','發音不標準，還是別開口吧。','講錯了多丟臉啊……','想清楚再說……算了，別說了。']},
  nian:{name:'年獸',tag:'#ff8a80',obstacle:'每年都說要學好英文，每年都沒成',task:'build',boss:true,hp:1,taunts:['今年也一樣，三天就放棄。','明年再開始吧，反正不急。','你去年也是這樣說的。','新年新希望？我每年都吃得很飽。']}
 };
+/* per-role monsters: each role meets only its own two (name / obstacle / taunts override the base type) */
+const ROLE_MONS={"kpop": {"fear": {"name": "舉手怪", "obstacle": "手舉超高，把舞台整個擋住", "taunts": ["我手舉這麼高，你什麼都看不到吧～", "想叫我把手放下？用英文說說看啊。", "舞台？什麼舞台？你只看得到我的手。", "應援棒舉更高！你的視線歸我了。"], "sent": [["Excuse me, could you lower your hands?", "不好意思，可以把手放低一點嗎？"], ["Sorry, I can't see the stage.", "抱歉，我看不到舞台。"], ["Could you move a little, please?", "可以請你移一點點嗎？"], ["Can I stand next to you?", "我可以站你旁邊嗎？"]]}, "goldfish": {"name": "搶票系統怪", "obstacle": "一秒完售", "taunts": ["排隊人數 87,421，你是最後一個。", "驗證碼看不懂？那英文單字呢？", "頁面卡住了，單字也卡住了吧？", "三秒內答不出來就完售囉。"]}}, "mom": {"blank": {"name": "剛下課的小孩", "obstacle": "一回家就丟一堆問題", "taunts": ["媽～我今天要交英文作業！", "Mom, what is this word?", "老師說明天要英文自我介紹耶！", "媽，你英文是不是很爛？"], "resp": [["小孩：「Mom, what's for dinner?」", "Spaghetti! Wash your hands first.", "Dinner is mom me.", "I am spaghetti."], ["小孩：「Can you help me with my homework?」", "Sure, show me what you have.", "Homework is help.", "I am homework you."], ["小孩：「Can my friend come over?」", "Okay, but only for an hour.", "Friend is come me.", "I come over you."], ["小孩：「I'm so tired today.」", "Go rest. I'll make you a snack.", "Tired is me.", "I am today you."]]}, "goldfish": {"name": "家長群組訊息", "obstacle": "群組 99+ 未讀", "taunts": ["【重要】明天英文小考，請家長簽名。", "99+ 則未讀，你跟得上嗎？", "外籍老師在群組 tag 你了！", "又有家長傳了一長串英文……"]}}, "overtime": {"blank": {"name": "甩鍋主管", "obstacle": "出事都是你的錯", "taunts": ["這個不是你負責的嗎？", "客戶在線上，你來回答一下。", "我記得我有跟你說過喔。", "這鍋……就你背了吧。"], "resp": [["主管：「Didn't you handle this?」", "Actually, I sent it to you on Monday.", "Handle is me no.", "I am this you."], ["主管：「Can you stay late tonight?」", "I can stay until eight.", "Late is stay me.", "I am tonight you."], ["主管：「Why is this report late?」", "I was waiting for your feedback.", "Report is late me.", "I am report you."], ["主管：「Just fix it, okay?」", "Sure. I'll send it by noon.", "Fix is okay me.", "I am fix you."]]}, "fear": {"name": "不會做事的同事", "obstacle": "什麼都丟給你", "taunts": ["這個我不太會耶，你幫我講好了。", "欸，那封英文信你回一下？", "我剛剛什麼都沒做，換你上。", "你講錯的話，我就說不是我。"], "sent": [["Could you send the email yourself?", "那封信你可以自己寄嗎？"], ["Let's split the work.", "我們把工作分一分吧。"], ["I can help, but you need to start it.", "我可以幫忙，但你要先開始。"], ["Please check it before you send it.", "寄出去前請先檢查一下。"]]}}, "retiree": {"blank": {"name": "不會下棋的阿伯", "obstacle": "棋下不好，話很多", "taunts": ["將軍！……欸這步不能走嗎？", "外國人來看棋，你幫我講一下規則。", "我下棋不會，聊天你也不會？", "這步叫什麼？英文怎麼說？"], "resp": [["阿伯：「Is this move okay?」", "Hmm, I don't think that's allowed.", "Move is okay me.", "I am move you."], ["阿伯：「Do you want to play next?」", "Sure, it's my turn!", "Play is next me.", "I am next you."], ["阿伯：「Who taught you to play?」", "My grandpa taught me.", "Taught is who me.", "I am play you."], ["阿伯：「Did I win?」", "Not yet, but almost!", "Win is me you.", "I am win."]]}, "fear": {"name": "迷路怪獸", "obstacle": "不敢開口問路", "taunts": ["這條街……剛剛是不是走過了？", "敢不敢開口問路？", "地圖拿反了吧？", "再不問路，旅行團要出發囉。"], "sent": [["Excuse me, how do I get to the station?", "不好意思，車站怎麼走？"], ["Is it far from here?", "離這裡很遠嗎？"], ["Could you show me on the map?", "可以在地圖上指給我看嗎？"], ["Which way is the museum?", "博物館往哪邊走？"]]}}, "kid": {"blank": {"name": "教官", "obstacle": "專抓牽手", "taunts": ["你們兩個！手牽那麼緊做什麼？", "制服怎麼沒紮好？解釋一下。", "上課時間在外面晃什麼？", "用英文說清楚，為什麼遲到？"], "resp": [["教官：「Why are you two holding hands?」", "Sorry, sir. We'll stop.", "Hand is two us.", "I am holding sir."], ["教官：「Where is your school ID?」", "It's in my bag. One second.", "ID is where me.", "I am ID."], ["教官：「Why are you late again?」", "Sorry, I missed the bus.", "Late is again me.", "I am bus you."], ["教官：「Is your shirt tucked in?」", "Oops, I'll fix it now.", "Shirt is in me.", "I tuck you."]]}, "goldfish": {"name": "期末考", "obstacle": "整本都要考", "taunts": ["昨天背的單字，今天還記得嗎？", "考卷發下來了，第一題就不會？", "整本課本都要考喔。", "約會可以，考完再說。"]}}, "engineer": {"blank": {"name": "緊急加班的電話", "obstacle": "半夜響起的 on-call", "taunts": ["Hello? 系統掛了，你可以上線嗎？", "美國那邊現在是早上喔，接電話！", "On-call 的就是你。", "客戶要你用英文解釋這個 bug。"], "resp": [["老闆來電：「The server is down. Can you log on now?」", "Sure, I'm on it right now.", "Server is me down.", "I am log you."], ["老闆來電：「How long will the fix take?」", "About an hour, I think.", "Fix is long me.", "I take you hour."], ["老闆來電：「Sorry to call so late. Are you free?」", "No problem. What's going on?", "Late is call me.", "I am free you is."], ["老闆來電：「Can you explain the bug to the client?」", "Sure, I can join the call.", "Bug is client me.", "I explain is you."]]}, "goldfish": {"name": "線上 Bug", "obstacle": "修一個冒三個", "taunts": ["Error 500，這個字你看得懂嗎？", "它在我電腦上是好的啊。", "Log 全是英文，你看得懂嗎？", "修一個 bug，冒出三個。"]}}, "office": {"blank": {"name": "突然要 small talk 的同事", "obstacle": "電梯裡的尷尬沉默", "taunts": ["Hey! How was your weekend?", "電梯裡只有你們兩個，要說什麼？", "So... nice weather, huh?", "沉默的十秒鐘，好漫長喔。"], "resp": [["同事：「How was your weekend?」", "Pretty good! I went hiking.", "Weekend is how me.", "I am weekend you."], ["同事：「Crazy weather today, huh?」", "I know, it's so hot!", "Weather is crazy me.", "I am today you."], ["同事：「Any plans for the holiday?」", "I'm visiting my family.", "Plans is holiday me.", "I am plan you."], ["同事：「Did you try the new café downstairs?」", "Yes, their latte is great!", "Café is new me.", "I try you."]]}, "fear": {"name": "外國主管", "obstacle": "會議上突然點名", "taunts": ["Can you walk me through this?", "你剛剛那句是什麼意思？", "會議開始了，第一個請你報告。", "Any questions? 沒有嗎？"], "sent": [["Let me walk you through the numbers.", "我帶你看一下這些數字。"], ["I'll send you the update today.", "我今天會把進度寄給你。"], ["Could you repeat the question?", "可以再說一次問題嗎？"], ["I think we should try a new plan.", "我覺得我們應該試試新計畫。"]]}}, "band": {"fear": {"name": "佔位怪", "obstacle": "前排全被包包佔走", "taunts": ["這排我朋友都要來，不能坐。", "前排是我的，你要用英文說服我。", "包包也有佔一個位子喔。", "敢開口請我讓一下嗎？"], "sent": [["Excuse me, is this spot taken?", "不好意思，這個位置有人嗎？"], ["Could you move your bag, please?", "可以請你把包包移開嗎？"], ["Sorry, can I squeeze in here?", "抱歉，我可以擠進來嗎？"], ["Is anyone standing here?", "這裡有人站嗎？"]]}, "blank": {"name": "黃牛怪", "obstacle": "三倍價錢", "taunts": ["票要嗎？三倍價。", "Ticket? Cheap cheap!", "不會殺價？那就原價三倍。", "你英文講不贏我的啦。"], "resp": [["黃牛：「Need a ticket? Only 9,000!」", "No thanks, that's way too much.", "Ticket is need me.", "I am 9,000."], ["黃牛：「Front row seat, interested?」", "No thanks, I'll pass.", "Row is front me.", "I am interested you."], ["黃牛：「Last chance, final price!」", "Sorry, I'm not buying.", "Price is last me.", "I am chance."], ["黃牛：「Is this your first concert?」", "No, I've been to many.", "Concert is first me.", "I am concert you."]]}}, "grad": {"goldfish": {"name": "球怪獸", "obstacle": "丟了又要再丟", "taunts": ["丟球！再丟一次！再一次！", "這顆球英文叫什麼？", "球滾去對面了，你要追嗎？", "狗已經看不到你，只看得到我。"]}, "fear": {"name": "洗澡怪獸", "obstacle": "一聽到 bath 就逃", "taunts": ["泡泡已經準備好了～", "狗聽到「bath」就跑了。", "你要怎麼用英文叫牠回來？", "今天一定要洗，逃不掉的。"], "sent": [["Come here, it's bath time!", "過來，洗澡時間到了！"], ["Good boy, stay still.", "乖，不要動。"], ["Just five more minutes.", "再五分鐘就好。"], ["You'll smell so nice!", "洗完會香香的喔！"]]}}};
+const MONS_BASE=JSON.parse(JSON.stringify(MONS));
+function applyMons(){for(const k in MONS_BASE){delete MONS[k].resp;delete MONS[k].sent;Object.assign(MONS[k],JSON.parse(JSON.stringify(MONS_BASE[k])))}const rm=ROLE_MONS[S.cls]||{};for(const k in rm)Object.assign(MONS[k],rm[k]);S.monTypes=Object.keys(rm).length?Object.keys(rm):['goldfish','blank','fear']}
 /* travel content (遊俠 set) */
 const WORDS={easy:[['airport','機場'],['ticket','票'],['hotel','飯店'],['passport','護照'],['menu','菜單'],['map','地圖'],['taxi','計程車'],['beach','海灘'],['station','車站'],['luggage','行李']],
  hard:[['boarding','登機'],['customs','海關'],['reservation','預約'],['souvenir','紀念品'],['departure','出發'],['currency','貨幣'],['itinerary','旅遊行程'],['receipt','收據'],['platform','月台'],['direction','方向']]};
@@ -473,13 +500,13 @@ const CONTENT={
   folk:[['店員：「Can I help you find something?」','Yes, I am looking for a watch.','Help is me.','I find you.'],['觀光客：「Is this your first time here?」','Yes, I just arrived yesterday.','First is time me.','I am here time.'],['飯店人員：「Would you like a room upgrade?」','Yes, that would be great!','Room is up.','I upgrade you.'],['路人：「Nice bag! Where did you get it?」','Thanks! I got it at the duty free shop.','Bag is nice me.','I get bag you.'],['導遊：「Ready for the tour?」',"Yes, let's go!",'Tour is ready me.','I am a tour.']]
  },
  kid:{
-  word:{easy:[['apple','蘋果'],['cat','貓'],['dog','狗'],['book','書'],['red','紅色'],['school','學校'],['milk','牛奶'],['pencil','鉛筆']],
-   hard:[['teacher','老師'],['friend','朋友'],['library','圖書館'],['birthday','生日'],['homework','作業'],['playground','遊樂場'],['rainbow','彩虹'],['dinosaur','恐龍']]},
-  sent:{easy:[['I like dogs.','我喜歡狗。'],['This is my bag.','這是我的書包。'],['Good morning, teacher.','老師早安。'],['I am eight years old.','我八歲。'],['Can I play with you?','我可以跟你玩嗎？'],['I like ice cream.','我喜歡冰淇淋。']],
-   hard:[['My favorite color is blue.','我最喜歡的顏色是藍色。'],['I have two brothers and one sister.','我有兩個哥哥和一個妹妹。'],['Can I borrow your pencil, please?','我可以借你的鉛筆嗎？'],['I go to school by bus.','我搭公車上學。'],['We have English class on Monday.','我們星期一有英文課。'],["Let's play together after school.",'放學後我們一起玩吧。']]},
-  resp:{easy:[['老師：「How are you today?」','I am fine, thank you.','I am a cat.','Today is Monday you.'],['同學：「What is your name?」','My name is Amy.','I am name.','Name is yes.'],['同學：「Do you like cats?」','Yes, I do!','Yes, I am cat.','Cats is like.'],['老師：「How old are you?」','I am eight years old.','I am fine.','Old is eight me.'],['同學：「Do you want to play?」',"Sure, let's play!",'I want is play.','Play you me no.']],
-   hard:[['想跟老師借廁所，怎麼說？','May I go to the restroom, please?','I go toilet now.','Restroom me go.','You restroom, please.'],['想邀請同學來生日派對，怎麼說？','Would you like to come to my birthday party?','You come party me birthday.','Birthday is party you.','Come you, my party.'],['沒聽懂老師的問題，怎麼說？','Sorry, could you say that again?','What? I no listen.','Again say you.','I do not question.'],['同學跌倒了，想關心他，怎麼說？','Are you okay? Do you need help?','You fall, ha ha.','Okay you is?','Help you need me.'],['想跟同學借橡皮擦，怎麼說？','Can I borrow your eraser, please?','Give me eraser.','Eraser is borrow.','You eraser me.']]},
-  folk:[['同學：「Hi! Are you in my class?」','Yes, I am!','I am class.','Hi is yes.'],['小朋友：「Do you like dinosaurs?」',"Yes, they're so cool!",'Dinosaurs is me.','I dinosaur.'],['阿姨：「Where is your mom?」',"She's over there.",'Mom is where.','I am mom.'],["同學：「Let's play tag!」","Okay, you're it!",'Tag is me play.','No, I am tag.'],['老師：「Did you finish your homework?」','Yes, I did!','Homework is finish.','I finish you.']]
+  word:{easy:[['crush','暗戀的人'],['date','約會'],['class','班級'],['uniform','制服'],['breakfast','早餐'],['note','紙條'],['smile','微笑'],['shy','害羞']],
+   hard:[['confession','告白'],['relationship','感情'],['graduation','畢業'],['anniversary','紀念日'],['jealous','吃醋'],['classmate','同學'],['principal','校長'],['secret','秘密']]},
+  sent:{easy:[['Do you want to walk home together?','要一起走回家嗎？'],['I saved you a seat.','我幫你留了位子。'],['You look cute today.','你今天好可愛。'],['Let us study together.','我們一起讀書吧。'],['I bought you breakfast.','我幫你買了早餐。'],['See you after class.','下課見。']],
+   hard:[['Do you want to go to the movies this weekend?','這週末要不要去看電影？'],['I have liked you for a long time.','我喜歡你很久了。'],['Can you help me with my English homework?','可以教我英文作業嗎？'],['Happy one-month anniversary!','交往一個月快樂！'],['Do not tell anyone about us yet.','先別跟別人說我們的事。'],['Will you go to the prom with me?','你願意跟我一起去畢業舞會嗎？']]},
+  resp:{easy:[['他／她：「Did you eat breakfast?」','Not yet. Want to get some together?','Breakfast is me.','I am eat yes.'],['同學：「Are you two dating?」','Shh, it is a secret!','Dating is two.','Yes, I am date.'],['老師：「Why are you late?」','Sorry, the bus was late.','I am late you.','Late is bus me.'],['他／她：「Do you like this song?」','Yes, I love it!','Song is like.','I am song.'],['老闆娘：「Same as usual?」','Yes, please. Thank you!','Usual is me.','I same you.']],
+   hard:[['想約他／她週末看電影，怎麼說？','Do you want to see a movie this weekend?','You movie me weekend.','Movie is weekend you.','Weekend we is movie.'],['他／她生氣了，想道歉，怎麼說？','I am sorry. I did not mean to upset you.','Sorry you angry.','You is upset me.','No angry, okay?'],['被教官抓到牽手，想解釋，怎麼說？','We were just walking to class together.','Hand is no.','We class hand.','I not hold you.'],['想約他／她放學一起去早餐店，怎麼說？','Do you want to grab breakfast before class?','You breakfast me go.','Breakfast is go we.','Go eat we is.'],['想問他／她可不可以交換 IG，怎麼說？','Can I have your Instagram?','You Instagram give.','IG is me you.','Your IG is I.']]},
+  folk:[['同學：「Are you two going out?」',"Maybe... don't tell anyone!",'Going out is me.','I am two.'],['學長：「Is that your girlfriend?」','Yes, she is!','Girlfriend is that.','I am she.'],['早餐店阿姨：「Two milk teas again?」','Yes, two please!','Milk tea is two.','Again is me.'],['同學：「Did you finish the homework?」','Almost. Can I check my answers with you?','Homework is finish.','I finish you.'],['教官：「Where are you two going?」','To the library, sir!','Going is two.','We are where.']]
  },
  office:null,
  band:{
@@ -528,13 +555,13 @@ const CONTENT={
   folk:[['老朋友：「Morning! Tai chi today?」',"Of course! Let's go.",'Tai chi is me.','I am today.'],['路人：「Nice camera! Do you take photos?」','Yes, I love taking pictures of birds.','Camera is nice me.','I take you.'],['觀光客：「Is the temple open now?」','Yes, it opens at seven.','Temple is now.','I am open.'],['鄰居：「How is retirement?」','Wonderful! I finally have time to travel.','Retirement is me.','I retire you.'],['釣友：「Caught anything today?」','Just one small fish!','Fish is catch.','I am caught.']]
  },
  grad:{
-  word:{easy:[['resume','履歷'],['job','工作'],['interview','面試'],['salary','薪水'],['rent','房租'],['office','辦公室'],['skill','技能'],['goal','目標']],
-   hard:[['internship','實習'],['experience','經驗'],['application','申請'],['opportunity','機會'],['responsibility','責任'],['strength','優點'],['weakness','缺點'],['landlord','房東']]},
-  sent:{easy:[['I just graduated.','我剛畢業。'],['I am looking for a job.','我在找工作。'],['I studied marketing.','我主修行銷。'],['Thank you for having me.','謝謝你們邀請我。'],['I am a fast learner.','我學得很快。'],['When can I start?','我什麼時候可以開始？']],
-   hard:[['I did an internship at a tech company.','我在一間科技公司實習過。'],['My biggest strength is teamwork.','我最大的優點是團隊合作。'],['I am excited about this opportunity.','我對這個機會很期待。'],['Could you tell me more about the team?','可以多介紹一下團隊嗎？'],['Is the rent paid monthly?','房租是按月付嗎？'],['I would like to grow in this role.','我想在這個職位上成長。']]},
-  resp:{easy:[['面試官：「Tell me about yourself.」','I just graduated and I love marketing.','I am fine, thank you.','Myself is me.'],['面試官：「When can you start?」','I can start next Monday.','I start is Monday you.','Start is good.'],['房東：「Do you have any questions?」','Yes, is water included?','I am question.','No, I am a room.'],['HR：「Did you bring your resume?」','Yes, here it is.','Resume is bring.','I bring you.'],['學長：「Congratulations on graduating!」','Thank you so much!','Yes, I graduate you.','Graduating is me.']],
-   hard:[['面試官問你的缺點，想誠實又正面地回答，怎麼說？',"Sometimes I'm too detail-oriented, but I'm working on it.",'I have no weakness.','My weak is many.','I am bad at all.'],['想問面試結果什麼時候會通知，怎麼說？','When can I expect to hear back from you?','When you tell me result?','Result me when.','I wait you, when?'],['談薪水想委婉提出期望，怎麼說？','Based on my skills, I was hoping for a bit more.','Give me more money.','Salary is small me.','More, please, money.'],['第一天上班想自我介紹，怎麼說？',"Hi everyone, I'm the new marketing assistant.",'I am new, hello you.','New me, everyone.','Hello, I am work here new.'],['想問房東可不可以養貓，怎麼說？','Are pets allowed in the apartment?','Can cat live?','I have cat, okay?','Pet is allowed me?']]},
-  folk:[['學長：「Did you find a job yet?」',"Not yet, but I have an interview tomorrow.",'Job is find me.','I am yet.'],['路人：「Are you here for the job fair?」',"Yes, I'm looking for marketing jobs.",'The fair is job.','I here fair you.'],['同學：「Congrats on graduating!」','Thanks, you too!','Yes, I graduate.','Congrats is me.'],['房仲：「Are you looking for an apartment?」','Yes, something close to the MRT.','Apartment is look.','I am a room.'],['路人：「Good luck with your interview!」',"Thank you, I'm a bit nervous.",'Luck is interview me.','Good you luck.']]
+  word:{easy:[['dog','狗'],['leash','牽繩'],['walk','散步'],['park','公園'],['treat','零食'],['ball','球'],['bath','洗澡'],['puppy','小狗']],
+   hard:[['groomer','寵物美容師'],['veterinarian','獸醫'],['vaccine','疫苗'],['breed','品種'],['obedient','聽話的'],['harness','胸背帶'],['neighbor','鄰居'],['energetic','精力充沛的']]},
+  sent:{easy:[['Slow down, buddy!','慢一點啦！'],['Can I pet your dog?','我可以摸你的狗嗎？'],['He is very friendly.','牠很友善。'],['She is two years old.','牠兩歲了。'],['Sit! Good boy!','坐下！好乖！'],['Sorry, he is pulling me.','抱歉，牠一直拉我。']],
+   hard:[['I think my dog is walking me.','我覺得是我的狗在遛我。'],['Is your dog okay with other dogs?','你的狗可以跟別的狗玩嗎？'],['He needs his vaccine next week.','牠下週要打疫苗。'],['Could you trim her nails a little?','可以幫牠修一下指甲嗎？'],['Sorry, he just stole your sandwich.','抱歉，牠剛偷吃了你的三明治。'],['Does the dog park have a water fountain?','狗公園有飲水機嗎？']]},
+  resp:{easy:[['路人：「What a cute dog! What breed?」','He is a Shiba Inu.','Dog is cute me.','I am breed.'],['鄰居：「Is he friendly?」','Yes, he loves people!','Friendly is he.','I am friend.'],['路人：「Who is walking who?」','Ha ha, he is walking me!','Walk is who.','I am walk.'],['獸醫：「How is he eating?」','He eats well.','Eating is he.','I eat him.'],['美容師：「Short or long cut?」','A short cut, please.','Cut is me.','I am short.']],
+   hard:[['狗狗衝向陌生人，想道歉，怎麼說？','Sorry! He just wants to say hi.','Dog is run you.','Sorry, you dog.','He hi you is.'],['想問別人的狗能不能一起玩，怎麼說？','Can our dogs play together?','Dog play is we.','You dog my dog.','Play together dog is.'],['跟獸醫說狗狗不吃飯，怎麼說？','He has not been eating for two days.','Dog no eat two.','Eat is no him.','He is two eat.'],['狗狗撿到別人的球不還，怎麼說？','Sorry, he thinks it is his ball now.','Ball is his.','He ball you no.','Your ball he is.'],['想請美容師修短一點，怎麼說？','Could you make it a little shorter?','Short more you.','Cut is short me.','You shorter is.']]},
+  folk:[['路人：「Can I pet your dog?」','Sure, he loves it!','Pet is dog.','I am pet.'],['小朋友：「What is his name?」','His name is Mochi.','Name is he.','I am Mochi.'],['鄰居：「Did he pull you all the way here?」','Yes, he is the boss!','Pull is me.','I am here.'],['狗友：「Is he neutered?」','Yes, he is.','He is neuter you.','No, I am.'],['路人：「Does he bite?」','No, he is super gentle.','Bite is no.','I bite him.']]
  }
 };
 const CLASSES={
@@ -548,16 +575,16 @@ const CLASSES={
    {label:'SOUVENIR',v:{name:'紀念品 Souvenirs',en:'Is this a gift?',zh:'這是要送人的嗎？',ans:'Yes, can you wrap it?',acc:['yes it is','no it is for me','yes please wrap it','it is a gift'],extra:['the','gift'],item:'包裝好的禮物'}},
    {label:'STEAK',v:{name:'和牛串 Wagyu',en:'How would you like it cooked?',zh:'要幾分熟？',ans:'Medium rare, please.',acc:['medium please','well done please','rare please','medium rare'],extra:['very','good'],item:'和牛串'}},
    {label:'MANGO',v:{name:'芒果冰沙 Smoothie',en:'Regular or large?',zh:'一般還是大杯？',ans:'Large, please.',acc:['regular please','large','regular'],extra:['big','is'],item:'芒果冰沙'}}]},
- kid:{name:'學生',goal:'校園英文',scenes:'學校、同學、零食街',
-  origins:['下週要英文自我介紹','第一次參加英文夏令營','想跟外籍老師交朋友'],
-  future:['在英文夏令營的營火晚會上','在學校英文話劇的舞台上','在國外旅行時幫爸媽點餐'],line:'Hi! Can I play with you?',
-  buildings:[{label:'HOME',wall:'#efe2c4',roof:'#e63946'},{label:'BAKERY',wall:'#f6d27a',roof:'#f19c8a',awning:'#f19c8a'},null,{label:'LIBRARY',wall:'#a0704a',roof:'#2f6f6a'},{label:'TOY SHOP',wall:'#ffd166',roof:'#9d4edd',awning:'#9d4edd'},{label:'HOME',wall:'#cfe0f2',roof:'#3d6fb8'},{label:'SCHOOL'},{label:'HOME',wall:'#f3d9c6',roof:'#6b4a2b'},{label:'PET SHOP',wall:'#8ac926',roof:'#e0483e',awning:'#f6efe0'}],
-  stalls:[{label:'ICE',v:{name:'冰淇淋 Ice Cream',en:'What flavor do you want?',zh:'你要什麼口味？',ans:'Chocolate, please.',acc:['vanilla please','strawberry please','chocolate','vanilla','strawberry'],extra:['the','is'],item:'冰淇淋'}},
-   {label:'CANDY',v:{name:'糖果 Candy',en:'How many candies do you want?',zh:'你要幾顆糖？',ans:'Three, please.',acc:['two please','one please','five please','three'],extra:['many','candy'],item:'糖果'}},
-   {label:'JUICE',v:{name:'果汁 Juice',en:'Apple juice or orange juice?',zh:'蘋果汁還是柳橙汁？',ans:'Orange juice, please.',acc:['apple juice please','orange please','apple please'],extra:['or','apple'],item:'柳橙汁'}},
-   {label:'STICKER',v:{name:'貼紙 Stickers',en:'Which sticker do you like?',zh:'你喜歡哪張貼紙？',ans:'I like the dinosaur one.',acc:['the cat one','the dinosaur','i like the cat one','this one please','the dinosaur one'],extra:['a','is'],item:'恐龍貼紙'}},
-   {label:'COMICS',v:{name:'漫畫 Comics',en:'Do you like comic books?',zh:'你喜歡漫畫嗎？',ans:'Yes, I love them!',acc:['yes i do','no i do not','not really','yes i love them'],extra:['am','it'],item:'漫畫'}},
-   {label:'BALLOON',v:{name:'氣球 Balloons',en:'What color balloon do you want?',zh:'你要什麼顏色的氣球？',ans:'A red one, please.',acc:['blue please','a blue one please','red please','red','a yellow one please'],extra:['the','color'],item:'紅氣球'}}]},
+ kid:{name:'談戀愛的青春期學生',goal:'校園戀愛英文',scenes:'校園、早餐店、放學約會',
+  origins:['暗戀的轉學生接下來要出國了','想用英文寫一封情書','跟另一半約好一起考多益'],
+  future:['在畢業舞會上','在交換學生的歡送會上','兩個人第一次出國旅行時'],line:'Will you go to the prom with me?',
+  buildings:[{label:'BREAKFAST',wall:'#f6d27a',roof:'#e0483e',awning:'#f6efe0'},{label:'DRINKS',wall:'#ffd6e8',roof:'#a8547a',awning:'#e88fb8'},null,{label:'LIBRARY',wall:'#a0704a',roof:'#2f6f6a'},{label:'TUTORING',wall:'#e8eef5',roof:'#1d3557'},{label:'CLASSROOM',wall:'#efe2c4',roof:'#c0453a'},{label:'SCHOOL'},{label:'HOME',wall:'#f3d9c6',roof:'#c0453a'},{label:'MART',wall:'#f6efe0',roof:'#2a9d8f',awning:'#e0483e'}],
+  stalls:[{label:'PANCAKE',v:{name:'蛋餅 Egg Pancake',en:'Cheese or bacon?',zh:'要加起司還是培根？',ans:'Cheese, please.',acc:['bacon please','cheese','bacon','both please'],extra:['or','is'],item:'起司蛋餅'}},
+   {label:'MILK TEA',v:{name:'奶茶 Milk Tea',en:'Large or medium?',zh:'大杯還是中杯？',ans:'Two large, please.',acc:['large please','medium please','two medium please','large'],extra:['big','is'],item:'兩杯大冰奶'}},
+   {label:'ONIGIRI',v:{name:'飯糰 Rice Ball',en:'Do you want an egg in it?',zh:'要加蛋嗎？',ans:'Yes, please.',acc:['no thank you','no thanks','yes thank you'],extra:['egg','am'],item:'加蛋飯糰'}},
+   {label:'PENS',v:{name:'文具 Stationery',en:'Looking for a gift?',zh:'要找禮物嗎？',ans:'Yes, something cute.',acc:['yes please','yes something cute','just looking','a cute pen please'],extra:['gift','is'],item:'情侶筆'}},
+   {label:'CHICKEN',v:{name:'雞排 Fried Chicken',en:'Spicy or not?',zh:'要辣嗎？',ans:'A little spicy, please.',acc:['not spicy please','spicy please','no spice please','a little spicy'],extra:['very','is'],item:'雞排'}},
+   {label:'PHOTO',v:{name:'拍貼 Photo Booth',en:'How many photos?',zh:'要拍幾張？',ans:'Four, please.',acc:['two please','six please','four','four photos please'],extra:['many','is'],item:'情侶拍貼'}}]},
  office:{name:'外商上班族',goal:'職場英文',scenes:'開會、Email、客戶',
   origins:['主管是美國人','每天寫英文 email','要跟國外客戶簡報'],
   future:['在跨國視訊會議上','在客戶的簡報會議室裡','在年度大會的台上'],line:'Let me walk you through the main points.',
@@ -568,16 +595,16 @@ const CLASSES={
    {label:'BENTO',v:{name:'便當 Bento',en:'Rice or noodles?',zh:'要飯還是麵？',ans:'Rice, please.',acc:['noodles please','rice','noodles'],extra:['or','the'],item:'便當'}},
    {label:'SUSHI',v:{name:'壽司 Sushi',en:'Would you like some green tea?',zh:'要不要來杯綠茶？',ans:'Yes, please.',acc:['no thank you','no thanks','yes thank you'],extra:['tea','am'],item:'壽司'}},
    {label:'SMOOTHIE',v:{name:'果昔 Smoothie',en:'Would you like to add protein?',zh:'要加蛋白粉嗎？',ans:'No, thank you.',acc:['yes please','no thanks','yes thank you'],extra:['add','not'],item:'果昔'}}]},
- grad:{name:'畢業新鮮人',goal:'求職＋獨立生活',scenes:'面試、租屋、上班第一天',
-  origins:['明天英文面試','第一次自己租屋','下週外商報到'],
-  future:['在第一份工作的報到日','在外商的面試會議室裡','在新公司的迎新午餐上'],line:'I am excited about this opportunity.',
-  buildings:[{label:'DORM',wall:'#efe2c4',roof:'#457b9d'},{label:'CAFE',wall:'#6b4a2b',roof:'#f2c443',awning:'#e0483e'},null,{label:'JOB FAIR',wall:'#ffd166',roof:'#1d3557'},{label:'PRINT',wall:'#e8eef5',roof:'#3d4656',awning:'#3d4656'},{label:'APARTMENT',wall:'#cfe0f2',roof:'#6b4a2b'},{label:'HR CENTER'},{label:'GYM',wall:'#f3d9c6',roof:'#e63946'},{label:'RAMEN',wall:'#2f6f6a',roof:'#e0483e',awning:'#f6efe0'}],
-  stalls:[{label:'COFFEE',v:{name:'咖啡 Coffee',en:'Long day? What can I get you?',zh:'辛苦了，要喝什麼？',ans:'A latte, please.',acc:['an americano please','coffee please','a coffee please','latte please'],extra:['the','want'],item:'拿鐵'}},
-   {label:'NOODLES',v:{name:'麵攤 Noodles',en:'Small or large bowl?',zh:'小碗還是大碗？',ans:'Large, please.',acc:['small please','large','small','a large bowl please'],extra:['big','is'],item:'牛肉麵'}},
-   {label:'PRINT',v:{name:'履歷影印 Print',en:'How many copies do you need?',zh:'你要印幾份？',ans:'Five copies, please.',acc:['ten copies please','three copies please','five please','five copies'],extra:['many','is'],item:'5 份履歷'}},
-   {label:'SUITS',v:{name:'西裝店 Suits',en:'What size do you wear?',zh:'你穿什麼尺寸？',ans:'Medium, please.',acc:['small please','large please','medium','small','large'],extra:['size','is'],item:'面試西裝'}},
-   {label:'PHOTO',v:{name:'證件照 Photo',en:'Ready? Say cheese!',zh:'準備好了嗎？說 cheese！',ans:'Cheese!',acc:['cheese','okay cheese'],extra:['ready','say'],item:'證件照'}},
-   {label:'TEA',v:{name:'手搖飲 Bubble Tea',en:'How sweet do you want it?',zh:'甜度要多少？',ans:'Half sugar, please.',acc:['no sugar please','less sugar please','half sugar','full sugar please'],extra:['very','is'],item:'半糖珍奶'}}]},
+ grad:{name:'遛狗被狗遛的人',goal:'寵物生活英文',scenes:'公園、寵物店、狗狗社交',
+  origins:['柴犬每天都拖著你衝刺','狗狗在公園交了外國朋友','鄰居的狗友都說英文'],
+  future:['在東京的狗狗咖啡廳裡','帶狗狗參加國外狗展時','在紐約中央公園遛狗時'],line:'Sorry, I think my dog is walking me!',
+  buildings:[{label:'HOME',wall:'#efe2c4',roof:'#457b9d'},{label:'DOG CAFE',wall:'#f6d27a',roof:'#8a5a35',awning:'#e0483e'},null,{label:'VET',wall:'#e8f4f2',roof:'#2a9d8f'},{label:'GROOMING',wall:'#ffd6e8',roof:'#a8547a',awning:'#e88fb8'},{label:'APARTMENT',wall:'#cfe0f2',roof:'#6b4a2b'},{label:'DOG PARK'},{label:'PET SHOP',wall:'#8ac926',roof:'#e0483e',awning:'#f6efe0'},{label:'BAKERY',wall:'#f3d9c6',roof:'#c0453a',awning:'#f19c8a'}],
+  stalls:[{label:'TREATS',v:{name:'寵物零食 Treats',en:'Chicken or beef treats?',zh:'雞肉還是牛肉口味？',ans:'Chicken, please.',acc:['beef please','chicken','beef'],extra:['or','is'],item:'雞肉零食'}},
+   {label:'BAGS',v:{name:'便便袋 Poop Bags',en:'One roll or three?',zh:'一捲還是三捲？',ans:'Three, please.',acc:['one please','three rolls please','three','one roll please'],extra:['many','is'],item:'三捲便便袋'}},
+   {label:'COFFEE',v:{name:'咖啡 Coffee',en:'Want a puppuccino for your dog?',zh:'要幫狗狗點一杯狗狗奶泡嗎？',ans:'Yes, please!',acc:['no thank you','yes please','sure','yes thank you'],extra:['dog','am'],item:'狗狗奶泡'}},
+   {label:'TOYS',v:{name:'玩具 Dog Toys',en:'A ball or a rope?',zh:'球還是拔河繩？',ans:'A ball, please.',acc:['a rope please','ball please','rope please','a ball'],extra:['or','the'],item:'網球'}},
+   {label:'CLOTHES',v:{name:'狗衣服 Dog Clothes',en:'What size is your dog?',zh:'你的狗穿什麼尺寸？',ans:'Small, please.',acc:['medium please','large please','small','medium'],extra:['size','is'],item:'狗狗雨衣'}},
+   {label:'FROYO',v:{name:'狗狗冰淇淋 Dog Ice Cream',en:'Peanut butter or banana?',zh:'花生醬還是香蕉口味？',ans:'Peanut butter, please.',acc:['banana please','peanut butter','banana'],extra:['or','is'],item:'狗狗冰淇淋'}}]},
  mom:{name:'小孩不在家的媽媽',goal:'生活＋視訊英文',scenes:'市場、視訊、出國探親',
   origins:['孩子都去國外念書了','下個月要飛去看女兒','終於有時間學英文'],
   future:['在倫敦機場見到兒子時','在女兒的畢業典禮上','在國外超市買菜時'],line:'I am so proud of you, sweetie.',
@@ -588,7 +615,7 @@ const CLASSES={
    {label:'FLOWER',v:{name:'花攤 Flowers',en:'Roses or lilies?',zh:'玫瑰還是百合？',ans:'Lilies, please.',acc:['roses please','roses','lilies'],extra:['the','is'],item:'百合花'}},
    {label:'TEA',v:{name:'茶葉 Tea Leaves',en:'Would you like to try some?',zh:'要不要試喝看看？',ans:'Sure, thank you.',acc:['yes please','no thank you','sure','yes thank you'],extra:['try','am'],item:'高山茶'}},
    {label:'FRUIT',v:{name:'水果 Fruit',en:'Do you need a bag?',zh:'需要袋子嗎？',ans:'No, I have one.',acc:['yes please','no thanks','no thank you','no i have one'],extra:['bag','is'],item:'蘋果'}}]},
- band:{name:'聽團仔',goal:'音樂祭英文',scenes:'音樂祭、周邊攤、跟樂手聊天',
+ band:{name:'趴竿聽團仔',goal:'音樂祭英文',scenes:'音樂祭、周邊攤、跟樂手聊天',
   origins:['第一次去國外音樂祭','想跟外國樂手聊天','每週都在 Live house'],
   future:['在日本音樂祭的前排','在倫敦 Live house 跟樂手合照時','在音樂祭的露營區'],line:'That last song was amazing!',
   buildings:[{label:'CAMP',wall:'#f2c443',roof:'#e0483e'},{label:'MERCH',wall:'#2b2f3a',roof:'#9d4edd',awning:'#9d4edd'},null,{label:'MAIN STAGE',wall:'#2b2f3a',roof:'#17203a'},{label:'RECORDS',wall:'#e8d3b0',roof:'#3d4656',awning:'#e0483e'},{label:'CAMP',wall:'#5d86cf',roof:'#f6efe0'},{label:'SIDE STAGE',wall:'#3d4656',roof:'#17203a'},{label:'GUITARS',wall:'#8a5a35',roof:'#2b2f3a'},{label:'FOOD',wall:'#f08a3c',roof:'#2a9d8f',awning:'#f6efe0'}],
@@ -634,14 +661,14 @@ const C=()=>CONTENT[S.cls];
 Object.assign(CLASSES.engineer,{look:{grass:['#e9d29a','#d9bd7c','#f4e2b0'],side:['#f6efe0','#ddd3bf'],lane:['#b07a4a','#8a5a35'],laneStyle:'deck',tree:'palm',deco:'lux',facade:'glass',road:['#262a35','#1e212a','#323745','#ff6fb5'],edge:'#c9a24a'},
   hello:['Welcome! First time here?','Hi! On vacation?','Hello! Nice to see you!','Oh hi! Looking for something?'],
   folkLooks:[{h:'#2a1d14',b:'#e0483e',g:'#3d4656',s:'#d9a27a'},{h:'#1e1410',b:'#2a9d8f',g:'#f6efe0',s:'#f1c7a4'},{h:'#8a5a35',b:'#f2c443',g:'#2b3550',s:'#8a5a3c'},{h:'#1e1410',b:'#f6efe0',g:'#457b9d',s:'#d9a27a'},{h:'#a5532e',b:'#f19c8a',g:'#6b7280',s:'#f1c7a4'},{h:'#2a1d14',b:'#8ac926',g:'#2b3550',s:'#8a5a3c'},{h:'#c9ccd3',b:'#5d86cf',g:'#4a4f5c',s:'#f1c7a4'},{h:'#1e1410',b:'#f08a3c',g:'#2b3550',s:'#d9a27a'},{h:'#2a1d14',b:'#9d4edd',g:'#3d4656',s:'#f1c7a4'}]});
-Object.assign(CLASSES.kid,{look:{grass:['#7cc957','#66b043','#98dd72'],side:['#eadcb8','#cdbd96'],lane:['#e0483e','#2f5da8','#f2c443','#7bc24f'],laneStyle:'mat',tree:'fruit',deco:'kid',facade:'gable',road:['#5a5f6b','#4f5460','#666c79','#f6efe0'],edge:'#ffd166',zebra:['#ffd166','#e0483e']},
-  hello:['Hi! Want to be friends?','Hey! Are you new at school?','Hello! Look at my balloon!','Hi! Do you want to play?'],
-  folkLooks:[{h:'#2a1d14',b:'#f6efe0',g:'#1d3557',s:'#f1c7a4'},{h:'#1e1410',b:'#f6efe0',g:'#e63946',s:'#d9a27a'},{h:'#8a5a35',b:'#ffd166',g:'#1d3557',s:'#f1c7a4'},{h:'#a5532e',b:'#f6efe0',g:'#1d3557',s:'#f1c7a4'},{h:'#2a1d14',b:'#8ac926',g:'#457b9d',s:'#8a5a3c'},{h:'#c9ccd3',b:'#9d4edd',g:'#6b7280',s:'#f1c7a4'},{h:'#1e1410',b:'#f6efe0',g:'#1d3557',s:'#d9a27a'},{h:'#f2c443',b:'#f19c8a',g:'#1d3557',s:'#f1c7a4'},{h:'#2a1d14',b:'#5d86cf',g:'#f6efe0',s:'#d9a27a'}]});
+Object.assign(CLASSES.kid,{look:{grass:['#7cc957','#66b043','#98dd72'],side:['#eadcb8','#cdbd96'],lane:['#c0453a','#a83a30'],laneStyle:'tile',tree:'fruit',deco:'kid',facade:'gable',road:['#5a5f6b','#4f5460','#666c79','#f6efe0'],edge:'#ffd166',zebra:['#ffd166','#e0483e']},
+  hello:['Ooh, are you two together?','Hey lovebirds! Going to class?','Hi! Is that your boyfriend?','Morning! Did you finish the homework?'],
+  folkLooks:[{h:'#2a1d14',b:'#f6efe0',g:'#1d3557',s:'#f1c7a4'},{h:'#1e1410',b:'#f6efe0',g:'#1d3557',s:'#d9a27a'},{h:'#8a5a35',b:'#f6efe0',g:'#1d3557',s:'#f1c7a4'},{h:'#1e1410',b:'#cfe0f2',g:'#1d3557',s:'#f1c7a4'},{h:'#2a1d14',b:'#f6efe0',g:'#3d4656',s:'#8a5a3c'},{h:'#a5532e',b:'#f6efe0',g:'#1d3557',s:'#f1c7a4'},{h:'#1e1410',b:'#f6efe0',g:'#2b3550',s:'#d9a27a'},{h:'#2a1d14',b:'#cfe0f2',g:'#3d4656',s:'#f1c7a4'},{h:'#e8c07a',b:'#f6efe0',g:'#1d3557',s:'#f1c7a4'}]});
 Object.assign(CLASSES.office,{look:{grass:['#4f8f3a','#427a31','#5fa046'],side:['#c9ccd3','#aeb2bb'],lane:['#9aa0aa','#868c96'],laneStyle:'tile',tree:'hedge',deco:'office',facade:'glass',road:['#3a3f4a','#33373f','#454b57','#f6efe0'],edge:'#e8e4d8'},
   hello:['Good morning! Busy day?','Hi there, do you work around here?','Excuse me, quick question?','Hey! Coffee break?'],
   folkLooks:[{h:'#2a1d14',b:'#3d4656',g:'#1d3557',s:'#f1c7a4'},{h:'#1e1410',b:'#1d3557',g:'#1d3557',s:'#d9a27a'},{h:'#8a5a35',b:'#f6efe0',g:'#3d4656',s:'#f1c7a4'},{h:'#c9ccd3',b:'#6b7280',g:'#2b3550',s:'#f1c7a4'},{h:'#a5532e',b:'#3d4656',g:'#3d4656',s:'#f1c7a4'},{h:'#1e1410',b:'#f6efe0',g:'#1d3557',s:'#8a5a3c'},{h:'#2a1d14',b:'#9d0208',g:'#2b3550',s:'#d9a27a'},{h:'#f2c443',b:'#1d3557',g:'#1d3557',s:'#f1c7a4'},{h:'#2a1d14',b:'#457b9d',g:'#3d4656',s:'#8a5a3c'}]});
-Object.assign(CLASSES.grad,{look:{grass:['#5fae3f','#4f9a35','#78c853'],side:['#cfc7b8','#b5ad9e'],lane:['#b5654a','#96503a'],laneStyle:'brick',tree:'blossom',deco:'grad',facade:'gable'},
-  hello:['Hey! Congrats on graduating!','Hi! Are you here for the job fair?','Oh hi! Which company are you visiting?','Hello! Nervous about interviews?'],
+Object.assign(CLASSES.grad,{look:{grass:['#7ccf52','#68b843','#96e06c'],side:['#e3d6b4','#cbbd98'],lane:['#c9a27a','#b08a62'],laneStyle:'deck',tree:'fruit',deco:'dog',facade:'gable',road:['#b9a27c','#a99270','#c7b18a',null],edge:'#8a7350'},
+  hello:['Aww, what a cute dog!','Hi! Is he pulling you again?','Oh hello, little guy!','Hey! Can my dog say hi?'],
   folkLooks:[{h:'#2a1d14',b:'#9d4edd',g:'#457b9d',s:'#f1c7a4'},{h:'#1e1410',b:'#2a9d8f',g:'#457b9d',s:'#d9a27a'},{h:'#8a5a35',b:'#e63946',g:'#2b3550',s:'#f1c7a4'},{h:'#1e1410',b:'#3d4656',g:'#1d3557',s:'#8a5a3c'},{h:'#a5532e',b:'#f2c443',g:'#457b9d',s:'#f1c7a4'},{h:'#2a1d14',b:'#f6efe0',g:'#1d3557',s:'#d9a27a'},{h:'#c9ccd3',b:'#5d86cf',g:'#457b9d',s:'#f1c7a4'},{h:'#1e1410',b:'#f08a3c',g:'#2b3550',s:'#d9a27a'},{h:'#2a1d14',b:'#1d3557',g:'#1d3557',s:'#f1c7a4'}]});
 Object.assign(CLASSES.mom,{look:{grass:['#86c35e','#72ad4c','#a2d978'],side:['#ead8bd','#d3bf9f'],lane:['#c9a27a','#b08a62'],laneStyle:'stone',tree:'fruit',deco:'mom',facade:'tile',road:['#6b6157','#5f564d','#786d62','#f6efe0'],edge:'#f6efe0'},
   hello:['Good morning! Shopping today?','Hi dear! How are your kids?','Hello! The fish is fresh today!','Oh hi! Lovely weather, right?'],
@@ -659,14 +686,14 @@ Object.assign(CLASSES.band,{look:{grass:['#6aa84f','#5a9243','#80bd62'],side:['#
 Object.assign(CLASSES.kpop,{look:{grass:['#7cc957','#66b043','#98dd72'],side:['#f6efe0','#e2d8c3'],lane:['#f3d6e6','#e4bdd3'],laneStyle:'tile',tree:'blossom',deco:'kpop',facade:'glass',lant:'#ff6fb5',poster:'kpop'},
   hello:['Hi! Are you here for the concert?','Omg, I love your outfit!','Hey! Who is your bias?','Hi! Want to trade photo cards?'],
   folkLooks:[{h:'#ff6fb5',b:'#f6efe0',g:'#17203a',s:'#f1c7a4'},{h:'#2a1d14',b:'#ffd6e8',g:'#9d4edd',s:'#f1c7a4'},{h:'#c9a0ef',b:'#2b2f3a',g:'#2b2f3a',s:'#d9a27a'},{h:'#1e1410',b:'#5fc8e8',g:'#f6efe0',s:'#f1c7a4'},{h:'#f2c443',b:'#ff6fb5',g:'#17203a',s:'#f1c7a4'},{h:'#2a1d14',b:'#9d4edd',g:'#f6efe0',s:'#8a5a3c'},{h:'#e8e8e8',b:'#e88fb8',g:'#2b2f3a',s:'#f1c7a4'},{h:'#1e1410',b:'#f6efe0',g:'#ff6fb5',s:'#d9a27a'},{h:'#a5532e',b:'#c9a0ef',g:'#2b2f3a',s:'#f1c7a4'}]});
-const LAYOUT_OF={overtime:'crossM',engineer:'beach',kid:'market',office:'cross',grad:'campus',mom:'ring',retiree:'park',band:'fest',kpop:'arena'};
+const LAYOUT_OF={overtime:'crossM',engineer:'beach',kid:'market',office:'cross',grad:'park',mom:'ring',retiree:'park',band:'fest',kpop:'arena'};
 for(const k in CLASSES)CLASSES[k].layout=LAYOUT_OF[k];
 let LK=CLASSES.office.look;
 
 /* ---------- levels ---------- */
 const LEVELS=[
  {title:'Level 1 · 白天',sub:'小怪獸上街了',speed:18,max:1,list:['goldfish'],diff:'easy',tint:null,glow:0},
- {title:'Level 2 · 黃昏',sub:'怪獸又出來了',speed:21,max:1,list:['fear'],diff:'mix',tint:'rgba(255,110,40,.18)',glow:.22},
+ {title:'Level 2 · 下午',sub:'怪獸又出來了',speed:21,max:1,list:['fear'],diff:'mix',tint:null,glow:0},
  {title:'Level 3 · 夜晚',sub:'年獸來了！答對牠的難題就通關',speed:22,max:1,list:[],boss:true,diff:'hard',tint:'rgba(10,16,48,.55)',glow:.5}
 ];
 
@@ -709,6 +736,7 @@ function buildLayout(key){
 }
 
 /* ---------- HQ room ---------- */
+const HQ_HELLO={"overtime": "晚上九點還沒下班？我要哭了。", "mom": "今天就是你的時間，歡迎光臨。", "kid": "叔叔我在你這年紀的時候，也是這麼開心的。", "grad": "狗先坐下。對，包含你。", "engineer": "分紅入帳了？先別急著買機票，你連 \"upgrade\" 都還不會。", "office": "嗨，今天又逃過 small talk 了嗎？", "retiree": "叔叔好！聽說你在公園下棋輸給外國人？", "band": "剛剛前面的人手機錄影有遮到你嗎？", "kpop": "要跟我一起隨機舞蹈嗎？"};
 const CREW=[
  {id:'explorer',spr:'explorer',name:'Catcher',tag:'CATCHER',tx:4,ty:6,line:'嗨！我是 Catcher，受傷了找我回血。',skill:'抓提示',patrol:[[4,6],[4,8],[5,9],[3,8]]},
  {id:'coach',spr:'coach',name:'Trainer',tag:'TRAINER',tx:8,ty:7,line:'我是 Trainer，錯的題目我陪你再練一次！',skill:'加油 +15 集氣',patrol:[[8,7],[9,7],[9,8],[7,8]]},
@@ -729,7 +757,7 @@ function makeInside(){
 }
 const STREET={name:'street',cols:SCOLS,rows:SROWS,grid:null,bg:null},ROOM=makeRoom(),INSIDE=makeInside();
 buildLayout('market');
-function applyTheme(){const th=CLASSES[S.cls];LK=th.look;buildLayout(th.layout);LOOKS.splice(0,LOOKS.length,...th.folkLooks);
+function applyTheme(){const th=CLASSES[S.cls];applyMons();LK=th.look;buildLayout(th.layout);LOOKS.splice(0,LOOKS.length,...th.folkLooks);
   BUILDINGS.forEach((b,i)=>Object.assign(b,th.buildings[i]||{},{kind:LAY.b[i].kind}));
   STALLS.splice(0,STALLS.length,...LAY.stalls.map(([x,y],i)=>({...STALL_STYLE[i],...th.stalls[i],v:{...th.stalls[i].v},x,y})));
   buildStreetBg();makeFolk()}
@@ -893,6 +921,9 @@ function drawDeco(c){
   if(d==='office'){c.fillStyle='#aeb2bb';c.fillRect(A.x+2,A.y+4,44,24);c.fillStyle='#5d86cf';c.fillRect(A.x+5,A.y+7,38,18);c.fillStyle='#a8dadc';c.fillRect(A.x+10,A.y+10,6,2);c.fillRect(A.x+28,A.y+18,8,2);c.fillStyle='#d9d4c8';c.fillRect(A.x+21,A.y+8,6,10);c.fillStyle='#bfe3ff';c.fillRect(A.x+23,A.y+2,2,8);
     const bench=(x,y)=>{c.fillStyle='#8a5a35';c.fillRect(x+1,y+8,14,4);c.fillStyle='#6b4a2b';c.fillRect(x+1,y+4,14,2);c.fillStyle='#3d4656';c.fillRect(x+2,y+12,2,4);c.fillRect(x+12,y+12,2,4)};bench(B.x,B.y+4);bench(Cc.x,Cc.y+4);
     for(const [x,y] of D){c.fillStyle='#aeb2bb';c.fillRect(x*TS+7,y*TS,2,32);c.fillStyle=['#2f5da8','#e63946','#2a9d8f'][x%3];c.fillRect(x*TS+9,y*TS+1,7,5)}}
+  if(d==='dog'){c.fillStyle='#8a5a35';for(let i=0;i<46;i+=6)c.fillRect(A.x+1+i,A.y+12,2,16);c.fillRect(A.x+1,A.y+16,46,2);c.fillRect(A.x+1,A.y+24,46,2);c.fillStyle='#f6efe0';c.fillRect(A.x+8,A.y+1,32,11);c.fillStyle='#e0483e';c.fillRect(A.x+8,A.y+1,32,2);txt(c,'DOG PARK',A.x+24,A.y+7,'#2b3550',6);
+    const hyd=(x,y)=>{c.fillStyle='#e0483e';c.fillRect(x+5,y+8,6,14);c.fillRect(x+3,y+12,10,3);c.fillStyle='#9d0208';c.fillRect(x+5,y+6,6,3);c.fillRect(x+5,y+20,6,2)};hyd(B.x,B.y+4);hyd(Cc.x,Cc.y+4);
+    for(const [x,y] of D){c.fillStyle='#3d4656';c.fillRect(x*TS+7,y*TS+2,2,28);c.fillStyle='#2a9d8f';c.fillRect(x*TS+3,y*TS+8,10,9);c.fillStyle='#f6efe0';c.fillRect(x*TS+5,y*TS+10,6,5);c.fillStyle='#2b3550';c.fillRect(x*TS+7,y*TS+11,2,2)}}
   if(d==='grad'){c.fillStyle='#f6efe0';c.fillRect(A.x+2,A.y+8,44,22);for(let i=0;i<44;i++){c.fillStyle=Math.floor(i/4)%2?'#f6efe0':'#1d3557';c.fillRect(A.x+2+i,A.y+2,1,7)}c.fillStyle='#1d3557';c.fillRect(A.x+8,A.y+12,32,8);txt(c,'CAREER',A.x+24,A.y+16,'#ffd166',6);
     const bal=(x,y)=>{['#e63946','#ffd166','#5d86cf'].forEach((col,i)=>{c.fillStyle='#3d4656';c.fillRect(x+4+i*4,y+10,1,14);c.fillStyle=col;c.fillRect(x+2+i*4,y+2+(i%2)*3,5,6)})};bal(B.x,B.y);bal(Cc.x,Cc.y);
     for(const [x,y] of D){c.fillStyle='#3d4656';c.fillRect(x*TS+7,y*TS,2,30);c.fillStyle='#9d0208';c.fillRect(x*TS+1,y*TS+2,14,9);c.fillStyle='#ffd166';c.fillRect(x*TS+3,y*TS+4,10,1)}}
@@ -1047,10 +1078,10 @@ function makeTask(type){
     return{kind:'pick',label:'選出正確的單字',en:zh,zh:'選出對應的英文單字（也可以直接唸出來）',ans:en,mode:'options',options:shuffle([en,...others]),say:null};
   }
   if(type==='blank'){
-    const r=drawFrom(S.cls+'r'+d,C().resp[d]);const m=r[0].match(/「(.+)」/);
+    const r=MONS.blank.resp?drawFrom(S.cls+'mr',MONS.blank.resp):drawFrom(S.cls+'r'+d,C().resp[d]);const m=r[0].match(/「(.+)」/);
     return{kind:'respond',label:'選出最適合的回應',en:r[0],zh:'選出最適合的回應（也可以直接講出來）',ans:r[1],mode:'options',options:shuffle(r.slice(1)),say:m?m[1]:null};
   }
-  const [en,zh]=drawFrom(S.cls+'s'+d,C().sent[d]);const canon=tokens(en);
+  const [en,zh]=MONS.fear.sent?drawFrom(S.cls+'ms',MONS.fear.sent):drawFrom(S.cls+'s'+d,C().sent[d]);const canon=tokens(en);
   return{kind:'say',label:'把這句話說出來',en,zh:zh+'　→ 按麥克風大聲唸出來（沒有麥克風就排字）',ans:en,mode:'tiles',joiner:' ',canon,items:shuffle(canon),say:en};
 }
 function vendorTask(s){const canon=tokens(s.v.ans);return{kind:'order',label:'點餐',en:s.v.en,zh:s.v.zh,ans:s.v.ans,acc:s.v.acc,mode:'tiles',joiner:' ',canon,items:shuffle([...canon,...s.v.extra]),say:s.v.en}}
@@ -1081,7 +1112,7 @@ function drawFood(){$('#foodPill').textContent='攤位 '+S.foods.size+'/'+(STALL
 function renderGoals(){if(!S)return;const el=$('#goals');el.innerHTML='';
   const h=document.createElement('div');h.className='gh';h.textContent='目標';el.append(h);
   const total=LEVELS.reduce((a,l)=>a+(l.boss?MONS.nian.hp:l.list.length),0);
-  const items=[['怪獸＋年獸',Math.min(S.goalKills||0,total),total,'白天、黃昏的怪獸和夜晚的年獸，全部加起來'],['聊天',Math.min(S.chats,3),3,'跟 3 個人用英文聊天（含房子裡的人）'],['集氣',Math.min(chargeRaw(),CHARGE_MAX),CHARGE_MAX,'每 30 秒跳出一次加速集氣，集氣越高折扣越高','NT$'+discountFor(chargeRaw())]];
+  const items=[['怪獸＋年獸',Math.min(S.goalKills||0,total),total,'白天、下午的怪獸和夜晚的年獸，全部加起來'],['聊天',Math.min(S.chats,3),3,'跟 3 個人用英文聊天（含房子裡的人）'],['集氣',Math.min(chargeRaw(),CHARGE_MAX),CHARGE_MAX,'開場和最後 30 秒各有一次加速集氣，集氣越高折扣越高','NT$'+discountFor(chargeRaw())]];
   for(const [t,n,m,full,lab] of items){const d=document.createElement('div');d.className='goal'+(n>=m?' done':'');d.title=full;const gt=document.createElement('div');gt.className='gt';const sp=document.createElement('span');sp.textContent=(n>=m?'✓ ':'')+t;const bb=document.createElement('b');bb.textContent=lab||n+'/'+m;gt.append(sp,bb);
     const gb=document.createElement('div');gb.className='gb';const i=document.createElement('i');i.style.width=Math.round(n/m*100)+'%';gb.append(i);d.append(gt,gb);el.append(d)}}
 function drawGoal(){renderGoals();const g=$('#goalPill');
@@ -1095,6 +1126,7 @@ function answerTask(){if(S.talk&&S.talk.task)return S.talk.task;if(S.battle)retu
 const sideTalk=()=>!!(S.talk&&S.talk.task);
 function refreshQ(){
   const t=answerTask(),vendor=!!(S.talk&&S.talk.kind==='vendor');
+  {const qc=$('#qClose');qc.hidden=!(t&&!S.battle&&S.talk&&(S.talk.kind==='folk'||vendor));qc.textContent=vendor?'不點了':'不聊了'}
   const who=$('#qWho');$('#qbox').classList.toggle('active',!!t);$('#qbox').classList.toggle('side',!!t&&!S.battle);
   if(vendor){who.textContent='老闆';who.style.background='var(--orange)'}
   else if(S.talk&&S.talk.kind==='review'){who.textContent='複習';who.style.background='var(--green)'}
@@ -1224,7 +1256,7 @@ function vendorPoint(s){return{x:(s.x+1)*TS+8,y:(s.y+2)*TS+11}}
 function openVendor(s){
   if(S.foods.has(s.label)){S.talk={kind:'info',s};dlg(s.v.name,['老闆：「',{en:'Thank you! Come again!'},'」你已經買過 '+s.v.item+' 了。'],[{label:'離開',on:closeTalk}],true);return}
   S.talk={kind:'vendor',s,task:vendorTask(s)};
-  dlg(s.v.name,['老闆：「',{en:s.v.en},'」',' 在下方用英文回答（講或排字）。'],[{label:'聽老闆說',on:()=>speak(s.v.en)},{label:'不點了',on:closeTalk}],true);
+  $('#dlg').hidden=true;$('#ctrlHint').hidden=true;
   refreshQ();speak(s.v.en);
 }
 function vendorDone(method){
@@ -1289,7 +1321,7 @@ function openFolk(f){
   const t=f.task;t.removed=[];f.wait=1e9;f.face=S.p.x<f.x?-1:1;
   S.talk={kind:'folk',f,task:t};
   const ask=t.mode==='options'&&t.say;
-  dlg((f.title||'路人 Passerby'),ask?['「',{en:t.say},'」 在下方選出（或講出）最好的回應。']:['他想聽你用英文說一句話：看下方題目，講出來或排字。'],[{label:ask?'再聽一次':'聽這句',on:()=>speak(ask?t.say:t.ans)},{label:'不聊了',on:closeTalk}]);
+  $('#dlg').hidden=true;$('#ctrlHint').hidden=true;
   refreshQ();if(ask)speak(t.say);
 }
 function folkDone(method){
@@ -1303,14 +1335,15 @@ function interact(){if(S.talk)return;const it=nearest();if(it)openIt(it)}
 
 /* ---------- monsters ---------- */
 function alive(){return S.mons.filter(m=>m.state==='chase')}
-function pickSpawn(){
+function pickSpawn(near){
   const saved=G;G=STREET;const [px,py]=S.scene==='street'?tileOf(S.p):HQX;const d=bfs(px,py);G=saved;
+  if(near){const c=SPAWNS.filter(s=>d[s[1]*SCOLS+s[0]]>=5).sort((a,b)=>d[a[1]*SCOLS+a[0]]-d[b[1]*SCOLS+b[0]]);if(c.length)return c[0]}
   const ok=SPAWNS.filter(s=>{const v=d[s[1]*SCOLS+s[0]];return v>=12&&!S.mons.some(m=>Math.hypot(m.x-(s[0]*TS+8),m.y-(s[1]*TS+11))<40)});
   if(ok.length)return ok[Math.random()*ok.length|0];
   let far=SPAWNS[0],fv=-1;for(const s of SPAWNS){const v=d[s[1]*SCOLS+s[0]];if(v>fv){fv=v;far=s}}return far;
 }
 function spawn(type){
-  const [sx,sy]=pickSpawn();const m={id:++S.uid,type,x:sx*TS+8,y:sy*TS+11,face:-1,state:'chase',t:0,rush:0,moving:false,task:makeTask(type),hp:MONS[type].hp||1};
+  const near=!S.firstSpawn&&type!=='nian';S.firstSpawn=true;const [sx,sy]=pickSpawn(near);const m={id:++S.uid,type,x:sx*TS+8,y:sy*TS+11,face:-1,state:'chase',t:0,rush:near?2500:0,moving:false,task:makeTask(type),hp:MONS[type].hp||1};
   S.mons.push(m);if(type==='nian'){S.boss=m;drawGoal()}
   const tl=MONS[type].taunts;if(S.scene==='street')taunt(type,tl[Math.random()*tl.length|0]);
   return m;
@@ -1369,8 +1402,8 @@ let folk=[],birds=[],cats=[];
 function makeFolk(){
   folk=[];let k=0;
   const seats=[];TABLES.forEach(([x,y],i)=>{seats.push([x,y,'L']);if(i%2===0)seats.push([x,y,'R'])});
-  for(const [tx,ty,side] of seats.slice(0,8))folk.push({kind:'sit',x:side==='L'?tx*TS-1:tx*TS+33,y:ty*TS+12,face:side==='L'?1:-1,look:k++%LOOKS.length,ph:Math.random()*6000,boba:true});
-  for(let i=0;i<10;i++){const [x,y]=randTile();folk.push({kind:'walk',x:x*TS+8,y:y*TS+11,face:1,look:(i+3)%LOOKS.length,boba:i%3!==1,wait:Math.random()*2000,tgt:null,field:null,ph:Math.random()*6000,walkT:0})}
+  for(const [tx,ty,side] of seats.slice(0,5))folk.push({kind:'sit',x:side==='L'?tx*TS-1:tx*TS+33,y:ty*TS+12,face:side==='L'?1:-1,look:k++%LOOKS.length,ph:Math.random()*6000,boba:true});
+  for(let i=0;i<(S&&S.cls==='kid'?13:7);i++){const [x,y]=randTile();folk.push({kind:'walk',x:x*TS+8,y:y*TS+11,face:1,look:(i+3)%LOOKS.length,boba:i%3!==1,wait:Math.random()*2000,tgt:null,field:null,ph:Math.random()*6000,walkT:0})}
   for(const s of STALLS.filter((s,i)=>i%2===0&&!SOLID.has((STREET.grid[s.y+3]||[])[s.x]||'T')))folk.push({kind:'queue',x:s.x*TS+5,y:(s.y+3)*TS+12,face:1,look:k++%LOOKS.length,ph:Math.random()*6000,boba:s===STALLS[0]});
   birds=[];for(let i=0;i<7;i++){const [x,y]=randTile();birds.push({x:x*TS+4+Math.random()*8,y:y*TS+8+Math.random()*6,state:'peck',t:Math.random()*1000,vx:0,vy:0,face:Math.random()<.5?1:-1})}
   cats=['#f08a3c','#2a1d14','#f6efe0'].map((c,i)=>{const [x,y]=randTile();return{x:x*TS+6,y:y*TS+12,c,ph:i*300}});
@@ -1413,7 +1446,7 @@ function catOf(l){l=(l||'').toUpperCase();if(/SUSHI|ROOFTOP|TEA HOUSE|NOODLES|BA
 const GREET={food:'Welcome! Table for one?',shop:'Hi! Looking for anything special?',home:'Oh, hi! Come on in.',work:'Hello! How can I help you today?'};
 /* ---------- interiors: one room recipe per building type ---------- */
 const ROOMS={"restaurant":{"items":[{"k":"kitchen","x":1,"y":2,"w":6,"h":1},{"k":"counter","x":1,"y":3,"w":6,"h":1},{"k":"stools","x":1,"y":4,"w":6,"h":1},{"k":"table","x":9,"y":3,"w":2,"h":1},{"k":"table","x":12,"y":3,"w":2,"h":1},{"k":"table","x":9,"y":6,"w":2,"h":1},{"k":"table","x":12,"y":6,"w":2,"h":1},{"k":"plant","x":14,"y":8,"w":1,"h":1},{"k":"plant","x":1,"y":8,"w":1,"h":1}],"res":[4,5],"mach":[14,2],"egg":[3,7],"grid":["################","################","#OOOOOO.......O#","#OOOOOO..OO.OO.#","#..............#","#..............#","#........OO.OO.#","#..............#","#O............O#","#######EE#######"],"extras":[{"x":3,"y":2,"p":"stand","ox":0,"oy":-2,"t":"Order up! Two bowls coming!","free":false},{"x":8,"y":3,"p":"sit","ox":0,"oy":0,"t":"This soup is so good!","free":true},{"x":14,"y":6,"p":"sit","ox":0,"oy":0,"t":"Can I get the check, please?","free":true},{"x":11,"y":6,"p":"eat","ox":0,"oy":-6,"t":"Mmm, best noodles in town.","free":true}]},"cafe":{"items":[{"k":"espresso","x":1,"y":2,"w":3,"h":1},{"k":"pastry","x":4,"y":2,"w":3,"h":1},{"k":"rtable","x":9,"y":3,"w":1,"h":1},{"k":"rtable","x":12,"y":3,"w":1,"h":1},{"k":"rtable","x":9,"y":6,"w":1,"h":1},{"k":"rtable","x":12,"y":6,"w":1,"h":1},{"k":"sofa","x":1,"y":6,"w":1,"h":2},{"k":"rug","x":3,"y":5,"w":3,"h":3},{"k":"bshelf","x":11,"y":2,"w":2,"h":1},{"k":"plant","x":14,"y":8,"w":1,"h":1}],"res":[5,4],"mach":[14,2],"egg":[4,6],"grid":["################","################","#OOOOOO....OO.O#","#........O..O..#","#..............#","#..............#","#O.......O..O..#","#O.............#","#.............O#","#######EE#######"],"extras":[{"x":2,"y":2,"p":"stand","ox":0,"oy":-2,"t":"One latte, coming right up!","free":false},{"x":10,"y":3,"p":"sit","ox":0,"oy":0,"t":"I come here every morning.","free":true},{"x":1,"y":6,"p":"read","ox":4,"oy":2,"t":"Shh, I am reading.","free":false},{"x":13,"y":6,"p":"sit","ox":0,"oy":0,"t":"This cake is amazing!","free":true}]},"shop":{"items":[{"k":"wshelf","x":1,"y":2,"w":5,"h":1},{"k":"wshelf","x":10,"y":2,"w":4,"h":1},{"k":"shelf","x":3,"y":4,"w":4,"h":1},{"k":"shelf","x":9,"y":4,"w":4,"h":1},{"k":"shelf","x":3,"y":6,"w":4,"h":1},{"k":"shelf","x":9,"y":6,"w":4,"h":1},{"k":"counter","x":11,"y":8,"w":3,"h":1},{"k":"plant","x":1,"y":8,"w":1,"h":1}],"res":[12,7],"mach":[14,2],"egg":[2,5],"grid":["################","################","#OOOOO....OOOOO#","#..............#","#..OOOO..OOOO..#","#..............#","#..OOOO..OOOO..#","#..............#","#O.........OOO.#","#######EE#######"],"extras":[{"x":8,"y":3,"p":"stand","ox":0,"oy":0,"t":"Hmm, which one should I get?","free":true},{"x":5,"y":7,"p":"stand","ox":0,"oy":0,"t":"Excuse me, is this on sale?","free":true},{"x":2,"y":4,"p":"stand","ox":0,"oy":0,"t":"I am just looking, thanks.","free":true}]},"home":{"items":[{"k":"tv","x":1,"y":2,"w":3,"h":1},{"k":"kitchen","x":5,"y":2,"w":3,"h":1},{"k":"fridge","x":8,"y":2,"w":1,"h":1},{"k":"bed","x":12,"y":2,"w":2,"h":2},{"k":"wardrobe","x":14,"y":2,"w":1,"h":2},{"k":"sofa2","x":1,"y":5,"w":3,"h":1},{"k":"rug","x":1,"y":6,"w":4,"h":2},{"k":"dining","x":10,"y":6,"w":2,"h":1},{"k":"plant","x":14,"y":8,"w":1,"h":1},{"k":"bshelf","x":5,"y":7,"w":2,"h":1}],"res":[6,4],"mach":[10,2],"egg":[12,5],"grid":["################","################","#OOO.OOOO.O.OOO#","#...........OOO#","#..............#","#OOO...........#","#.........OO...#","#....OO........#","#.............O#","#######EE#######"]},"hotel":{"items":[{"k":"elevator","x":12,"y":2,"w":2,"h":1},{"k":"plant","x":1,"y":2,"w":1,"h":1},{"k":"counter","x":5,"y":3,"w":6,"h":1},{"k":"rug","x":5,"y":5,"w":6,"h":3},{"k":"cart","x":2,"y":6,"w":1,"h":1},{"k":"sofa2","x":12,"y":6,"w":2,"h":1},{"k":"sofa2","x":12,"y":8,"w":2,"h":1},{"k":"plant","x":14,"y":4,"w":1,"h":1}],"res":[8,2],"mach":[3,2],"egg":[2,8],"grid":["################","################","#O.O........OO.#","#....OOOOOO....#","#.............O#","#..............#","#.O.........OO.#","#..............#","#...........OO.#","#######EE#######"],"extras":[{"x":3,"y":6,"p":"stand","ox":0,"oy":0,"t":"I just checked in. So tired!","free":true},{"x":12,"y":6,"p":"sit","ox":0,"oy":-4,"t":"Waiting for my friends.","free":false},{"x":10,"y":5,"p":"stand","ox":0,"oy":0,"t":"Is breakfast included?","free":true}]},"office":{"items":[{"k":"desk","x":2,"y":3,"w":2,"h":1},{"k":"desk","x":5,"y":3,"w":2,"h":1},{"k":"desk","x":2,"y":6,"w":2,"h":1},{"k":"desk","x":5,"y":6,"w":2,"h":1},{"k":"mtable","x":10,"y":4,"w":3,"h":2},{"k":"printer","x":14,"y":2,"w":1,"h":1},{"k":"cooler","x":1,"y":8,"w":1,"h":1},{"k":"plant","x":14,"y":8,"w":1,"h":1},{"k":"rug","x":9,"y":3,"w":5,"h":4}],"res":[8,5],"mach":[9,2],"egg":[13,8],"grid":["################","################","#........O....O#","#.OO.OO........#","#.........OOO..#","#.........OOO..#","#.OO.OO........#","#..............#","#O............O#","#######EE#######"],"extras":[{"x":2,"y":3,"p":"type","ox":4,"oy":-9,"t":"I have a meeting at three.","free":false},{"x":5,"y":3,"p":"type","ox":4,"oy":-9,"t":"Can you send me that file?","free":false},{"x":5,"y":6,"p":"type","ox":4,"oy":-9,"t":"Almost done with the report!","free":false},{"x":11,"y":4,"p":"stand","ox":0,"oy":-10,"t":"Let's start the meeting.","free":false}]},"gym":{"items":[{"k":"treadmill","x":1,"y":2,"w":2,"h":1},{"k":"treadmill","x":1,"y":4,"w":2,"h":1},{"k":"weights","x":14,"y":2,"w":1,"h":3},{"k":"speaker","x":12,"y":2,"w":1,"h":1},{"k":"bench","x":11,"y":6,"w":2,"h":1},{"k":"mat","x":4,"y":4,"w":6,"h":3},{"k":"plant","x":1,"y":8,"w":1,"h":1}],"res":[7,3],"mach":[9,2],"egg":[13,8],"grid":["################","################","#OO......O..O.O#","#.............O#","#OO...........O#","#..............#","#..........OO..#","#..............#","#O.............#","#######EE#######"],"extras":[{"x":1,"y":2,"p":"run","ox":6,"oy":-4,"t":"Keep going! Five more minutes!","free":false},{"x":1,"y":4,"p":"run","ox":6,"oy":-4,"t":"I am training for a marathon.","free":false},{"x":13,"y":3,"p":"lift","ox":0,"oy":0,"t":"One more rep!","free":true},{"x":5,"y":5,"p":"dance","ox":0,"oy":0,"t":"Five, six, seven, eight!","free":true},{"x":9,"y":4,"p":"dance","ox":0,"oy":0,"t":"Do you come here often?","free":true}]},"spa":{"items":[{"k":"tub","x":2,"y":3,"w":2,"h":2},{"k":"tub","x":11,"y":3,"w":2,"h":2},{"k":"mbed","x":6,"y":6,"w":3,"h":1},{"k":"plant","x":1,"y":2,"w":1,"h":1},{"k":"plant","x":14,"y":8,"w":1,"h":1},{"k":"rug","x":5,"y":3,"w":5,"h":2}],"res":[7,4],"mach":[14,2],"egg":[2,7],"grid":["################","################","#O............O#","#.OO.......OO..#","#.OO.......OO..#","#..............#","#.....OOO......#","#..............#","#.............O#","#######EE#######"],"extras":[{"x":2,"y":3,"p":"bath","ox":8,"oy":2,"t":"Ahh, this is so relaxing.","free":false},{"x":11,"y":3,"p":"bath","ox":8,"oy":2,"t":"I could stay here all day.","free":false},{"x":7,"y":6,"p":"lie","ox":0,"oy":-4,"t":"Zzz...","free":false}]},"temple":{"items":[{"k":"altar","x":6,"y":2,"w":4,"h":1},{"k":"burner","x":7,"y":4,"w":2,"h":1},{"k":"pillar","x":3,"y":2,"w":1,"h":1},{"k":"pillar","x":12,"y":2,"w":1,"h":1},{"k":"pillar","x":3,"y":6,"w":1,"h":1},{"k":"pillar","x":12,"y":6,"w":1,"h":1},{"k":"cushion","x":6,"y":6,"w":4,"h":1}],"res":[5,3],"mach":[14,2],"egg":[13,8],"grid":["################","################","#..O..OOOO..O.O#","#..............#","#......OO......#","#..............#","#..O........O..#","#..............#","#..............#","#######EE#######"],"extras":[{"x":6,"y":6,"p":"pray","ox":0,"oy":0,"t":"I wish for good luck this year.","free":true},{"x":9,"y":6,"p":"pray","ox":0,"oy":0,"t":"Please bless my family.","free":true},{"x":11,"y":4,"p":"stand","ox":0,"oy":0,"t":"The temple is so peaceful.","free":true}]},"clinic":{"items":[{"k":"counter","x":2,"y":3,"w":3,"h":1},{"k":"cabinet","x":6,"y":2,"w":1,"h":1},{"k":"hbed","x":10,"y":2,"w":2,"h":2},{"k":"hbed","x":13,"y":2,"w":2,"h":2},{"k":"chairs","x":2,"y":7,"w":4,"h":1},{"k":"plant","x":14,"y":8,"w":1,"h":1}],"res":[3,2],"mach":[8,2],"egg":[12,6],"grid":["################","################","#.....O.O.OO.OO#","#.OOO.....OO.OO#","#..............#","#..............#","#..............#","#.OOOO.........#","#.............O#","#######EE#######"],"extras":[{"x":2,"y":7,"p":"sit","ox":0,"oy":-4,"t":"My throat hurts a little.","free":false},{"x":4,"y":7,"p":"sit","ox":0,"oy":-4,"t":"How long is the wait?","free":false},{"x":10,"y":2,"p":"lie","ox":8,"oy":8,"t":"I feel much better now.","free":false},{"x":6,"y":4,"p":"stand","ox":0,"oy":0,"t":"The doctor will see you soon.","free":true}]},"library":{"items":[{"k":"bshelf","x":2,"y":2,"w":4,"h":1},{"k":"bshelf","x":10,"y":2,"w":4,"h":1},{"k":"bshelf","x":2,"y":5,"w":4,"h":1},{"k":"bshelf","x":10,"y":5,"w":4,"h":1},{"k":"rtable","x":7,"y":7,"w":1,"h":1},{"k":"rtable","x":9,"y":7,"w":1,"h":1},{"k":"plant","x":1,"y":8,"w":1,"h":1}],"res":[8,3],"mach":[14,2],"egg":[3,7],"grid":["################","################","#.OOOO....OOOOO#","#..............#","#..............#","#.OOOO....OOOO.#","#..............#","#......O.O.....#","#O.............#","#######EE#######"],"extras":[{"x":7,"y":7,"p":"read","ox":-6,"oy":-4,"t":"This book is so interesting.","free":false},{"x":9,"y":7,"p":"read","ox":6,"oy":-4,"t":"Shh! Please be quiet.","free":false},{"x":7,"y":4,"p":"stand","ox":0,"oy":0,"t":"Where is the history section?","free":true}]},"school":{"items":[{"k":"tdesk","x":7,"y":3,"w":2,"h":1},{"k":"sdesk","x":3,"y":5,"w":1,"h":1},{"k":"sdesk","x":5,"y":5,"w":1,"h":1},{"k":"sdesk","x":10,"y":5,"w":1,"h":1},{"k":"sdesk","x":12,"y":5,"w":1,"h":1},{"k":"sdesk","x":3,"y":7,"w":1,"h":1},{"k":"sdesk","x":5,"y":7,"w":1,"h":1},{"k":"sdesk","x":10,"y":7,"w":1,"h":1},{"k":"sdesk","x":12,"y":7,"w":1,"h":1},{"k":"plant","x":14,"y":2,"w":1,"h":1}],"res":[8,2],"mach":[1,2],"egg":[14,8],"grid":["################","################","#O............O#","#......OO......#","#..............#","#..O.O....O.O..#","#..............#","#..O.O....O.O..#","#..............#","#######EE#######"],"extras":[{"x":3,"y":5,"p":"sit","ox":0,"oy":-8,"t":"Can I borrow a pencil?","free":false},{"x":5,"y":5,"p":"sit","ox":0,"oy":-8,"t":"I finished my homework!","free":false},{"x":10,"y":5,"p":"sit","ox":0,"oy":-8,"t":"Is it lunch time yet?","free":false},{"x":12,"y":7,"p":"sit","ox":0,"oy":-8,"t":"I love English class!","free":false}]},"station":{"items":[{"k":"tmachine","x":1,"y":2,"w":1,"h":1},{"k":"tmachine","x":2,"y":2,"w":1,"h":1},{"k":"bench","x":5,"y":2,"w":2,"h":1},{"k":"bench","x":10,"y":2,"w":2,"h":1},{"k":"gate","x":3,"y":5,"w":1,"h":1},{"k":"gate","x":5,"y":5,"w":1,"h":1},{"k":"gate","x":10,"y":5,"w":1,"h":1},{"k":"gate","x":12,"y":5,"w":1,"h":1},{"k":"track","x":1,"y":7,"w":3,"h":2}],"res":[8,4],"mach":[14,2],"egg":[14,8],"grid":["################","################","#OO..OO...OO..O#","#..............#","#..............#","#..O.O....O.O..#","#..............#","#..............#","#..............#","#######EE#######"],"extras":[{"x":5,"y":2,"p":"sit","ox":4,"oy":-4,"t":"The next train is in two minutes.","free":false},{"x":10,"y":2,"p":"sit","ox":10,"oy":-4,"t":"I am going to the airport.","free":false},{"x":6,"y":6,"p":"stand","ox":0,"oy":0,"t":"Excuse me, which platform?","free":true}]},"stage":{"items":[{"k":"drums","x":7,"y":2,"w":2,"h":1},{"k":"amp","x":2,"y":2,"w":1,"h":1},{"k":"amp","x":13,"y":2,"w":1,"h":1},{"k":"keys","x":11,"y":4,"w":2,"h":1},{"k":"mic","x":5,"y":5,"w":1,"h":1},{"k":"mic","x":10,"y":6,"w":1,"h":1},{"k":"wedge","x":4,"y":8,"w":1,"h":1},{"k":"wedge","x":11,"y":8,"w":1,"h":1},{"k":"gstand","x":3,"y":4,"w":1,"h":1},{"k":"cables","x":5,"y":3,"w":6,"h":1}],"res":[8,4],"mach":[14,4],"egg":[2,6],"grid":["################","################","#.O....OO....O.#","#..............#","#..O.......OO.O#","#....O.........#","#.........O....#","#..............#","#...O......O...#","#######EE#######"],"extras":[{"x":7,"y":2,"p":"drum","ox":8,"oy":-2,"t":"One, two, three, four!","free":false},{"x":11,"y":4,"p":"type","ox":8,"oy":-10,"t":"Ready for the next song?","free":false},{"x":12,"y":6,"p":"dance","ox":0,"oy":0,"t":"The crowd is amazing tonight!","free":true}]},"camp":{"items":[{"k":"tent","x":2,"y":2,"w":3,"h":2},{"k":"tent","x":11,"y":2,"w":3,"h":2},{"k":"fire","x":7,"y":5,"w":2,"h":1},{"k":"logs","x":6,"y":4,"w":4,"h":1},{"k":"cooler","x":13,"y":6,"w":1,"h":1},{"k":"lantern","x":2,"y":6,"w":1,"h":1},{"k":"tree","x":14,"y":8,"w":1,"h":1},{"k":"tree","x":1,"y":8,"w":1,"h":1}],"res":[8,7],"mach":[6,2],"egg":[12,7],"grid":["################","################","#.OOO.O....OOO.#","#.OOO......OOO.#","#..............#","#......OO......#","#.O..........O.#","#..............#","#O............O#","#######EE#######"],"extras":[{"x":6,"y":4,"p":"sit","ox":0,"oy":0,"t":"Want a marshmallow?","free":true},{"x":9,"y":4,"p":"sit","ox":0,"oy":0,"t":"The stars are so bright!","free":true},{"x":4,"y":7,"p":"stand","ox":0,"oy":0,"t":"Who is playing tomorrow?","free":true}]},"carshow":{"items":[{"k":"car","x":2,"y":3,"w":3,"h":2},{"k":"car","x":10,"y":3,"w":3,"h":2},{"k":"car","x":6,"y":6,"w":3,"h":2},{"k":"counter","x":13,"y":7,"w":2,"h":1},{"k":"plant","x":1,"y":2,"w":1,"h":1},{"k":"rug","x":5,"y":2,"w":6,"h":2}],"res":[13,6],"mach":[14,2],"egg":[2,7],"grid":["################","################","#O............O#","#.OOO.....OOO..#","#.OOO.....OOO..#","#..............#","#.....OOO......#","#.....OOO....OO#","#..............#","#######EE#######"],"extras":[{"x":5,"y":5,"p":"stand","ox":0,"oy":0,"t":"This car is so fast!","free":true},{"x":9,"y":3,"p":"stand","ox":0,"oy":0,"t":"How much is this one?","free":true}]},"market":{"items":[{"k":"produce","x":2,"y":3,"w":3,"h":1},{"k":"produce","x":7,"y":3,"w":3,"h":1},{"k":"produce","x":11,"y":3,"w":3,"h":1},{"k":"produce","x":2,"y":6,"w":3,"h":1},{"k":"produce","x":11,"y":6,"w":3,"h":1},{"k":"counter","x":7,"y":6,"w":2,"h":1}],"res":[8,5],"mach":[14,2],"egg":[1,8],"grid":["################","################","#.............O#","#.OOO..OOO.OOO.#","#..............#","#..............#","#.OOO..OO..OOO.#","#..............#","#..............#","#######EE#######"],"extras":[{"x":6,"y":4,"p":"stand","ox":0,"oy":0,"t":"These apples look fresh.","free":true},{"x":10,"y":5,"p":"stand","ox":0,"oy":0,"t":"How much for a bag?","free":true},{"x":4,"y":7,"p":"stand","ox":0,"oy":0,"t":"Two tomatoes, please.","free":true}]},"cooking":{"items":[{"k":"stove","x":1,"y":2,"w":4,"h":1},{"k":"fridge","x":14,"y":2,"w":1,"h":1},{"k":"island","x":3,"y":4,"w":3,"h":1},{"k":"island","x":10,"y":4,"w":3,"h":1},{"k":"island","x":3,"y":7,"w":3,"h":1},{"k":"island","x":10,"y":7,"w":3,"h":1},{"k":"plant","x":7,"y":2,"w":1,"h":1}],"res":[8,3],"mach":[12,2],"egg":[1,6],"grid":["################","################","#OOOO..O....O.O#","#..............#","#..OOO....OOO..#","#..............#","#..............#","#..OOO....OOO..#","#..............#","#######EE#######"],"extras":[{"x":3,"y":4,"p":"cook","ox":8,"oy":-8,"t":"How much salt do I add?","free":false},{"x":10,"y":7,"p":"cook","ox":8,"oy":-8,"t":"It smells so good!","free":false},{"x":6,"y":6,"p":"stand","ox":0,"oy":0,"t":"I burned my rice again!","free":true}]},"post":{"items":[{"k":"counter","x":3,"y":3,"w":9,"h":1},{"k":"mailbox","x":1,"y":2,"w":1,"h":1},{"k":"boxes","x":13,"y":6,"w":2,"h":2},{"k":"chairs","x":2,"y":6,"w":3,"h":1},{"k":"plant","x":14,"y":2,"w":1,"h":1}],"res":[7,2],"mach":[13,2],"egg":[2,8],"grid":["################","################","#O...........OO#","#..OOOOOOOOO...#","#..............#","#..............#","#.OOO........OO#","#............OO#","#..............#","#######EE#######"],"extras":[{"x":5,"y":4,"p":"stand","ox":0,"oy":0,"t":"I want to send this to Canada.","free":true},{"x":6,"y":4,"p":"stand","ox":0,"oy":0,"t":"How long does it take?","free":true},{"x":3,"y":7,"p":"sit","ox":0,"oy":-4,"t":"Waiting for my number.","free":true}]}};
-const ROOM_OF=[[/MAIN STAGE|SIDE STAGE|ARENA|KARAOKE/,'stage'],[/CAMP/,'camp'],[/SUSHI|ROOFTOP|NOODLES|RAMEN|K-FOOD|FOOD|TEA HOUSE|BISTRO|BREAKFAST|KOPITIAM|HAWKER/,'restaurant'],[/COFFEE|CAFE|BAKERY/,'cafe'],[/HOME|APARTMENT|DORM|HDB|CONDO/,'home'],[/HOTEL|CAPSULE/,'hotel'],[/OFFICE|TECH|CO-WORK|BANK|HR CENTER|JOB FAIR|TOWER/,'office'],[/GYM|DANCE|YOGA/,'gym'],[/SPA/,'spa'],[/TEMPLE/,'temple'],[/CLINIC/,'clinic'],[/LIBRARY|BOOKS/,'library'],[/SCHOOL/,'school'],[/MRT|AIRPORT|BUS STOP|SUBWAY|STATION/,'station'],[/CAR SHOW/,'carshow'],[/MARKET|FLOWERS/,'market'],[/COOKING/,'cooking'],[/POST/,'post']];
+const ROOM_OF=[[/MAIN STAGE|SIDE STAGE|ARENA|KARAOKE/,'stage'],[/CAMP/,'camp'],[/SUSHI|ROOFTOP|NOODLES|RAMEN|K-FOOD|FOOD|TEA HOUSE|BISTRO|BREAKFAST|KOPITIAM|HAWKER/,'restaurant'],[/COFFEE|CAFE|BAKERY/,'cafe'],[/HOME|APARTMENT|DORM|HDB|CONDO/,'home'],[/HOTEL|CAPSULE/,'hotel'],[/OFFICE|TECH|CO-WORK|BANK|HR CENTER|JOB FAIR|TOWER/,'office'],[/GYM|DANCE|YOGA/,'gym'],[/SPA/,'spa'],[/TEMPLE/,'temple'],[/CLINIC/,'clinic'],[/LIBRARY|BOOKS/,'library'],[/SCHOOL/,'school'],[/MRT|AIRPORT|BUS STOP|SUBWAY|STATION/,'station'],[/VET/,'clinic'],[/GROOMING/,'spa'],[/DOG PARK/,'camp'],[/CLASSROOM|TUTORING/,'school'],[/DRINKS/,'cafe'],[/MART|PET SHOP/,'market'],[/CAR SHOW/,'carshow'],[/MARKET|FLOWERS/,'market'],[/COOKING/,'cooking'],[/POST/,'post']];
 const roomType=l=>{l=(l||'').toUpperCase();for(const [re,t] of ROOM_OF)if(re.test(l))return t;return'shop'};
 function goodsOf(l){l=(l||'').toUpperCase();
   if(/WATCH|DUTY/.test(l))return{s:'jewel',c:['#f2c443','#c9ccd3','#ff6fb5','#5fc8e8']};if(/RECORD/.test(l))return{s:'record',c:['#e0483e','#2f5da8','#f2c443','#17203a']};
@@ -1560,7 +1593,10 @@ const EGGS=[
  {id:'robot',en:'The robot is cleaning the floor.',zh:'掃地機器人正在打掃。',d:(c,x,y)=>{c.fillStyle='#c9ccd3';c.fillRect(x+3,y+8,10,5);c.fillStyle='#3d4656';c.fillRect(x+4,y+9,8,3);c.fillStyle='#7bc24f';c.fillRect(x+7,y+10,2,1);c.fillStyle='#d9cfb6';c.fillRect(x+1,y+13,2,1);c.fillRect(x+13,y+12,2,1)}},
  {id:'plant',en:'Do not forget to water the plants.',zh:'別忘了幫植物澆水。',d:(c,x,y)=>{c.fillStyle='#5d86cf';c.fillRect(x+9,y+9,5,5);c.fillRect(x+13,y+8,2,1);c.fillStyle='#c0453a';c.fillRect(x+2,y+10,6,4);c.fillStyle='#2e8b3a';c.fillRect(x+3,y+5,4,5);c.fillStyle='#5cbf4f';c.fillRect(x+2,y+6,2,2);c.fillRect(x+6,y+4,2,2)}}
 ];
-const eggOf=bi=>EGGS[(bi*5+Object.keys(CLASSES).indexOf(S.cls)*3)%EGGS.length];
+const ROLE_EGGS={"kid": {"HOME": {"zh": "媽媽雙手叉腰站在門口：「老師今天打電話來了喔。」", "en": "Why did you skip class today?", "role": true}, "LIBRARY": {"zh": "書架後面躲著另一對情侶，被你撞見了：", "en": "Shh! Don't tell anyone!", "role": true}}, "overtime": {"OFFICE": {"zh": "螢幕上 Slack 99+ 未讀，主管還貼了一張便利貼：", "en": "Per my last email...", "role": true}}, "mom": {"HOME": {"zh": "冰箱上貼著小孩的成績單，這時電話響了：", "en": "Mom, I need money.", "role": true}}, "engineer": {"HOTEL": {"zh": "飯店床上擺著筆電跟一隻小黃鴨，螢幕寫著：", "en": "It works on my machine.", "role": true}}, "office": {"COFFEE": {"zh": "店員把杯子遞給你，上面的名字寫錯了：", "en": "Latte for... Jimmy?", "role": true}}, "grad": {"GROOMING": {"zh": "你的狗洗完澡，變成一顆毛球：", "en": "He's so fluffy now!", "role": true}, "DOG CAFE": {"zh": "隔壁桌的人盯著你的狗：", "en": "Is your dog eating my cake?", "role": true}}, "retiree": {"TEA HOUSE": {"zh": "一群阿伯在下棋，外國人走過來大喊：", "en": "Checkmate!", "role": true}}, "band": {"SIDE STAGE": {"zh": "主唱在後台翻遍每個角落：", "en": "Has anyone seen my guitar pick?", "role": true}}, "kpop": {"DANCE": {"zh": "鏡子上貼滿韓團小卡，老師大喊：", "en": "Again! From the top!", "role": true}}};
+const roleEgg=bi=>{const b=BUILDINGS[bi];return b&&(ROLE_EGGS[S.cls]||{})[(b.label||'').toUpperCase()]};
+const baseEgg=bi=>EGGS[(bi*5+Object.keys(CLASSES).indexOf(S.cls)*3)%EGGS.length];
+const eggOf=bi=>{const r=roleEgg(bi),b=baseEgg(bi);return r?Object.assign({},b,r):b};
 const LABEL_GREET={TEMPLE:'Welcome. Would you like to make a wish?',CLINIC:'Hello! How are you feeling today?',YOGA:'Breathe in... and breathe out. Welcome!',DANCE:'Five, six, seven, eight! Ready to dance?',SPA:'Welcome! Would you like a massage?','MAIN STAGE':'Hey! Soundcheck in five minutes!','SIDE STAGE':'Hey! Want to hear our new song?',ARENA:'Welcome! The show starts soon!',HOTEL:'Welcome! Do you have a reservation?',CLINIC2:'',LIBRARY:'Shh! Please keep your voice down.',SCHOOL:'Good morning, class!',BANK:'Good morning! How can I help you?',GYM:'Ready for a workout?','JOB FAIR':'Hi! Are you looking for a job?',AIRPORT:'May I see your passport, please?',POST:'Would you like to send a letter?',CAMP:'Hey! Want some marshmallows?'};
 
 function drawPosters(c,W){const k=LK.poster;if(!k)return;
@@ -1575,6 +1611,7 @@ function enterHouse(door){
   const rm=ROOMS[INSIDE.type];S.scene='house';G=INSIDE;S.house={door,bi:door.bi,type:INSIDE.type,mach:tp(rm.mach),egg:tp(rm.egg),npc:{x:tp(rm.res).x,y:tp(rm.res).y,face:1,look:(door.bi*2)%9,title:b.label+' 的主人',done:S.houseChat.has(door.bi),wait:0}};
   S.target=null;S.pending=null;S.keys.clear();S.p.x=8*TS;S.p.y=8*TS+11;S.doorReady=false;S.autoSkip=null;setHQBtn();refreshQ();$('#taunt').classList.remove('show');
   toast(INSIDE.type==='stage'?'走上 '+b.label+'！':INSIDE.type==='camp'?'走進營地':'走進 '+b.label);
+  if(roleEgg(door.bi)&&!(S.eggs&&S.eggs.has(door.bi)))setTimeout(()=>{if(S&&S.running&&S.scene==='house'&&!S.talk&&!S.battle)openEgg()},700);
 }
 function leaveHouse(silent){
   if(S.talk)closeTalk();const d=S.house.door;if(S.house.npc.done)S.houseChat.add(S.house.bi);
@@ -1582,7 +1619,7 @@ function leaveHouse(silent){
   if(!silent){S.inv=Math.max(S.inv,1500)}setHQBtn();refreshQ();
 }
 function openEgg(){const e=eggOf(S.house.bi);S.eggs=S.eggs||new Set();const first=!S.eggs.has(S.house.bi);S.eggs.add(S.house.bi);
-  S.talk={kind:'info',egg:true};dlg('小彩蛋 ✨',[e.zh+' ',{en:e.en}],[{label:'聽發音',on:()=>speak(e.en)},{label:'好喔',on:closeTalk}]);if(first)speak(e.en)}
+  S.talk={kind:'info',egg:true};dlg(e.role?'角色彩蛋 🎉':'小彩蛋 ✨',[e.zh+' ',{en:e.en}],[{label:'聽發音',on:()=>speak(e.en)},{label:'好喔',on:closeTalk}]);if(first)speak(e.en)}
 function houseTalk(){
   const bi=S.house.bi,b=BUILDINGS[bi],cat=catOf(b.label),has=S.coupons.has(bi),n=S.coupons.size;
   S.talk={kind:'resident',res:true};
@@ -1627,7 +1664,8 @@ function rebirthCard(){
     $('#lvTitle').textContent='這是你的角色：'+cl.name;sx.clearRect(0,0,16,16);sx.drawImage(msprite(pick),0,0);
     $('#lvSub').textContent='';const e=document.createElement('div');e.className='eyebrow';e.textContent='抽到了';
     const a=document.createElement('div');a.textContent=S.origin+'。';const b=document.createElement('div');b.textContent='題目情境：'+cl.scenes;b.style.color='#cfd7ea';
-    $('#lvSub').append(e,a,b);
+    const mm=document.createElement('div');mm.textContent='你會遇到：'+(S.monTypes||[]).map(t=>MONS[t].name).concat(['年獸']).join('、');mm.style.color='#ffd1c4';
+    $('#lvSub').append(e,a,b,mm);
     const box=$('#lvBtns');box.innerHTML='';const go=document.createElement('button');go.className='btn go';go.textContent='開始';go.onclick=()=>{box.innerHTML='';sp.hidden=true;levelCard()};
     const re=document.createElement('button');re.className='btn ghost';re.textContent='再抽一次';re.onclick=()=>rebirthCard();box.append(go,re);go.focus();
   }
@@ -1635,12 +1673,12 @@ function rebirthCard(){
 function levelCard(){
   S.started=true;const L=cur();$('#lvSpr').hidden=true;$('#lvBtns').innerHTML='';if(S.battle)endBattle();S.transition=true;S.mons=[];S.tgt=null;S.boss=null;S.target=null;S.pending=null;if(S.talk)closeTalk();
   if(S.scene==='hq')leaveHQ(true);if(S.scene==='house')leaveHouse(true);
-  S.p.x=START[0]*TS+8;S.p.y=START[1]*TS+11;S.queue=L.boss?[]:[['goldfish','blank','fear'].filter(t=>t!==S.lastMon)[Math.random()*2|0]];S.lastMon=S.queue[0]||S.lastMon;S.lvKills=0;S.lvTotal=L.list.length;S.spawnCD=0;
-  $('#lvlPill').textContent=L.title;$('#lvTitle').textContent=L.title;$('#lvSub').textContent=L.sub;$('#lvCard').hidden=false;
+  if(!S.lvBegun){S.lvBegun=true;S.p.x=START[0]*TS+8;S.p.y=START[1]*TS+11}S.queue=L.boss?[]:[(pool=>pool[Math.random()*pool.length|0])((S.monTypes||['goldfish','blank','fear']).filter(t=>t!==S.lastMon))];S.lastMon=S.queue[0]||S.lastMon;S.lvKills=0;S.lvTotal=L.list.length;S.spawnCD=0;
+  $('#lvlPill').textContent=L.title;$('#lvCard').hidden=true;{const pl=$('#lvlPill');pl.classList.remove('lvf');void pl.offsetWidth;pl.classList.add('lvf')}
   drawGoal();refreshQ();
   setTimeout(()=>{if(!S.running)return;$('#lvCard').hidden=true;S.transition=false;
     if(L.boss){spawn('nian');S.spawnCD=5000}
-    retarget(true)},1900);
+    retarget(true)},300);
 }
 function levelDone(){
   S.transition=true;
@@ -1660,6 +1698,7 @@ function enterHQ(){
   S.scene='hq';G=ROOM;S.usedHQ=true;S.target=null;S.pending=null;S.keys.clear();
   S.p.x=9*TS;S.p.y=10*TS+11;S.doorReady=false;S.autoSkip=null;setHQBtn();refreshQ();$('#taunt').classList.remove('show');
   toast('進入 Speak HQ，找小隊成員回血');
+  if(!S.hqHello&&HQ_HELLO[S.cls]){S.hqHello=true;setTimeout(()=>{if(S&&S.running&&S.scene==='hq'&&!S.talk&&!S.battle){S.talk={kind:'info'};dlg('Leader · Speak HQ',[HQ_HELLO[S.cls]],[{label:'哈哈',on:closeTalk}])}},500)}
 }
 function leaveHQ(silent){
   if(S.talk)closeTalk();
@@ -1670,6 +1709,7 @@ function leaveHQ(silent){
 
 /* ---------- input ---------- */
 const KEYMAP={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0],W:[0,-1],S:[0,1],A:[-1,0],D:[1,0]};
+$('#qClose').onclick=()=>{if(S&&S.talk)closeTalk();refreshQ()};
 addEventListener('keydown',e=>{
   if(S&&S.cOn){if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();chargeTap(null)}return}
   if(!S||!S.running||$('#game').hidden)return;
@@ -1801,6 +1841,7 @@ function render(now=performance.now()){
     drawHQScreens(now)}
   if(S.target){ctx.strokeStyle='rgba(242,196,67,.9)';ctx.lineWidth=1;ctx.strokeRect(Math.round(S.target.x-camx)-4.5,Math.round(S.target.y-camy)-3.5,9,5)}
   const list=[{y:S.p.y,f:()=>drawSpr(msprite(S.cls),S.p,now,S.inv>0,16,16)}];
+  {const cp=companion(now);if(cp)list.push(cp)}
   if(S.scene==='street'){
     for(const s of STALLS){const vx=(s.x+1)*TS+8,vy=s.y*TS+13;list.push({y:s.y*TS+12,f:()=>{drawSpr(sprite('player',{h:s.hair,b:s.apron},'v'+s.label),{x:vx,y:vy,face:1},now,false);drawAwning(s,now)}})}
     for(const m of S.mons)list.push({y:m.y,f:()=>drawMonster(m,now)});
@@ -1886,6 +1927,13 @@ function drawHQScreens(now){
   for(const [x,y] of [[4,9],[15,4],[11,9]]){const sx=x*TS+3+ox,sy=y*TS+2+oy;ctx.fillStyle='#0b1424';ctx.fillRect(sx+1,sy+1,8,6);for(let r=0;r<3;r++){const k=Math.floor(t*4)+r+x;ctx.fillStyle=r===1?'#f2c443':'#7bc24f';ctx.fillRect(sx+2,sy+2+r*2,1+(hash(k,y,2)%6),1)}}
   for(let r=0;r<4;r++)for(let q=0;q<4;q++){const on=(Math.floor(t*3)+r*3+q*5)%4;ctx.fillStyle=on===0?'#e0483e':on===1?'#f2c443':'#9ccd6f';ctx.fillRect(TS+6+q*11+ox,3*TS+r*10+oy,2,2)}
 }
+function companion(now){
+  if(S.cls!=='kid'&&S.cls!=='grad')return null;const p=S.p;S.trail=S.trail||[];const tl=S.trail,lt=tl[tl.length-1];
+  if(!lt||Math.hypot(lt.x-p.x,lt.y-p.y)>1.5){tl.push({x:p.x,y:p.y,face:p.face});if(tl.length>40)tl.shift()}
+  if(S.cls==='kid'){const q=tl.length>9?tl[tl.length-9]:{x:p.x-(p.face||1)*11,y:p.y,face:p.face};const e={x:q.x,y:q.y,face:q.face||p.face,moving:p.moving};
+    return{y:e.y-.1,f:()=>{drawSpr(msprite('kidGF'),e,now,false,16,16);if(Math.floor(now/900)%3===0){const hx=Math.round((e.x+p.x)/2-camx),hy=Math.round(Math.min(e.y,p.y)-20-camy-(now%900)/150);ctx.fillStyle='#ff6fb5';ctx.fillRect(hx-2,hy,2,2);ctx.fillRect(hx+1,hy,2,2);ctx.fillRect(hx-2,hy+1,5,2);ctx.fillRect(hx-1,hy+3,3,1);ctx.fillRect(hx,hy+4,1,1)}}}}
+  const f=p.face||1,tug=p.moving?Math.sin(now/90)*1.5:0,dx=p.x+f*(p.moving?15:11)+tug,dy=p.y+(p.moving?Math.abs(Math.sin(now/120)):0);const e={x:dx,y:dy,face:f,moving:p.moving};
+  return{y:dy,f:()=>{ctx.strokeStyle='#e0483e';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(Math.round(p.x+f*5-camx)+.5,Math.round(p.y-6-camy)+.5);ctx.lineTo(Math.round(dx-f*3-camx)+.5,Math.round(dy-6-camy)+.5);ctx.stroke();drawSpr(msprite('dogPet'),e,now,false,16,16)}}}
 function loop(t){
   if(!S||!S.running)return;
   if(S.cOn){last=t;rafId=requestAnimationFrame(loop);return}
@@ -1923,8 +1971,8 @@ $('#startForm').addEventListener('submit',e=>{e.preventDefault();const n=$('#nam
 /* ---------- bestiary on title ---------- */
 (function bestiary(){const ul=$('#bestiary');for(const k of ['goldfish','blank','fear','nian']){const m=MONS[k];const li=document.createElement('li');
   const c=msprite(k),cn=document.createElement('canvas');cn.width=c.width*3;cn.height=c.height*3;const x=cn.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(c,0,0,cn.width,cn.height);
-  const d=document.createElement('div');const b=document.createElement('b');b.textContent=m.name+(m.boss?'（魔王）':'');b.style.color=m.tag;const s=document.createElement('span');
-  s.textContent=m.obstacle+' → '+({word:'選單字／連連看',respond:'選出最適合的回應',say:'把看到的句子說出來',build:'只給中文情境，自己組出英文回答'}[m.task]);d.append(b,s);li.append(cn,d);ul.append(li)}})();
+  const d=document.createElement('div');const b=document.createElement('b');b.textContent=m.boss?m.name+'（魔王）':{goldfish:'單字怪',blank:'回應怪',fear:'開口怪'}[k];b.style.color=m.tag;const s=document.createElement('span');
+  s.hidden=true;d.append(b,s);li.append(cn,d);ul.append(li)}})();
 
 
 /* ---------- shareable result card ---------- */
@@ -1932,47 +1980,52 @@ let cardBlob=null,cardUrl=null,downloadsApi=null;
 use('downloads').then(d=>{downloadsApi=d;if(!d&&!window.claude){$('#shareNote').textContent='圖卡可以直接貼到 Threads、IG 限動。';return}if(!d){$('#dlCard').hidden=true;$('#shareNote').textContent='這裡不能直接下載，請長按（或右鍵）圖卡另存。'}});
 function wrapText(c,text,x,y,maxW,lh){let line='',yy=y;for(const ch of [...text]){const t=line+ch;if(c.measureText(t).width>maxW&&line){c.fillText(line,x,yy);line=ch;yy+=lh}else line=t}if(line)c.fillText(line,x,yy);return yy+lh}
 const VERDICT={
- engineer:['閣下英文了得，分紅有理！','英文穩穩進帳，後勢看漲！','今日敢開口，明日有紅利！'],
- kid:['你一開口，全班都想借筆記！','老師看好你，同桌也是！','敢舉手的你，先加十分！'],
- office:['你一開口，總部都點頭！','你多講一句，主管多點一次頭！','今天敢發言，值得提早下班！'],
- grad:['你一開口，面試官就想留人！','你越說越順，好工作有望！','你敢用英文自介，已有大將之風！'],
- mom:['媽媽一開口，全桌都想跟你聊！','你用英文訂到位，今晚有好菜！','今天自己點餐，值得加點甜點！'],
- band:['你英文一開口，主唱都想安可！','你已聽懂副歌，可喜可賀！','敢跟唱第一句，就有主唱架勢！'],
- kpop:['你英文流利，足以擔當隊長！','英文漸入佳境，舞步依舊穩健！','你敢開口，便有出道之相！'],
- overtime:['你一開口，老闆準時放你走！','英文漸入佳境，加班費有望！','今天敢開口，明天準時下班！'],
- retiree:['叔叔一開口，全團有靠山！','問路問得好，旅伴都說讚！','有膽開口問，叔叔前途無量！']};
+ engineer:["你一開口，面試官開始自我介紹。", "英文文件，你敢不開 AI 就看原文。", "忘了叫什麼，先說 this thing。"],
+ kid:["借支筆而已，聊到一起放學。", "聊了三句，有約到下次。", "一句 Hi，夠你回味到畢業。"],
+ office:["總部說下場也你主持。", "漏聽兩句，還接得上一句。", "練了三遍 Hi，第四遍終於開麥。"],
+ grad:["你一開口，狗還真的坐下了。", "狗跑了三圈，你聊了兩句。", "狗把你拖過去，你順便說了聲 Hi。"],
+ mom:["媽用英文聊到對方拿出全家福。", "媽借到傘，剛剛誰叫她別問？", "媽用英文問到廁所，全家得救。"],
+ retiree:["你問個路，當地人把你拉進群組。", "問了兩次，這次知道往哪走。", "叔叔練了一路，終於說了聲 Excuse me。"],
+ band:["跟外國團員聊到開始收器材。", "副歌會兩句，隔壁剛好也只會這兩句。", "只會唱 Oh，剛好每首都有。"],
+ kpop:["你聊到偶像忘了看倒數。", "練了十句，講出兩句，偶像有笑。", "一句 Hi，夠你重播一整晚。"],
+ overtime:["客戶的英文語音，你敢開兩倍速。", "英文會議跟得上，笑點慢半拍。", "一整天就 Bye 講得最順。"]};
 /* 全部通關 = 英文很好；目標完成一半以上 = 英文中等；其餘 = 英文普通 */
-function verdict(win){const tot=LEVELS.reduce((a,l)=>a+(l.boss?MONS.nian.hp:l.list.length),0),done=Math.min(S.goalKills||0,tot)/tot*3+Math.min(S.chats,3)+Math.min(3,chargeScore().total/100*3);const lv=win?0:done>=4.5?1:2;
+function verdict(win){const tot=LEVELS.reduce((a,l)=>a+(l.boss?MONS.nian.hp:l.list.length),0),done=Math.min(S.goalKills||0,tot)/tot*3+Math.min(S.chats,3)+Math.min(3,chargeScore().total/40*3);const lv=win?0:done>=4.5?1:2;
   return{lv,label:['英文很好','英文中等','英文普通'][lv],txt:(VERDICT[S.cls]||VERDICT.office)[lv]}}
 function cardTitle(win){return verdict(win).txt}
 function _oldTitle(win){if(win&&S.kills&&S.voiceKills>=S.kills)return'金麥克風';if(S.foods.size>=6)return'夜市美食家';if(S.chats>=8)return'夜市社交王';if(win&&S.bitten===0)return'毫髮無傷';return win?'年獸剋星':'明年再戰'}
 function makeCard(win,ms){
   const W=1080,H=1350,cv2=document.createElement('canvas');cv2.width=W;cv2.height=H;const c=cv2.getContext('2d');c.imageSmoothingEnabled=false;
-  const cl=CLASSES[S.cls];
-  c.fillStyle='#111a2e';c.fillRect(0,0,W,H);
-  for(let i=0;i<260;i++){const x=(i*397)%W,y=(i*911)%H;c.fillStyle=i%5?'rgba(255,255,255,.05)':'rgba(242,196,67,.18)';c.fillRect(x,y,4,4)}
-  c.fillStyle='#0a0f1c';c.fillRect(24,24,W-48,H-48);c.strokeStyle='#f2c443';c.lineWidth=8;c.strokeRect(40,40,W-80,H-80);c.strokeStyle='#0a0f1c';c.lineWidth=4;c.strokeRect(52,52,W-104,H-104);
-  c.textAlign='center';c.textBaseline='alphabetic';
-  c.fillStyle='#f2c443';c.font='700 76px "Pixelify Sans", Silkscreen, monospace';c.fillText('ZOMBIE SPEAK RUN',W/2,140);
-  c.fillStyle='#a8dadc';c.font='400 34px DotGothic16, "Noto Sans TC", sans-serif';c.fillText('我的英文角色',W/2,192);
-  // class sprite
-  const sp=msprite(S.cls);c.fillStyle='#22304f';c.fillRect(W/2-92,222,184,184);c.drawImage(sp,W/2-80,234,160,160);
-  if(faceCv){c.fillStyle='#f2c443';c.fillRect(W/2+60,330,92,92);c.drawImage(faceCv,W/2+64,334,84,84)}
-  c.fillStyle='#ffffff';c.font='700 64px "Noto Sans TC", DotGothic16, sans-serif';c.fillText('我的角色：'+cl.name,W/2,484);
-  c.fillStyle='#cfd7ea';c.font='500 32px "Noto Sans TC", sans-serif';let y=wrapText(c,S.origin,W/2,532,W-200,44);
-  // title badge
-  const t=cardTitle(win);c.font='700 40px "Noto Sans TC", sans-serif';const tw=Math.min(W-120,c.measureText(t).width+80);c.fillStyle=['#7bc24f','#f2c443','#a8dadc'][verdict(win).lv];c.fillRect(W/2-tw/2,y,tw,64);c.fillStyle='#17203a';c.fillText(t,W/2,y+47);y+=96;
+  const cl=CLASSES[S.cls],BLUE='#1C49FF',DARK='#0B1640',NAVY='#021F59',YEL='#F6DE27',CREAM='#FBF6E9';
+  const pbox=(x,y,w,h,fill,line,b)=>{c.fillStyle=line;c.fillRect(x+b,y,w-2*b,h);c.fillRect(x,y+b,w,h-2*b);c.fillStyle=fill;c.fillRect(x+2*b,y+b,w-4*b,h-2*b);c.fillRect(x+b,y+2*b,w-2*b,h-4*b)};
+  const fit=(t,font,size,maxW)=>{let z=size;do{c.font=font.replace('#',z)}while(c.measureText(t).width>maxW&&(z-=4)>20)};
+  c.fillStyle=CREAM;c.fillRect(0,0,W,H);
+  // Speak logo: wave + wordmark
+  c.fillStyle=BLUE;[[30,0],[48,1],[64,2],[44,3],[56,4],[34,5]].forEach(([h,i])=>{const x=58+i*15,y=92-h/2;c.beginPath();if(c.roundRect)c.roundRect(x,y,22,h,11);else c.rect(x,y,22,h);c.fill()});
+  c.textAlign='left';c.textBaseline='middle';c.font='900 70px Axiforma, "Arial Black", "Noto Sans TC", sans-serif';c.fillText('SPEAK',160,96);
+  // game pill
+  c.font='700 34px "Pixelify Sans", Silkscreen, monospace';const tag='ZOMBIE SPEAK RUN',tw=c.measureText(tag).width+56;pbox(W-56-tw,52,tw,80,YEL,DARK,6);c.fillStyle=DARK;c.textAlign='center';c.fillText(tag,W-56-tw/2,93);
+  // blue panel with stripes
+  const px=40,py=160,pw=W-80,ph=H-200;pbox(px,py,pw,ph,BLUE,DARK,10);
+  c.save();c.beginPath();c.rect(px+20,py+20,pw-40,ph-40);c.clip();c.fillStyle='rgba(255,255,255,.07)';for(let i=-H;i<W;i+=70){c.beginPath();c.moveTo(i,H);c.lineTo(i+28,H);c.lineTo(i+28+H*.7,0);c.lineTo(i+H*.7,0);c.fill()}c.restore();
+  // avatar
+  pbox(W/2-125,200,250,250,YEL,DARK,8);pbox(W/2-107,218,214,214,NAVY,NAVY,6);c.drawImage(msprite(S.cls),W/2-90,235,180,180);
+  if(faceCv){pbox(W/2+70,360,100,100,YEL,DARK,5);c.drawImage(faceCv,W/2+80,370,80,80)}
+  // name
+  c.textBaseline='alphabetic';fit(cl.name,'900 #px "Noto Sans TC", sans-serif',112,pw-100);c.fillStyle=NAVY;c.fillText(cl.name,W/2+5,585);c.fillStyle='#fff';c.fillText(cl.name,W/2,578);
   // stats
-  const stats=[[win?fmtRun(ms):'—','通關時間'],[S.kills+'','打倒怪獸'],S.voiceAll?[S.voiceAll+'','開口說英文']:[S.okAll+'','答對題數'],[chargeScore().total+'','集氣']];
-  const cw=(W-200)/4;stats.forEach(([v,l],i)=>{const x=100+cw*i+cw/2;c.fillStyle='#ffffff';c.font='700 58px Silkscreen, monospace';c.fillText(v,x,y+40);c.fillStyle='#9aa6c4';c.font='400 26px DotGothic16, "Noto Sans TC", sans-serif';c.fillText(l,x,y+82)});y+=122;
-  // one year later
-  c.fillStyle='#22304f';c.fillRect(100,y,W-200,196);c.fillStyle='#f2c443';c.font='400 30px DotGothic16, "Noto Sans TC", sans-serif';c.textAlign='left';c.fillText('一年後的我',130,y+46);
-  c.fillStyle='#e8ecf6';c.font='500 30px "Noto Sans TC", sans-serif';let yy=wrapText(c,win?S.future+'開口說：':'年獸今年又贏了，但'+S.future+'，我會更敢開口：',130,y+92,W-260,40);
-  c.fillStyle='#a8dadc';c.font='500 34px "Pixelify Sans", monospace';wrapText(c,'"'+cl.line+'"',130,yy+6,W-260,44);
-  y+=244;c.textAlign='center';
+  const stats=[[S.kills+'','打倒怪獸'],S.voiceAll?[S.voiceAll+'','開口說英文']:[S.okAll+'','答對題數'],[chargeScore().total+'','集氣']];
+  const cw=(pw-80)/3,sx0=px+40;stats.forEach(([v,l],i)=>{const x=sx0+cw*i+cw/2;c.font='700 104px Silkscreen, monospace';c.fillStyle=NAVY;c.fillText(v,x+5,725);c.fillStyle=YEL;c.fillText(v,x,720);c.font='800 42px "Noto Sans TC", sans-serif';c.fillStyle='#fff';c.fillText(l,x,790);
+    if(i){c.fillStyle='rgba(255,255,255,.55)';c.fillRect(sx0+cw*i-2,640,4,160)}});
+  // speech bubble
+  const bx=96,by=840,bw=W-192,bh=140;pbox(bx,by,bw,bh,'#fff',DARK,8);
+  c.fillStyle=DARK;c.fillRect(bx+70,by+bh-8,40,8);c.fillRect(bx+70,by+bh,32,12);c.fillRect(bx+70,by+bh+12,22,12);c.fillRect(bx+70,by+bh+24,12,12);c.fillStyle='#fff';c.fillRect(bx+78,by+bh-8,24,8);c.fillRect(bx+78,by+bh,16,12);c.fillRect(bx+78,by+bh+12,6,12);
+  const q='“'+cl.line+'”';fit(q,'800 #px Axiforma, "Nunito", "Arial Rounded MT Bold", "Noto Sans TC", sans-serif',52,bw-80);c.fillStyle=DARK;c.textBaseline='middle';c.fillText(q,W/2,by+bh/2+2);c.textBaseline='alphabetic';
   // monster parade
-  const mons=['goldfish','blank','fear','nian'];let mx=W/2-((3*80+120)+3*28)/2;for(const m of mons){const s=msprite(m),w=m==='nian'?120:80,hh=m==='nian'?100:80;c.drawImage(s,mx,H-170-hh,w,hh);mx+=w+28}
-  c.fillStyle='#9aa6c4';c.font='400 26px DotGothic16, "Noto Sans TC", sans-serif';c.fillStyle='#ffd1c4';c.font='700 34px "Noto Sans TC", sans-serif';c.fillText('集氣 '+chargeScore().total+' 下・現折 NT$'+discountFor(chargeScore().total)+'，你能贏我嗎？',W/2,H-112);c.fillStyle='#9aa6c4';c.font='400 24px Silkscreen, monospace';c.fillText(SITE.replace('https://','').replace(/\/$/,''),W/2,H-70);
+  const mons=[...(S.monTypes||['goldfish','blank','fear']),'nian'];const sz=m=>m==='nian'?[130,110]:[96,96];const tot=mons.reduce((a,m)=>a+sz(m)[0],0)+(mons.length-1)*40;let mx=W/2-tot/2;
+  for(const m of mons){const [w,h]=sz(m);c.drawImage(msprite(m),mx,1130-h,w,h);mx+=w+40}
+  // discount
+  const d='現折 NT$'+discountFor(chargeScore().total).toLocaleString('en-US');pbox(px+40,1160,pw-80,140,YEL,DARK,10);fit(d,'900 #px "Noto Sans TC", sans-serif',108,pw-160);c.fillStyle=DARK;c.textBaseline='middle';c.fillText(d,W/2,1233);c.textBaseline='alphabetic';
   return cv2;
 }
 function buildShare(win,ms){
@@ -1995,18 +2048,28 @@ $('#copyText').onclick=()=>{const ta=$('#shareText');
   try{navigator.clipboard.writeText(ta.value).then(()=>{$('#copyText').textContent='已複製！';setTimeout(()=>$('#copyText').textContent='複製分享文字',1600)}).catch(()=>{ta.focus();ta.select();$('#shareNote').textContent='已幫你選取文字，按複製即可。'})}
   catch{ta.focus();ta.select()}};
 
-/* ---------- discount form (Google Form) ----------
-   FORM_URL: paste the form link. For a pre-filled link, fill the role field with ROLE and the discount field with DISCOUNT (NT$ amount). */
-const FORM_URL='';
+/* ---------- discount -> Google Sheet ----------
+   SHEET_URL: Apps Script web app URL (Deploy > Web app, access: Anyone). The script appends
+   [日期, Email, 角色, 集氣, 折扣 NT$] to the "Zombie Speak Run" sheet. */
+const SHEET_URL='https://script.google.com/macros/s/AKfycbytMI6UI4jL2W0PApDs3NWb5lCeUHJEVFto3uKzvJg6HNtt1LLXG9KQVHZZ6N3fTjuW/exec';
+function nowTW(){try{return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).format(new Date())}catch{return new Date().toISOString().slice(0,16).replace('T',' ')}}
 function renderLead(win){
-  const cs=chargeScore(),d=discountFor(cs.total),n=d,cl=CLASSES[S.cls];
+  const cs=chargeScore(),d=discountFor(cs.total);
   $('#leadTitle').textContent='Speak 現折 NT$'+d;
-  $('#leadTxt').textContent='你總共集氣 '+cs.total+' 下'+(cs.fill?'（提早結束，剩下的集氣用你的平均補上 '+cs.fill+' 下）':'')+'，解鎖現折 NT$'+d+'！填表留下 email，我們把折扣寄給你。'
-  const a=$('#leadBtn'),note=$('#leadNote');
-  if(!/^https:\/\//.test(FORM_URL)){a.removeAttribute('href');a.setAttribute('aria-disabled','true');note.textContent='表單準備中，請截圖這個畫面保留紀錄。';return}
-  a.href=FORM_URL.replace('ROLE',encodeURIComponent(cl.name)).replace('COUPONS',String(d)).replace('DISCOUNT',String(d));a.removeAttribute('aria-disabled');
-  note.textContent='會開一個新分頁，留下 email 我們就把折扣寄給你。'
+  $('#leadTxt').textContent='你總共集氣 '+cs.total+' 下'+(cs.fill?'（提早結束，剩下的集氣用你的平均補上 '+cs.fill+' 下）':'')+'，解鎖現折 NT$'+d+'！留下 email，我們把折扣寄給你。';
+  const note=$('#leadNote'),btn=$('#leadBtn'),inp=$('#leadEmail');note.className='';btn.disabled=false;btn.textContent='寄折扣給我';inp.disabled=false;
+  note.textContent=SHEET_URL?'只用來寄折扣，不會拿去做別的事。':'（測試中：email 還不會真的送出）';
 }
+$('#leadForm').addEventListener('submit',async e=>{e.preventDefault();
+  const inp=$('#leadEmail'),note=$('#leadNote'),btn=$('#leadBtn'),email=inp.value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){note.className='err';note.textContent='email 格式好像不對，再檢查一下';return}
+  const cs=chargeScore(),d=discountFor(cs.total);
+  if(!SHEET_URL){note.className='err';note.textContent='表單還沒接上，請截圖這個畫面保留紀錄。';return}
+  btn.disabled=true;btn.textContent='送出中…';
+  try{await fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({date:nowTW(),email,role:CLASSES[S.cls].name,charge:String(cs.total),discount:String(d)})});
+    note.className='ok';note.textContent='收到了！NT$'+d+' 折扣會寄到 '+email;btn.textContent='已送出 ✓';inp.disabled=true}
+  catch{btn.disabled=false;btn.textContent='寄折扣給我';note.className='err';note.textContent='送出失敗，請檢查網路再試一次'}
+});
 
 $('#shareCh').onclick=async()=>{const url=challengeUrl(),msg=S.shareMsg||$('#shareText').value;
   if(navigator.share){try{const data={text:msg,url};if(cardBlob){const f=[new File([cardBlob],'zombie-speak-run.png',{type:'image/png'})];if(navigator.canShare&&navigator.canShare({files:f}))data.files=f}await navigator.share(data);return}catch(e){if(e&&e.name==='AbortError')return}}
@@ -2021,6 +2084,7 @@ if(CH){const b=$('#chBanner');b.hidden=false;b.textContent='🔥 '+CH.n+(CH.r&&C
 })();
 
 </script>
+
 
 </body>
 </html>
