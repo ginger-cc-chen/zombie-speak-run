@@ -61,24 +61,45 @@ button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid 
 .lvbtns{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
 .lvbtns:empty{display:none}
 .card .eyebrow{font:400 clamp(11px,1.6vw,14px)/1.4 var(--dot);color:#a8dadc;margin-bottom:6px}
-#charge{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(6,10,20,.86);user-select:none;-webkit-user-select:none;touch-action:manipulation;padding:16px;box-sizing:border-box}
+#charge{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;background:radial-gradient(circle at 50% 45%,rgba(96,42,150,.78),rgba(6,8,20,.95) 72%);user-select:none;-webkit-user-select:none;touch-action:manipulation;overflow:hidden}
 #charge[hidden]{display:none}
-#charge .cbox{width:min(100%,420px);text-align:center;color:var(--paper);font-family:var(--zh);position:relative}
-#charge h2{font:700 clamp(28px,7vw,42px)/1.1 "Pixelify Sans",var(--zh);color:var(--gold);margin:0 0 6px;text-shadow:3px 3px 0 var(--line)}
-#charge .csub{font:500 14px/1.5 var(--zh);color:#cfd7ea;margin:0 0 16px}
-#cMeter{position:relative;height:26px;background:#22304f;border:3px solid var(--line);box-shadow:4px 4px 0 var(--line);margin:0 0 26px}
-#cFill{height:100%;width:0;background:linear-gradient(90deg,#4aa3ff,#9fe08a 35%,#f2c443 60%,#ff5a3c);transition:width .08s}
-#cMeter.max #cFill{box-shadow:0 0 18px 4px #ff5a3c}
-#cMeter .tick{position:absolute;top:-5px;bottom:-5px;width:2px;background:#fff}
-#cMeter .tick span{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:3px;font:700 10px/1 Silkscreen,monospace;color:#cfd7ea;white-space:nowrap}
-#cTier{font:700 16px/1.4 var(--zh);color:var(--gold);min-height:22px;margin:0 0 6px}
-#cTime{font:700 44px/1 Silkscreen,monospace;color:#ff8a80;min-height:44px}
-#cBtn{width:min(56vw,210px);height:min(56vw,210px);border-radius:50%;border:6px solid var(--line);background:radial-gradient(circle at 40% 35%,#ffe08a,#f2c443 45%,#e0483e);font:700 34px/1 "Pixelify Sans",var(--zh);color:#17203a;box-shadow:0 8px 0 var(--line);cursor:pointer;margin:12px auto;display:block;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-#cBtn.hit{transform:translateY(5px) scale(.96);box-shadow:0 3px 0 var(--line)}
-#cBtn:disabled{filter:saturate(.4) brightness(.8);cursor:default}
-#cCount{font:700 20px/1 Silkscreen,var(--zh);color:#fff}
-.cpop{position:fixed;pointer-events:none;font:700 20px Silkscreen,monospace;color:var(--gold);text-shadow:2px 2px 0 var(--line);animation:cpop .6s ease-out forwards;z-index:61}
-@keyframes cpop{to{transform:translateY(-56px);opacity:0}}
+#charge::before{content:"";position:absolute;inset:-60%;background:repeating-conic-gradient(rgba(242,196,67,.08) 0 9deg,transparent 9deg 18deg);animation:crot 16s linear infinite;pointer-events:none}
+@keyframes crot{to{transform:rotate(1turn)}}
+#charge .cbox{position:relative;width:min(100%,380px);text-align:center;color:#fff;font-family:var(--zh);background:linear-gradient(180deg,#202a52,#2d1a4a);border:3px solid var(--gold);border-radius:20px;padding:14px 18px 16px;box-sizing:border-box;box-shadow:0 0 0 4px var(--line),0 0 48px rgba(242,196,67,.35);animation:cin .4s cubic-bezier(.2,1.5,.4,1)}
+@keyframes cin{from{transform:scale(.6);opacity:0}}
+#charge .ctop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#charge h2{margin:0;font:700 clamp(24px,6.5vw,32px)/1.15 "Pixelify Sans",var(--zh);background:linear-gradient(180deg,#fff6c4,#f2c443 55%,#ff8a3c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(2px 2px 0 var(--line))}
+#charge .cbadge{min-width:46px;font:700 11px/1 Silkscreen,var(--zh);color:#17203a;background:#a8dadc;border-radius:99px;padding:5px 8px;white-space:nowrap}
+#charge .cbadge:empty{visibility:hidden}
+#charge .csub{font:500 13px/1.5 var(--zh);color:#cfd7ea;margin:4px 0 10px}
+#charge .cprize{display:flex;align-items:baseline;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+#charge .cprize small{font:500 13px var(--zh);color:#cfd7ea}
+#cPrize{display:inline-block;font:700 clamp(34px,9vw,44px)/1 Silkscreen,monospace;color:var(--gold);text-shadow:0 0 16px rgba(242,196,67,.6),3px 3px 0 var(--line)}
+#cPrize.up{animation:cup .55s}
+@keyframes cup{35%{transform:scale(1.35);color:#fff}}
+#cNext{flex-basis:100%;font:700 13px/1.4 var(--zh);font-style:normal;color:#ffd1c4}
+#cMeter{position:relative;height:20px;border-radius:99px;background:#0e1430;box-shadow:inset 0 2px 6px rgba(0,0,0,.7),0 0 0 2px rgba(242,196,67,.45);overflow:hidden}
+#cFill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;overflow:hidden;background:linear-gradient(90deg,#4aa3ff,#9fe08a 35%,#f2c443 65%,#ff5a3c);transition:width .12s ease-out}
+#cFill::after{content:"";position:absolute;top:0;bottom:0;left:-32px;right:-32px;background:repeating-linear-gradient(115deg,rgba(255,255,255,.28) 0 8px,transparent 8px 16px);animation:cstripe .5s linear infinite}
+@keyframes cstripe{to{transform:translateX(17px)}}
+#cMeter.max{animation:cglow .45s infinite alternate}
+@keyframes cglow{to{box-shadow:inset 0 2px 6px rgba(0,0,0,.7),0 0 18px 5px #ff5a3c}}
+#cChips{position:relative;height:28px;margin:9px 8px 2px}
+#cChips span{position:absolute;top:0;transform:translateX(-50%);font:700 11px/1 Silkscreen,monospace;color:#8a93b0;background:#141b35;border:1px solid #3a4560;border-radius:99px;padding:4px 6px;white-space:nowrap;transition:.2s}
+#cChips span.on{color:#17203a;background:var(--gold);border-color:#fff6c4;box-shadow:0 0 10px rgba(242,196,67,.75)}
+#cRing{--p:1;width:min(54vw,210px);aspect-ratio:1/1;margin:4px auto 8px;border-radius:50%;padding:8px;box-sizing:border-box;background:conic-gradient(#ff5a3c calc(var(--p)*360deg),rgba(255,255,255,.1) 0)}
+#cBtn{width:100%;height:100%;border-radius:50%;border:4px solid var(--line);background:radial-gradient(circle at 38% 30%,#fff7c2,#f2c443 42%,#ff7a3c 88%);box-shadow:0 7px 0 #8a3a1c,inset 0 -6px 0 rgba(0,0,0,.15);color:#17203a;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .05s}
+#cBtn b{font:700 clamp(40px,12vw,58px)/1 Silkscreen,monospace}
+#cBtn span{font:700 16px/1 var(--zh)}
+#cBtn.go{animation:cpulse .45s infinite alternate}
+@keyframes cpulse{to{box-shadow:0 7px 0 #8a3a1c,0 0 30px 8px rgba(255,200,80,.75)}}
+#cBtn.hit{transform:translateY(5px) scale(.95);box-shadow:0 2px 0 #8a3a1c}
+#cBtn:disabled{cursor:default}
+#cCount{font:700 14px/1 Silkscreen,var(--zh);color:#cfd7ea}
+.cpop{position:fixed;pointer-events:none;font:700 20px Silkscreen,monospace;color:#fff6c4;text-shadow:0 0 8px #ff8a3c,2px 2px 0 var(--line);animation:cpop .6s ease-out forwards;z-index:61}
+@keyframes cpop{to{transform:translateY(-60px) scale(1.3);opacity:0}}
+.cflash{position:absolute;left:50%;top:34%;font:700 26px/1.2 "Pixelify Sans",var(--zh);color:#fff;text-shadow:0 0 14px #ff5a3c,3px 3px 0 var(--line);white-space:nowrap;pointer-events:none;animation:cflash .9s ease-out forwards;z-index:2}
+@keyframes cflash{0%{transform:translate(-50%,-50%) scale(.4);opacity:0}25%{transform:translate(-50%,-50%) scale(1.15);opacity:1}100%{transform:translate(-50%,-120%) scale(1);opacity:0}}
 #final10{position:fixed;inset:0;pointer-events:none;z-index:40;display:flex;align-items:center;justify-content:center}
 #final10[hidden]{display:none}
 #final10{animation:f10 1s infinite}
@@ -330,7 +351,7 @@ button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid 
     </div>
   </div>
 
-  <div id="charge" hidden role="dialog" aria-label="加速集氣"><div class="cbox"><h2>⚡ 加速集氣！</h2><p class="csub" id="cSub"></p><div id="cMeter"><div id="cFill"></div></div><div id="cTier"></div><div id="cTime">3</div><button id="cBtn" type="button" disabled>預備</button><div id="cCount">這次 0 下</div></div></div>
+  <div id="charge" hidden role="dialog" aria-label="加速集氣"><div class="cbox"><div class="ctop"><span class="cbadge" id="cRound">1/4</span><h2>⚡ 加速集氣</h2><span class="cbadge" id="cBonus"></span></div><p class="csub" id="cSub"></p><div class="cprize"><small>目前可折</small><b id="cPrize">NT$800</b><em id="cNext"></em></div><div id="cMeter"><div id="cFill"></div></div><div id="cChips"></div><div id="cRing"><button id="cBtn" type="button" disabled><b id="cBig">3</b><span id="cLbl">預備</span></button></div><div id="cCount"></div></div></div>
   <div id="final10" hidden><span id="f10n">10</span></div>
 
   <!-- END -->
@@ -364,9 +385,9 @@ const $=s=>document.querySelector(s);
 const TOTAL=120000, TS=16, MAXL=3;
 /* ---------- 加速集氣 (charge) ----------
    每 30 秒跳一次（第 20/50/80/110 秒），每次 5 秒連按，累積。
-   折扣門檻（總集氣下數 → 現折）：大多數人約 100–179 下 → 1000 元。 */
-const CHARGE_AT=[20000,50000,80000,110000],CHARGE_MS=5000,CHARGE_MAX=210,HOUSE_BONUS=10;
-const TIERS=[[0,800],[70,900],[100,1000],[180,1100],[210,1200]];
+   折扣門檻（總集氣下數 → 現折）：大多數人約 60–119 下 → 1000 元。 */
+const CHARGE_AT=[20000,50000,80000,110000],CHARGE_MS=5000,CHARGE_MAX=150,HOUSE_BONUS=10;
+const TIERS=[[0,800],[30,900],[60,1000],[120,1100],[150,1200]];
 const SITE='https://ginger-cc-chen.github.io/zombie-speak-run/';
 const CH=(()=>{try{const q=new URLSearchParams(location.search);const c=parseInt(q.get('c'),10);if(!(c>0&&c<1000))return null;return{c,r:q.get('r')||'',n:(q.get('n')||'').trim().slice(0,12)||'朋友'}}catch{return null}})();
 function discountFor(n){let d=TIERS[0][1];for(const [t,v] of TIERS)if(n>=t)d=v;return d}
@@ -374,26 +395,32 @@ function chargeRaw(){return S?(S.cTaps||0)+(S.cBonus||0):0}
 function chargeScore(){const b=S.cBursts||0,avg=b?S.cTaps/b:0,fill=b&&b<CHARGE_AT.length?Math.round(avg*(CHARGE_AT.length-b)):0;return{raw:chargeRaw(),fill,total:chargeRaw()+fill}}
 let actx=null;function beep(f,d){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();const o=actx.createOscillator(),g=actx.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.05,actx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+d);o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+d)}catch{}}
 let chargeTap=()=>{};
-function paintCharge(){const raw=chargeRaw(),m=document.getElementById('cMeter'),fl=document.getElementById('cFill'),frac=Math.min(1,raw/CHARGE_MAX);
-  fl.style.width=(frac*100)+'%';fl.style.backgroundSize=(frac>0?100/frac:100)+'% 100%';m.classList.toggle('max',raw>=CHARGE_MAX);
-  if(!m.dataset.ticks){m.dataset.ticks=1;for(const [t,v] of TIERS.slice(1,-1)){const k=document.createElement('i');k.className='tick';k.style.left=(t/CHARGE_MAX*100)+'%';const sp=document.createElement('span');sp.textContent='$'+v;k.append(sp);m.append(k)}}
-  const nx=TIERS.find(t=>t[0]>raw);document.getElementById('cTier').textContent='目前可折 NT$'+discountFor(raw)+(nx?'・再 '+(nx[0]-raw)+' 下 → NT$'+nx[1]:'・已達最高！');}
+const $id=i=>document.getElementById(i);
+function paintCharge(){const raw=chargeRaw(),frac=Math.min(1,raw/CHARGE_MAX);$id('cFill').style.width=(frac*100)+'%';$id('cMeter').classList.toggle('max',raw>=CHARGE_MAX);
+  const ch=$id('cChips');if(!ch.dataset.ok){ch.dataset.ok=1;for(const [t,v] of TIERS.slice(1)){const sp=document.createElement('span');sp.dataset.t=t;sp.textContent='$'+v;sp.style.left=Math.min(t/CHARGE_MAX*100,96)+'%';ch.append(sp)}}
+  for(const sp of ch.children)sp.classList.toggle('on',raw>=+sp.dataset.t);
+  const d=discountFor(raw),pz=$id('cPrize');let up=false;if(pz.dataset.d!==String(d)){up=!!pz.dataset.d&&+pz.dataset.d<d;pz.textContent='NT$'+d;pz.dataset.d=d;if(up){pz.classList.remove('up');void pz.offsetWidth;pz.classList.add('up')}}
+  const nx=TIERS.find(t=>t[0]>raw);$id('cNext').textContent=nx?'再 '+(nx[0]-raw)+' 下 → NT$'+nx[1]:'🔥 已達最高折扣！';return up}
 function openCharge(final,cb){
   S.cOn=true;if(typeof dict!=='undefined'&&dict&&dict.active())dict.stop().catch(()=>{});if(S.keys)S.keys.clear();
-  const t0=performance.now(),ov=document.getElementById('charge'),btn=document.getElementById('cBtn'),$t=document.getElementById('cTime'),$c=document.getElementById('cCount');
-  document.getElementById('cSub').textContent=final?'結算前最後一次！5 秒內狂按，決定你的折扣':'第 '+(S.cBursts+1)+'/'+CHARGE_AT.length+' 次・5 秒內狂按，集氣條會一直累積';
-  ov.hidden=false;let taps=0,phase='ready',stamps=[];btn.disabled=true;btn.textContent='預備';$c.textContent='這次 0 下';paintCharge();
-  let n=3;$t.textContent=n;beep(520,.08);
-  const cd=setInterval(()=>{n--;if(n>0){$t.textContent=n;beep(520,.08)}else{clearInterval(cd);go()}},700);
-  function go(){phase='go';btn.disabled=false;btn.textContent='按！';beep(880,.15);const endT=performance.now()+CHARGE_MS;
-    const tk=setInterval(()=>{const r=endT-performance.now();$t.textContent=(Math.max(0,r)/1000).toFixed(1);if(r<=0){clearInterval(tk);finish()}},50)}
+  const t0=performance.now(),ov=$id('charge'),box=ov.querySelector('.cbox'),btn=$id('cBtn'),big=$id('cBig'),lbl=$id('cLbl'),ring=$id('cRing'),cnt=$id('cCount');
+  $id('cRound').textContent=final?'FINAL':(S.cBursts+1)+'/'+CHARGE_AT.length;$id('cBonus').textContent=S.cBonus?'+'+S.cBonus+' 加成':'';
+  $id('cSub').textContent=final?'結算前最後一次！5 秒狂按決定折扣':'5 秒內狂按，集氣會一直累積';
+  ov.hidden=false;box.style.animation='none';void box.offsetWidth;box.style.animation='';
+  let taps=0,phase='ready',stamps=[];btn.disabled=true;btn.classList.remove('go');ring.style.setProperty('--p',1);cnt.textContent='準備好手指…';$id('cPrize').dataset.d='';paintCharge();
+  let n=3;big.textContent=n;lbl.textContent='預備';beep(520,.08);
+  const cd=setInterval(()=>{n--;if(n>0){big.textContent=n;beep(520,.08)}else{clearInterval(cd);go()}},700);
+  function flash(t){const f=document.createElement('div');f.className='cflash';f.textContent=t;box.append(f);setTimeout(()=>f.remove(),900)}
+  function go(){phase='go';btn.disabled=false;btn.classList.add('go');big.textContent='0';lbl.textContent='狂按！';beep(880,.15);const endT=performance.now()+CHARGE_MS;
+    const tk=setInterval(()=>{const r=Math.max(0,endT-performance.now());ring.style.setProperty('--p',r/CHARGE_MS);cnt.textContent=(r/1000).toFixed(1)+' 秒';if(r<=0){clearInterval(tk);finish()}},40)}
   chargeTap=e=>{if(phase!=='go')return;const now=performance.now();stamps=stamps.filter(s=>now-s<1000);if(stamps.length>=15||(stamps.length&&now-stamps[stamps.length-1]<30))return;stamps.push(now);
-    taps++;S.cTaps++;$c.textContent='這次 '+taps+' 下';paintCharge();renderGoals();btn.classList.add('hit');setTimeout(()=>btn.classList.remove('hit'),50);
-    beep(300+Math.min(chargeRaw(),CHARGE_MAX)*3,.03);try{navigator.vibrate&&navigator.vibrate(8)}catch{}
-    const r=btn.getBoundingClientRect(),pp=document.createElement('div');pp.className='cpop';pp.textContent='+1';pp.style.left=((e&&e.clientX)||r.left+r.width/2)-10+'px';pp.style.top=((e&&e.clientY)||r.top+r.height/3)-20+'px';document.body.append(pp);setTimeout(()=>pp.remove(),600)};
+    taps++;S.cTaps++;big.textContent=taps;const up=paintCharge();renderGoals();btn.classList.add('hit');setTimeout(()=>btn.classList.remove('hit'),50);
+    beep(300+Math.min(chargeRaw()/CHARGE_MAX,1)*700,.03);try{navigator.vibrate&&navigator.vibrate(8)}catch{}
+    if(up){flash('升級！NT$'+discountFor(chargeRaw()));beep(1320,.12);try{navigator.vibrate&&navigator.vibrate([20,30,20])}catch{}}
+    const r=btn.getBoundingClientRect(),pp=document.createElement('div');pp.className='cpop';pp.textContent='+1';pp.style.left=((e&&e.clientX)||r.left+r.width/2)-12+(Math.random()*24-12)+'px';pp.style.top=((e&&e.clientY)||r.top+r.height/3)-24+'px';document.body.append(pp);setTimeout(()=>pp.remove(),600)};
   btn.onpointerdown=e=>{e.preventDefault();chargeTap(e)};
-  function finish(){phase='done';btn.disabled=true;S.cBursts++;btn.textContent=taps+' 下！';$t.textContent='';beep(1200,.2);
-    setTimeout(()=>{ov.hidden=true;S.cOn=false;chargeTap=()=>{};const paused=performance.now()-t0;if(S.freezeUntil>t0)S.freezeUntil+=paused;last=performance.now();renderGoals();toast('集氣 +'+taps+'！目前可折 NT$'+discountFor(chargeRaw()),2000);if(cb)cb()},1300)}
+  function finish(){phase='done';btn.disabled=true;btn.classList.remove('go');S.cBursts++;lbl.textContent='這次';cnt.textContent='集氣 +'+taps+'！';beep(1200,.2);
+    setTimeout(()=>{ov.hidden=true;S.cOn=false;chargeTap=()=>{};const paused=performance.now()-t0;if(S.freezeUntil>t0)S.freezeUntil+=paused;last=performance.now();renderGoals();toast('集氣 +'+taps+'！目前可折 NT$'+discountFor(chargeRaw()),2000);if(cb)cb()},1400)}
 }
 
 /* ---------- monsters (from the Team Speak 打年獸 design) ---------- */
@@ -1098,7 +1125,7 @@ function drawTiles(live){
     for(const o of t.options){if(t.removed&&t.removed.includes(o))continue;const b=document.createElement('button');b.className='tile opt';b.textContent=o;b.onclick=()=>pickOption(o,b);tl.appendChild(b)}
     return;
   }
-  if(!S.picked.length){const p=document.createElement('span');p.className=live?'live':'ph';p.textContent=live||(t?('點下面的字卡排出句子，或按麥克風直接講'):'等待下一位對手…');slot.appendChild(p)}
+  if(!S.picked.length){if(!t&&!live)slot.hidden=true;else{const p=document.createElement('span');p.className=live?'live':'ph';p.textContent=live||'點下面的字卡排出句子，或按麥克風直接講';slot.appendChild(p)}}
   for(const x of S.picked){const b=document.createElement('button');b.className='tile';b.textContent=x.w;bindDrag(b,x,false);slot.appendChild(b)}
   if(S.picked.length>1){const p=document.createElement('span');p.className='ph';p.textContent='拖曳字卡換順序・點一下退回';slot.appendChild(p)}
   for(const x of S.pool){const b=document.createElement('button');b.className='tile'+(t&&t.kind==='spell'?' letter':'');b.textContent=x.w;if(S.hintNext&&x.w===S.hintNext)b.classList.add('hint');bindDrag(b,x,true);tl.appendChild(b)}
@@ -1143,8 +1170,10 @@ function answered(method){S.okAll++;if(method==='voice')S.voiceAll++;const k=S.t
 
 /* ---------- speech: dictation + tts ---------- */
 let dict=null,tts=null;
+const IN_APP=/Line\/|Instagram|FBAN|FBAV|FB_IAB|Messenger|Threads|KAKAOTALK|WeChat|MicroMessenger/i.test(navigator.userAgent);
+function micWhy(){if(IN_APP)return'LINE／IG 內建瀏覽器不能用語音，請點右上角「用瀏覽器開啟」';if(!(window.SpeechRecognition||window.webkitSpeechRecognition))return'這個瀏覽器不支援語音，請用 Chrome 或 Safari 開啟';return'這裡不能用語音，請點選作答'}
 function setMic(state){const b=$('#micBtn'),l=$('#micLabel');
-  if(state==='none'){b.disabled=true;l.textContent='這裡不能用語音，請點選作答';b.classList.remove('on');return}
+  if(state==='none'||state==='denied'){b.disabled=true;l.textContent=state==='denied'?'麥克風被擋住了：請在網址列允許麥克風後重新整理':micWhy();b.classList.remove('on');return}
   b.disabled=false;const on=state==='listening'||state==='starting';b.classList.toggle('on',on);
   l.textContent=state==='starting'?'準備中…':on?'聆聽中，點我停止':'點我開口說'}
 const use=n=>window.claude&&window.claude.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
@@ -1159,16 +1188,16 @@ function webDictation(){const SR=window.SpeechRecognition||window.webkitSpeechRe
       rec.onend=()=>{on=false;emit('s',{state:'idle',reason:'stopped'})};
       emit('s',{state:'starting'});rec.start()}catch(err){rej({code:'unavailable'})}})},
     stop(){on=false;try{rec&&rec.stop()}catch{}return Promise.resolve()}}}
-use('dictation').then(d=>{if(!d&&!window.claude)d=webDictation();if(!d){setMic('none');return}dict=d;setMic('idle');
-  d.onState(({state,reason})=>{setMic(state);if(state==='idle'&&(reason==='not_granted'||reason==='unavailable')){setMic('none');dict=null}});
+use('dictation').then(d=>{if(!d)d=webDictation();if(!d){setMic('none');return}dict=d;setMic('idle');
+  d.onState(({state,reason})=>{if(state==='idle'&&reason==='not_granted'){setMic('denied');dict=null;return}setMic(state);if(state==='idle'&&reason==='unavailable')toast('沒聽到聲音或網路不穩，再點一次麥克風試試')});
   d.onPartial(({text})=>{if(S&&S.running&&!S.picked.length&&text)drawTiles((S.heard+' '+text).trim())});
   d.onFinal(({text})=>onHeard(text))});
 use('tts').then(t=>{tts=t});
 $('#micBtn').onclick=()=>{
   if(!dict)return;
   if(dict.active()){dict.stop().catch(()=>{});return}
-  dict.start({language:'en'}).catch(e=>{const c=e&&e.code;if(c==='not_granted'){setMic('none');dict=null;toast('沒有麥克風權限，改用排字或選擇')}
-    else if(c==='unavailable'){setMic('none');dict=null}else if(c!=='stopped')toast('語音暫時無法使用，請再點一次')})
+  dict.start({language:'en'}).catch(e=>{const c=e&&e.code;if(c==='not_granted'){setMic('denied');dict=null;toast('沒有麥克風權限，改用排字或選擇')}
+    else if(c!=='stopped')toast('語音暫時無法使用，請再點一次')})
 };
 function onHeard(text){
   if(!S||!S.running)return;
@@ -1913,7 +1942,7 @@ const VERDICT={
  overtime:['你一開口，老闆準時放你走！','英文漸入佳境，加班費有望！','今天敢開口，明天準時下班！'],
  retiree:['叔叔一開口，全團有靠山！','問路問得好，旅伴都說讚！','有膽開口問，叔叔前途無量！']};
 /* 全部通關 = 英文很好；目標完成一半以上 = 英文中等；其餘 = 英文普通 */
-function verdict(win){const tot=LEVELS.reduce((a,l)=>a+(l.boss?MONS.nian.hp:l.list.length),0),done=Math.min(S.goalKills||0,tot)/tot*3+Math.min(S.chats,3)+Math.min(3,chargeScore().total/140*3);const lv=win?0:done>=4.5?1:2;
+function verdict(win){const tot=LEVELS.reduce((a,l)=>a+(l.boss?MONS.nian.hp:l.list.length),0),done=Math.min(S.goalKills||0,tot)/tot*3+Math.min(S.chats,3)+Math.min(3,chargeScore().total/100*3);const lv=win?0:done>=4.5?1:2;
   return{lv,label:['英文很好','英文中等','英文普通'][lv],txt:(VERDICT[S.cls]||VERDICT.office)[lv]}}
 function cardTitle(win){return verdict(win).txt}
 function _oldTitle(win){if(win&&S.kills&&S.voiceKills>=S.kills)return'金麥克風';if(S.foods.size>=6)return'夜市美食家';if(S.chats>=8)return'夜市社交王';if(win&&S.bitten===0)return'毫髮無傷';return win?'年獸剋星':'明年再戰'}
