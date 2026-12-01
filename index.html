@@ -132,6 +132,8 @@ button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid 
 .qclose[hidden]{display:none}
 #lvlPill.lvf{animation:lvflash 1.2s ease-out}
 @keyframes lvflash{0%,40%{background:var(--gold);color:#17203a;transform:scale(1.15)}}
+.rescue{flex-basis:100%;margin-top:6px;font:800 14px/1.2 var(--zh);color:#fff;background:#1C49FF;border:3px solid var(--line);box-shadow:3px 3px 0 var(--line);padding:9px 12px;cursor:pointer}
+.rescue:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
 .share{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;margin-bottom:14px}
 .share img{width:min(100%,260px);height:auto;border:3px solid var(--line);box-shadow:4px 4px 0 var(--line);image-rendering:auto;background:#111a2e}
 .share .sbtns{display:flex;flex-direction:column;gap:10px;flex:1;min-width:180px}
@@ -1093,7 +1095,7 @@ function newState(name){return{name,cls:'office',coupons:new Set(),houseChat:new
   running:true,scene:'street',transition:false,picked:[],pool:[],heard:'',hintNext:null,
   p:{x:14*TS+8,y:8*TS+11,face:1,moving:false},mons:[],tgt:null,queue:[],spawnCD:0,lvKills:0,lvTotal:0,boss:null,
   inv:0,target:null,pfield:null,zfield:null,ptile:'',doorReady:true,parts:[],keys:new Set(),
-  talk:null,missed:[],battle:null,sos:3,chats:0,secret:false,quiz:null,quizDone:false,secretClear:false,usedSecret:false,autoSkip:null,pending:null,foods:new Set(),crewHeal:{},coachBoost:false,tauntCD:3000,uid:0}}
+  talk:null,missed:[],battle:null,sos:2,chats:0,secret:false,quiz:null,quizDone:false,secretClear:false,usedSecret:false,autoSkip:null,pending:null,foods:new Set(),crewHeal:{},coachBoost:false,tauntCD:3000,uid:0}}
 
 /* ---------- canvas & camera ---------- */
 const cv=$('#cv'),ctx=cv.getContext('2d');
@@ -1142,7 +1144,10 @@ function refreshQ(){
 
 /* ---------- answer area: tiles or options ---------- */
 function buildTiles(){const t=answerTask();S.picked=[];S.sel=null;S.hintNext=null;S.pool=t&&t.mode==='tiles'?t.items.map((w,i)=>({w,id:i})):[];drawTiles()}
-function drawTiles(live){
+function drawTiles(live){drawTiles0(live);const t=answerTask();
+  if(t&&S.sos>0&&S.running){const b=document.createElement('button');b.type='button';b.className='rescue';b.textContent='🆘 Team Speak 救援：直接答對（剩 '+S.sos+' 次）';
+    b.onclick=()=>{if(answerTask()===t)rescue()};$('#tiles').append(b)}}
+function drawTiles0(live){
   const t=answerTask(),slot=$('#slot'),tl=$('#tiles');slot.innerHTML='';tl.innerHTML='';
   slot.hidden=!!(t&&(t.mode==='options'||t.mode==='match'));
   if(t&&t.mode==='match'){const wrap=document.createElement('div');wrap.className='match';const Lc=document.createElement('div'),Rc=document.createElement('div');Lc.className='mcol';Rc.className='mcol';
@@ -1686,12 +1691,12 @@ function levelDone(){
 }
 
 /* ---------- HQ scene switching ---------- */
-function setHQBtn(){const b=$('#hqBtn');b.classList.toggle('sos',!!(S&&S.battle));b.textContent=S&&S.battle?'求救：看答案（'+S.sos+'）':S&&S.scene==='hq'?'走出 HQ':S&&S.scene==='house'?'離開這棟房子':'走回 HQ 回血';b.disabled=!!(S&&S.battle&&S.sos<=0)}
-function openSOS(){
-  if(!S.battle)return;if(S.sos<=0){toast('求救次數用完了，靠自己！');return}
-  const t=S.battle.m.task;if(t.shown){toast('答案已經在下面了');return}
-  S.sos--;setHQBtn();t.shown=true;t.hint='HQ 傳來答案：'+t.ans;speak(t.ans);
-  toast('HQ：答案是「'+t.ans+'」',3000);refreshQ();
+function setHQBtn(){const b=$('#hqBtn');b.classList.toggle('sos',!!(S&&S.battle));b.textContent=S&&S.battle?'🆘 Team Speak 救援（剩 '+S.sos+' 次）':S&&S.scene==='hq'?'走出 HQ':S&&S.scene==='house'?'離開這棟房子':'走回 HQ 回血';b.disabled=!!(S&&S.battle&&S.sos<=0)}
+function openSOS(){rescue()}
+function rescue(){
+  const t=S&&answerTask();if(!t)return;if(S.sos<=0){toast('救援次數用完了，靠自己！');return}
+  S.sos--;setHQBtn();toast('Team Speak 來救援了！答案是「'+t.ans+'」',2600);if(t.ans&&t.mode!=='match')speak(t.ans);
+  answered(t.mode==='tiles'?'tiles':'tap');
 }
 function enterHQ(){
   if(S.talk)closeTalk();
@@ -2018,9 +2023,10 @@ function makeCard(win,ms){
   const cw=(pw-80)/3,sx0=px+40;stats.forEach(([v,l],i)=>{const x=sx0+cw*i+cw/2;c.font='700 104px Silkscreen, monospace';c.fillStyle=NAVY;c.fillText(v,x+5,725);c.fillStyle=YEL;c.fillText(v,x,720);c.font='800 42px "Noto Sans TC", sans-serif';c.fillStyle='#fff';c.fillText(l,x,790);
     if(i){c.fillStyle='rgba(255,255,255,.55)';c.fillRect(sx0+cw*i-2,640,4,160)}});
   // speech bubble
-  const bx=96,by=840,bw=W-192,bh=140;pbox(bx,by,bw,bh,'#fff',DARK,8);
+  const bx=96,by=820,bw=W-192,bh=176;pbox(bx,by,bw,bh,'#fff',DARK,8);
   c.fillStyle=DARK;c.fillRect(bx+70,by+bh-8,40,8);c.fillRect(bx+70,by+bh,32,12);c.fillRect(bx+70,by+bh+12,22,12);c.fillRect(bx+70,by+bh+24,12,12);c.fillStyle='#fff';c.fillRect(bx+78,by+bh-8,24,8);c.fillRect(bx+78,by+bh,16,12);c.fillRect(bx+78,by+bh+12,6,12);
-  const q='“'+cl.line+'”';fit(q,'800 #px Axiforma, "Nunito", "Arial Rounded MT Bold", "Noto Sans TC", sans-serif',52,bw-80);c.fillStyle=DARK;c.textBaseline='middle';c.fillText(q,W/2,by+bh/2+2);c.textBaseline='alphabetic';
+  const vt=verdict(win).txt;fit(vt,'900 #px "Noto Sans TC", sans-serif',50,bw-80);c.fillStyle=DARK;c.textBaseline='middle';c.fillText(vt,W/2,by+62);
+  const q='\u201c'+cl.line+'\u201d';fit(q,'700 #px Axiforma, "Nunito", "Arial Rounded MT Bold", "Noto Sans TC", sans-serif',32,bw-80);c.fillStyle=BLUE;c.fillText(q,W/2,by+124);c.textBaseline='alphabetic';
   // monster parade
   const mons=[...(S.monTypes||['goldfish','blank','fear']),'nian'];const sz=m=>m==='nian'?[130,110]:[96,96];const tot=mons.reduce((a,m)=>a+sz(m)[0],0)+(mons.length-1)*40;let mx=W/2-tot/2;
   for(const m of mons){const [w,h]=sz(m);c.drawImage(msprite(m),mx,1130-h,w,h);mx+=w+40}
