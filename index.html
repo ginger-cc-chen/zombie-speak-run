@@ -390,7 +390,7 @@ button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid 
     </div>
     <div class="col">
       <div class="lead" id="lead">
-        <h3 id="leadHead">領取 Speak 折扣</h3>
+        <h3 id="leadHead">保留 Speak 折扣</h3>
         <b id="leadTitle"></b>
         <p id="leadTxt"></p>
         <form class="leadform" id="leadForm"><input id="leadEmail" type="email" inputmode="email" autocomplete="email" placeholder="your@email.com" required aria-label="Email"><button class="btn go" id="leadBtn" type="submit">寄折扣給我</button></form>
@@ -2062,7 +2062,7 @@ function nowTW(){try{return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taip
 function renderLead(win){
   const cs=chargeScore(),d=discountFor(cs.total);
   $('#leadTitle').textContent='Speak 現折 NT$'+d;
-  $('#leadTxt').textContent='你總共集氣 '+cs.total+' 下'+(cs.fill?'（提早結束，剩下的集氣用你的平均補上 '+cs.fill+' 下）':'')+'，解鎖現折 NT$'+d+'！留下 email，我們把折扣寄給你。';
+  $('#leadTxt').textContent='你總共集氣 '+cs.total+' 下，解鎖現折 NT$'+d+'！留下 email，我們會在 2027/01/05 把折扣連結寄給你。';
   const note=$('#leadNote'),btn=$('#leadBtn'),inp=$('#leadEmail');note.className='';btn.disabled=false;btn.textContent='寄折扣給我';inp.disabled=false;
   note.textContent=SHEET_URL?'只用來寄折扣，不會拿去做別的事。':'（測試中：email 還不會真的送出）';
 }
@@ -2073,7 +2073,7 @@ $('#leadForm').addEventListener('submit',async e=>{e.preventDefault();
   if(!SHEET_URL){note.className='err';note.textContent='表單還沒接上，請截圖這個畫面保留紀錄。';return}
   btn.disabled=true;btn.textContent='送出中…';
   try{await fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({date:nowTW(),email,role:CLASSES[S.cls].name,charge:String(cs.total),discount:String(d)})});
-    note.className='ok';note.textContent='收到了！NT$'+d+' 折扣會寄到 '+email;btn.textContent='已送出 ✓';inp.disabled=true}
+    note.className='ok';note.textContent='收到了！2027/01/05 會把 NT$'+d+' 折扣連結寄到 '+email;btn.textContent='已送出 ✓';inp.disabled=true}
   catch{btn.disabled=false;btn.textContent='寄折扣給我';note.className='err';note.textContent='送出失敗，請檢查網路再試一次'}
 });
 
