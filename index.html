@@ -1705,7 +1705,7 @@ function enterHQ(){
   S.scene='hq';G=ROOM;S.usedHQ=true;S.target=null;S.pending=null;S.keys.clear();
   S.p.x=9*TS;S.p.y=10*TS+11;S.doorReady=false;S.autoSkip=null;setHQBtn();refreshQ();$('#taunt').classList.remove('show');
   toast('進入 Speak HQ，找小隊成員回血');
-  if(!S.hqHello&&HQ_HELLO[S.cls]){S.hqHello=true;setTimeout(()=>{if(S&&S.running&&S.scene==='hq'&&!S.talk&&!S.battle){S.talk={kind:'info'};dlg('Leader · Speak HQ',[HQ_HELLO[S.cls]],[{label:'哈哈',on:closeTalk}])}},500)}
+  if(!S.hqHello&&HQ_HELLO[S.cls]&&!S.battle){S.hqHello=true;if(S.talk)closeTalk();S.talk={kind:'info'};dlg('Leader · Speak HQ',[HQ_HELLO[S.cls]],[{label:'哈哈',on:closeTalk}])}
 }
 function leaveHQ(silent){
   if(S.talk)closeTalk();
