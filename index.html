@@ -2017,6 +2017,7 @@ function makeCard(win,ms){
   // avatar
   pbox(W/2-125,200,250,250,YEL,DARK,8);pbox(W/2-107,218,214,214,NAVY,NAVY,6);c.drawImage(msprite(S.cls),W/2-90,235,180,180);
   if(faceCv){pbox(W/2+70,360,100,100,YEL,DARK,5);c.drawImage(faceCv,W/2+80,370,80,80)}
+  {const nm=(S.name||'').trim();if(nm&&nm!=='Player'){fit(nm,'900 #px "Noto Sans TC", sans-serif',40,W-px-60-(W/2+150)-40);const nw=c.measureText(nm).width+44,nx=W/2+148;pbox(nx,300,nw,66,'#fff',DARK,6);c.fillStyle=BLUE;c.textAlign='center';c.textBaseline='middle';c.fillText(nm,nx+nw/2,334);c.fillStyle=DARK;c.fillRect(nx-12,326,14,14);c.textBaseline='alphabetic'}}
   // name
   c.textBaseline='alphabetic';fit(cl.name,'900 #px "Noto Sans TC", sans-serif',112,pw-100);c.fillStyle=NAVY;c.fillText(cl.name,W/2+5,585);c.fillStyle='#fff';c.fillText(cl.name,W/2,578);
   // stats
