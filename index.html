@@ -304,6 +304,9 @@ button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid 
 }
 html,body{touch-action:manipulation}
 #game,#charge{-webkit-touch-callout:none}
+.taunt.near{transform:none;max-width:72%;z-index:7;border-radius:0}
+.taunt.near::after{content:"";position:absolute;left:var(--tx,50%);bottom:-8px;margin-left:-6px;border:6px solid transparent;border-top-color:rgba(10,15,28,.92);border-bottom:0}
+.taunt.near.below::after{bottom:auto;top:-8px;border:6px solid transparent;border-bottom-color:rgba(10,15,28,.92);border-top:0}
 .dpad2{display:none;position:absolute;inset:0;z-index:6;pointer-events:none;line-height:1}
 .dpad2 button{position:absolute;pointer-events:auto;width:46px;height:46px;padding:0;border:2px solid rgba(10,15,28,.75);background:rgba(201,204,211,.55);color:rgba(23,32,58,.85);font:700 18px/1 system-ui,sans-serif;box-shadow:2px 2px 0 rgba(10,15,28,.5);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;transition:bottom .2s,top .2s}
 .dpad2 button.on{background:rgba(242,196,67,.85);box-shadow:1px 1px 0 rgba(10,15,28,.5)}
@@ -1167,7 +1170,14 @@ sizeCanvas();addEventListener('resize',()=>{sizeCanvas();if(S&&S.running)render(
 /* ---------- UI helpers ---------- */
 function drawHearts(){$('#hearts').innerHTML=Array.from({length:MAXL},(_,i)=>i).map(i=>`<i class="${i<S.lives?'':'off'}"></i>`).join('')}
 let toastT;function toast(msg,ms=1800){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),ms)}
-let tauntT;function taunt(type,line){if(S&&S.scene==='hq')return;const el=$('#taunt');el.textContent='';const b=document.createElement('b');b.textContent=MONS[type].name+'：';b.style.color=MONS[type].tag;el.append(b,'「'+line+'」');el.classList.add('show');clearTimeout(tauntT);tauntT=setTimeout(()=>el.classList.remove('show'),3200)}
+function positionTaunt(){const el=$('#taunt');if(!S||!el.classList.contains('show'))return;
+  const m=(S.battle&&S.battle.m&&S.battle.m.type===S.tauntType)?S.battle.m:alive().filter(x=>x.type===S.tauntType).sort((a,b)=>Math.hypot(a.x-S.p.x,a.y-S.p.y)-Math.hypot(b.x-S.p.x,b.y-S.p.y))[0];
+  if(!m||S.scene!=='street'){el.classList.remove('near');el.style.left='';el.style.top='';return}
+  const W=cv.clientWidth,H=cv.clientHeight,bw=el.offsetWidth,bh=el.offsetHeight;
+  const mx=(m.x-camx)/VW*W,my=(m.y-camy)/VH*H,head=26/VH*H;
+  let x=Math.max(6,Math.min(W-bw-6,mx-bw/2)),y=my-head-bh-10;const below=y<(S.battle?118:46);if(below)y=Math.min(H-bh-6,my+12);
+  el.classList.add('near');el.classList.toggle('below',below);el.style.left=x+'px';el.style.top=y+'px';el.style.setProperty('--tx',Math.max(10,Math.min(bw-10,mx-x))+'px')}
+let tauntT;function taunt(type,line){if(S&&S.scene==='hq')return;const el=$('#taunt');el.textContent='';const b=document.createElement('b');b.textContent=MONS[type].name+'：';b.style.color=MONS[type].tag;el.append(b,'「'+line+'」');S.tauntType=type;el.classList.add('show');positionTaunt();clearTimeout(tauntT);tauntT=setTimeout(()=>el.classList.remove('show'),3200)}
 function fmt(ms){ms=Math.max(0,ms);const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
 function fmtRun(ms){const s=ms/1000;return Math.floor(s/60)+':'+(s%60).toFixed(1).padStart(4,'0')}
 function drawFood(){$('#foodPill').textContent='攤位 '+S.foods.size+'/'+(STALLS.length||6)}
@@ -2014,7 +2024,7 @@ function companion(now){
 function loop(t){
   if(!S||!S.running)return;
   if(S.cOn){last=t;rafId=requestAnimationFrame(loop);return}
-  const dt=Math.min(100,t-last);last=t;update(dt,t);if(S.running)render(t);rafId=requestAnimationFrame(loop);
+  const dt=Math.min(100,t-last);last=t;update(dt,t);if(S.running){render(t);positionTaunt()}rafId=requestAnimationFrame(loop);
 }
 
 /* ---------- end ---------- */
