@@ -1318,7 +1318,7 @@ function dlg(name,parts,btns,vendor){
   const p=$('#dlgText');p.innerHTML='';for(const part of parts){if(typeof part==='string')p.append(part);else{const s=document.createElement('span');s.className='en';s.textContent=part.en;p.append(s)}}
   const box=$('#dlgBtns');box.innerHTML='';for(const b of btns){const el=document.createElement('button');el.textContent=b.label;if(b.cls)el.className=b.cls;if(b.disabled)el.disabled=true;el.onclick=b.on;box.append(el)}
 }
-function closeTalk(){if(S.talk&&S.talk.f){S.talk.f.wait=900;S.autoSkip=S.talk.f}if(S.talk&&S.talk.c)S.autoSkip=S.talk.c.id;if(S.talk&&S.talk.s)S.autoSkip=S.talk.s;if(S&&S.scene==='house'&&S.talk)S.autoSkip=S.talk.egg?'egg':'resident';const wasVendor=sideTalk();S.talk=null;$('#dlg').hidden=true;$('#ctrlHint').hidden=false;if(wasVendor)refreshQ()}
+function closeTalk(){if(S)S.calmUntil=Math.max(S.calmUntil||0,S.elapsed+1500);if(S.talk&&S.talk.f){S.talk.f.wait=900;S.autoSkip=S.talk.f}if(S.talk&&S.talk.c)S.autoSkip=S.talk.c.id;if(S.talk&&S.talk.s)S.autoSkip=S.talk.s;if(S&&S.scene==='house'&&S.talk)S.autoSkip=S.talk.egg?'egg':'resident';const wasVendor=sideTalk();S.talk=null;$('#dlg').hidden=true;$('#ctrlHint').hidden=false;if(wasVendor)refreshQ()}
 
 /* ---------- vendors ---------- */
 function vendorPoint(s){return{x:(s.x+1)*TS+8,y:(s.y+2)*TS+11}}
@@ -1472,7 +1472,7 @@ function makeFolk(){
   folk=[];let k=0;
   const seats=[];TABLES.forEach(([x,y],i)=>{seats.push([x,y,'L']);if(i%2===0)seats.push([x,y,'R'])});
   for(const [tx,ty,side] of seats.slice(0,5))folk.push({kind:'sit',x:side==='L'?tx*TS-1:tx*TS+33,y:ty*TS+12,face:side==='L'?1:-1,look:k++%LOOKS.length,ph:Math.random()*6000,boba:true});
-  for(let i=0;i<(S&&S.cls==='kid'?13:7);i++){const [x,y]=randTile();folk.push({kind:'walk',x:x*TS+8,y:y*TS+11,face:1,look:(i+3)%LOOKS.length,boba:i%3!==1,wait:Math.random()*2000,tgt:null,field:null,ph:Math.random()*6000,walkT:0})}
+  for(let i=0;i<(S&&S.cls==='kid'?10:5);i++){const [x,y]=randTile();folk.push({kind:'walk',x:x*TS+8,y:y*TS+11,face:1,look:(i+3)%LOOKS.length,boba:i%3!==1,wait:Math.random()*2000,tgt:null,field:null,ph:Math.random()*6000,walkT:0})}
   for(const s of STALLS.filter((s,i)=>i%2===0&&!SOLID.has((STREET.grid[s.y+3]||[])[s.x]||'T')))folk.push({kind:'queue',x:s.x*TS+5,y:(s.y+3)*TS+12,face:1,look:k++%LOOKS.length,ph:Math.random()*6000,boba:s===STALLS[0]});
   birds=[];for(let i=0;i<7;i++){const [x,y]=randTile();birds.push({x:x*TS+4+Math.random()*8,y:y*TS+8+Math.random()*6,state:'peck',t:Math.random()*1000,vx:0,vy:0,face:Math.random()<.5?1:-1})}
   cats=['#f08a3c','#2a1d14','#f6efe0'].map((c,i)=>{const [x,y]=randTile();return{x:x*TS+6,y:y*TS+12,c,ph:i*300}});
