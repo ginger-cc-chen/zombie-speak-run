@@ -391,7 +391,28 @@ html,body{touch-action:manipulation}
     </div>
   </div>
 
-  <div id="charge" hidden role="dialog" aria-label="加速集氣"><div class="cbox"><div class="ctop2"><h2>⚡ 加速集氣</h2><span class="cbadge" id="cRound">1/2</span><span class="cbadge" id="cBonus"></span><span class="gbtime" id="cTimeB">剩<b id="cSec">5</b>秒</span></div><p class="csub" id="cSub"></p><canvas id="cRoad" width="320" height="78"></canvas><div class="crow"><div class="cprize2"><small>目前可折</small><b id="cPrize">NT$900</b><em id="cNext"></em><span id="cCount">+0</span></div><div id="cRing"><button id="cBtn" type="button" class="wait"><b id="cBig">3</b><span id="cLbl">預備</span></button></div></div></div></div>
+  <style>
+#tokyo{position:fixed;inset:0;z-index:70;background:rgba(8,6,24,.92);display:flex;align-items:center;justify-content:center;padding:max(12px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));touch-action:manipulation}
+#tokyo .tkbox{width:min(560px,100%);display:grid;gap:10px}
+#tkCv{width:100%;aspect-ratio:16/9;image-rendering:pixelated;border:4px solid #ff6fb5;box-shadow:0 0 0 4px #1C49FF,0 0 30px rgba(255,111,181,.45);background:#120c2e;display:block}
+#tokyo .tkdlg{background:#fff8ec;color:#17203a;border:4px solid #17203a;box-shadow:4px 4px 0 #1C49FF;padding:12px 14px;display:grid;gap:8px;font-family:'Noto Sans TC',sans-serif}
+#tokyo .tkname{font:600 12px 'Pixelify Sans','DotGothic16',monospace;color:#d6337f;letter-spacing:.05em}
+#tokyo .tktxt{font-size:17px;font-weight:700;line-height:1.5;min-height:52px}
+#tokyo .tktxt .jp{display:block;font-family:'DotGothic16',sans-serif;font-weight:400;color:#1C49FF;font-size:15px}
+#tokyo .tkbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+#tokyo .tkbtns button,#tokyo .tkbtns a{font:700 15px 'Noto Sans TC',sans-serif;border:3px solid #17203a;padding:9px 14px;background:#fff;color:#17203a;text-decoration:none;cursor:pointer;box-shadow:3px 3px 0 #17203a}
+#tokyo .tkbtns .pri{background:#F6DE27}
+#tokyo .tkbtns .pink{background:#ff6fb5;color:#fff}
+#tokyo .ticket{border:3px dashed #d6337f;background:#fff0f7;padding:10px 12px;display:grid;gap:2px}
+#tokyo .ticket b{font-size:18px;color:#d6337f}
+#tokyo .ticket small{font-size:12px;color:#5b4a66}
+</style>
+<section id="tokyo" hidden role="dialog" aria-label="隱藏關卡：東京">
+  <div class="tkbox"><canvas id="tkCv" width="320" height="180"></canvas>
+    <div class="tkdlg"><div class="tkname" id="tkName">TOKYO・東京の通行人</div><div class="tktxt" id="tkTxt"></div><div id="tkTicket" hidden></div><div class="tkbtns" id="tkBtns"></div></div>
+  </div>
+</section>
+<div id="charge" hidden role="dialog" aria-label="加速集氣"><div class="cbox"><div class="ctop2"><h2>⚡ 加速集氣</h2><span class="cbadge" id="cRound">1/2</span><span class="cbadge" id="cBonus"></span><span class="gbtime" id="cTimeB">剩<b id="cSec">5</b>秒</span></div><p class="csub" id="cSub"></p><canvas id="cRoad" width="320" height="78"></canvas><div class="crow"><div class="cprize2"><small>目前可折</small><b id="cPrize">NT$900</b><em id="cNext"></em><span id="cCount">+0</span></div><div id="cRing"><button id="cBtn" type="button" class="wait"><b id="cBig">3</b><span id="cLbl">預備</span></button></div></div></div></div>
   <div id="final10" hidden><span id="f10n">10</span></div>
 
   <!-- END -->
@@ -798,6 +819,7 @@ function buildLayout(key){
   for(const d of DOORS){for(const [gx,gy] of [[d.x+1,d.y],[d.x-1,d.y],[d.x+1,d.y+1],[d.x-1,d.y+1]]){const ch=(g[gy]||[])[gx];if(ch&&'-mp.'.includes(ch)){d.g=[gx,gy];break}}}
   STREET.grid=g;STREET.bg=null;
   WALK_TILES.length=0;for(let y=1;y<SROWS-1;y++)for(let x=1;x<SCOLS-1;x++)if('-mpz'.includes(g[y][x]))WALK_TILES.push([x,y]);
+  UNDER=pickUnder(g);
 }
 
 /* ---------- HQ room ---------- */
@@ -1790,11 +1812,74 @@ function leaveHQ(silent){
   setHQBtn();refreshQ();
 }
 
+/* ---------- hidden level: underpass -> Tokyo ---------- */
+// 秘密折扣頁網址：填上後東京關卡會出現「打開秘密折扣頁」按鈕
+const TOKYO_URL='';
+var UNDER=null;
+function pickUnder(g){const C=SCOLS,R=SROWS,ok=(x,y)=>x>1&&y>1&&x<C-2&&y<R-2&&'-mpz.'.includes(g[y][x]);
+  const d=new Int16Array(C*R).fill(-1),q=[START[0],START[1]];d[START[1]*C+START[0]]=0;
+  for(let i=0;i<q.length;i+=2){const x=q[i],y=q[i+1];for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const X=x+dx,Y=y+dy;if(X<0||Y<0||X>=C||Y>=R||d[Y*C+X]>=0||SOLID.has(g[Y][X]))continue;d[Y*C+X]=d[y*C+x]+1;q.push(X,Y)}}
+  const near=(x,y,ch)=>{for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const c=(g[y+j]||[])[x+i];if(c&&ch.includes(c))return true}return false};
+  const cand=[];for(let y=2;y<R-2;y++)for(let x=2;x<C-2;x++){const v=d[y*C+x];if(v<8||!ok(x,y)||near(x,y,'IDSO')||Math.hypot(x-HQD[0],y-HQD[1])<6)continue;cand.push([x,y,v])}
+  if(!cand.length)return null;cand.sort((a,b)=>b[2]-a[2]);const top=cand.slice(0,Math.max(1,Math.ceil(cand.length*.25)));const c=top[Math.random()*top.length|0];return[c[0],c[1]]}
+function drawUnder(now,g){if(!UNDER)return;const x=UNDER[0]*TS-camx,y=UNDER[1]*TS-camy;if(x<-30||y<-30||x>VW+30||y>VH+30)return;
+  ctx.fillStyle=`rgba(255,111,181,${.18+g*.3})`;ctx.fillRect(x-2,y-2,20,20);
+  ctx.fillStyle='#3a3f55';ctx.fillRect(x,y,16,16);ctx.fillStyle='#0b0820';ctx.fillRect(x+2,y+2,12,12);
+  for(let i=0;i<4;i++){ctx.fillStyle=i%2?'#6b7290':'#8a91ad';ctx.fillRect(x+3+i,y+3+i*3,10-i*2,2)}
+  ctx.fillStyle='#c9cfe0';ctx.fillRect(x,y,1,16);ctx.fillRect(x+15,y,1,16);
+  const sx=x+8,sy=y-13;ctx.fillStyle='#17203a';ctx.fillRect(sx-1,sy+6,2,7);
+  ctx.font='7px DotGothic16, "Noto Sans TC", sans-serif';const label='地下道↓',tw=Math.ceil(ctx.measureText(label).width)+4;
+  ctx.fillStyle='#17203a';ctx.fillRect(sx-tw/2-1,sy-5,tw+2,10);ctx.fillStyle=Math.floor(now/400)%2?'#ff6fb5':'#ff8fc8';ctx.fillRect(sx-tw/2,sy-4,tw,8);
+  ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,sx,sy);ctx.textAlign='left';ctx.textBaseline='alphabetic'}
+const TOKYO_LINES=[
+  {jp:'いらっしゃいませ！おめでとう！',zh:'🎉 恭喜你解鎖隱藏關卡：東京！',btn:'這是哪裡？'},
+  {jp:'Speak で日本語も学べるよ！',zh:'偷偷跟你說，Speak 也可以學日文囉！',btn:'真的嗎？'},
+  {jp:'ないしょだよ〜',zh:'這邊偷偷先給你折扣頁面，不要給別人喔 🤫',btn:null}];
+let tk=null;
+function enterTokyo(){S.tokyoOn=true;S.underReady=false;S.keys.clear();S.target=null;S.pending=null;if(S.talk)closeTalk();$('#taunt').classList.remove('show');
+  S.tokyoVisits=(S.tokyoVisits||0)+1;$('#tokyo').hidden=false;tk={t0:performance.now(),step:-1,petals:Array.from({length:26},()=>({x:Math.random()*320,y:Math.random()*180,v:8+Math.random()*12,s:Math.random()*6}))};
+  try{beep(784,.1);setTimeout(()=>beep(1046,.15),110)}catch{}
+  $('#tkTxt').textContent='（走下地下道……出口好像通到別的地方？）';$('#tkTicket').hidden=true;$('#tkBtns').innerHTML='';
+  setTimeout(()=>tokyoStep(0),1300);requestAnimationFrame(drawTokyo)}
+function tokyoStep(i){if(!tk)return;tk.step=i;const L=TOKYO_LINES[i],t=$('#tkTxt');t.textContent='';const jp=document.createElement('span');jp.className='jp';jp.textContent=L.jp;t.append(jp,L.zh);
+  const b=$('#tkBtns');b.innerHTML='';
+  if(L.btn){const n=document.createElement('button');n.type='button';n.className='pri';n.textContent=L.btn;n.onclick=()=>tokyoStep(i+1);b.append(n);n.focus({preventScroll:true});return}
+  const tc=$('#tkTicket');tc.hidden=false;tc.className='ticket';tc.innerHTML='';const h=document.createElement('b');h.textContent='🎌 SECRET｜Speak 日文隱藏折扣';const sm=document.createElement('small');sm.textContent='只給找到地下道的你，不要外流喔';tc.append(h,sm);
+  if(TOKYO_URL){const a=document.createElement('a');a.className='pink';a.href=TOKYO_URL;a.target='_blank';a.rel='noopener';a.textContent='打開秘密折扣頁 ↗';b.append(a)}
+  const back=document.createElement('button');back.type='button';back.className='pri';back.textContent='回台灣繼續打怪';back.onclick=exitTokyo;b.append(back)}
+function exitTokyo(){$('#tokyo').hidden=true;tk=null;if(!S)return;S.tokyoOn=false;S.keys.clear();S.underReady=false;S.inv=Math.max(S.inv,2000);last=performance.now();toast('回到街上了，小心怪獸！')}
+function drawTokyo(now){if(!tk)return;requestAnimationFrame(drawTokyo);const c=$('#tkCv').getContext('2d'),t=(now-tk.t0)/1000;c.imageSmoothingEnabled=false;
+  const sky=c.createLinearGradient(0,0,0,120);sky.addColorStop(0,'#120c2e');sky.addColorStop(1,'#3b1f5e');c.fillStyle=sky;c.fillRect(0,0,320,180);
+  c.fillStyle='#fff';for(let i=0;i<18;i++)if((i+Math.floor(t*2))%5)c.fillRect((i*53)%320,(i*29)%50,1,1);
+  // tower silhouette
+  c.fillStyle='#e8553f';c.fillRect(238,18,4,70);c.fillRect(234,40,12,3);c.fillRect(231,60,18,3);c.beginPath();c.moveTo(240,8);c.lineTo(226,90);c.lineTo(254,90);c.closePath();c.globalAlpha=.35;c.fill();c.globalAlpha=1;
+  // buildings
+  const B=[[0,52,46,'#231a44'],[44,30,40,'#2c2152'],[82,60,36,'#211940'],[116,22,48,'#2a2050'],[162,48,40,'#1f173b'],[200,34,30,'#2a2050'],[258,40,62,'#231a44']];
+  for(const [x,y,w,col] of B){c.fillStyle=col;c.fillRect(x,y,w,120-y);for(let wy=y+6;wy<112;wy+=8)for(let wx=x+4;wx<x+w-4;wx+=7)if(((wx*7+wy*3)>>2)%3){c.fillStyle=((wx+wy+Math.floor(t))%11)?'#ffd77a':'#6d5f9a';c.fillRect(wx,wy,3,4)}}
+  // vertical neon signs
+  const neon=(x,y,txt,col)=>{c.fillStyle='#0b0820';c.fillRect(x-1,y-1,13,txt.length*11+3);c.fillStyle=col;c.globalAlpha=.75+.25*Math.sin(t*6+x);c.font='10px DotGothic16, sans-serif';c.textAlign='center';[...txt].forEach((ch,i)=>c.fillText(ch,x+5.5,y+10+i*11));c.globalAlpha=1;c.textAlign='left'};
+  neon(36,58,'カラオケ','#ff6fb5');neon(104,36,'ラーメン','#5ef0ff');neon(190,54,'東京','#F6DE27');neon(268,46,'スピーク','#C4F06E');
+  // big screen
+  c.fillStyle='#0b0820';c.fillRect(124,30,34,22);c.fillStyle=Math.floor(t*1.5)%2?'#1C49FF':'#ff6fb5';c.fillRect(126,32,30,18);c.fillStyle='#fff';c.font='7px "Pixelify Sans", monospace';c.textAlign='center';c.fillText(Math.floor(t*1.5)%2?'SPEAK':'日本語',141,44);c.textAlign='left';
+  // street + crossing
+  c.fillStyle='#2b2a3a';c.fillRect(0,120,320,60);c.fillStyle='#3a394c';c.fillRect(0,118,320,4);
+  c.fillStyle='rgba(255,255,255,.85)';for(let i=0;i<9;i++)c.fillRect(70+i*20,140,11,24);
+  // vending machine + sakura
+  c.fillStyle='#d63a3a';c.fillRect(292,92,20,30);c.fillStyle='#bfe6ff';c.fillRect(295,95,14,10);c.fillStyle='#ffe066';for(let i=0;i<4;i++)c.fillRect(295+i*4,108,2,2);
+  c.fillStyle='#5b3a2a';c.fillRect(14,86,5,36);c.fillStyle='#ffb7d5';c.beginPath();c.arc(16,80,18,0,7);c.arc(4,88,11,0,7);c.arc(30,88,12,0,7);c.fill();
+  for(const p of tk.petals){p.y+=p.v/60;p.x+=Math.sin(t*2+p.s)*.4-.2;if(p.y>180){p.y=-4;p.x=Math.random()*320}c.fillStyle='#ffc8de';c.fillRect(p.x,p.y,2,1)}
+  // characters: player walks in, local waves
+  const pk=Math.min(1,t/1.2),px=Math.round(-16+pk*150),py=150,npx=196;
+  try{const ps=msprite(S.cls);c.drawImage(ps,px-16,py-32-(pk<1&&Math.floor(t*8)%2?1:0),32,32)}catch{}
+  try{const ns=folkSprite(3);c.save();c.translate(npx,0);c.scale(-1,1);c.drawImage(ns,-10,py-28-(Math.floor(t*3)%2),20,28);c.restore()}catch{}
+  if(tk.step>=0){const bx=npx-4,by=py-44+(Math.floor(t*3)%2);c.fillStyle='#fff';c.fillRect(bx,by,14,10);c.fillStyle='#17203a';c.fillRect(bx+3,by+10,3,2);c.font='8px DotGothic16, sans-serif';c.fillText('！',bx+3,by+8)}
+  c.fillStyle='rgba(255,111,181,.9)';c.font='8px "Pixelify Sans", monospace';c.fillText('HIDDEN STAGE・TOKYO',6,12)}
 /* ---------- input ---------- */
 const KEYMAP={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0],W:[0,-1],S:[0,1],A:[-1,0],D:[1,0]};
 $('#qClose').onclick=()=>{if(S&&S.talk)closeTalk();refreshQ()};
 addEventListener('keydown',e=>{
   if(S&&S.cOn){if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();chargeTap(null)}return}
+  if(S&&S.tokyoOn)return;
   if(!S||!S.running||$('#game').hidden)return;
   if(e.target.tagName==='INPUT')return;
   if(e.key==='Escape'&&S.talk){closeTalk();return}
@@ -1849,6 +1934,7 @@ function update(dt,now){
     const [ptx,pty]=tileOf(p),here=tileAt(ptx,pty);
     if(S.scene==='street'){
       if(here==='D'||here==='I'){if(S.doorReady){if(here==='D')enterHQ();else{const d=DOORS.find(o=>o.x===ptx&&o.y===pty);if(d)enterHouse(d)}}}else S.doorReady=true;
+      if(UNDER&&ptx===UNDER[0]&&pty===UNDER[1]){if(S.underReady&&!S.battle&&!S.talk){enterTokyo();return}}else S.underReady=true;
       updateFolk(dt);autoTalkFolk();
       // spawning
       S.spawnCD-=dt;const L=cur();
@@ -1919,7 +2005,7 @@ function render(now=performance.now()){
   camy=mh<=VH?-Math.floor((VH-mh)/2):Math.max(0,Math.min(mh-VH,Math.round(S.p.y-VH/2)));
   ctx.setTransform(SC,0,0,SC,0,0);ctx.imageSmoothingEnabled=false;ctx.fillStyle='#0a0f1c';ctx.fillRect(0,0,VW,VH);ctx.drawImage(G.bg,-camx,-camy,G.bg.width/BGS,G.bg.height/BGS);
   const g=(Math.sin(now/250)+1)/2;
-  if(S.scene==='street'){ctx.fillStyle=`rgba(123,194,79,${.2+g*.35})`;ctx.fillRect(HQD[0]*TS-camx,HQD[1]*TS-camy,16,16);
+  if(S.scene==='street'){drawUnder(now,g);ctx.fillStyle=`rgba(123,194,79,${.2+g*.35})`;ctx.fillRect(HQD[0]*TS-camx,HQD[1]*TS-camy,16,16);
     for(const d of DOORS){ctx.fillStyle=`rgba(242,196,67,${.12+g*.25})`;ctx.fillRect(d.x*TS+1-camx,d.y*TS+1-camy,14,14);
       if(!(S.visited&&S.visited.has(d.bi))){const ax=d.x*TS+8-camx,ay=d.y*TS-14-camy+Math.round(Math.sin(now/180)*2);ctx.fillStyle='#17203a';ctx.fillRect(ax-5,ay-1,11,7);ctx.fillStyle='#f2c443';ctx.fillRect(ax-4,ay,9,2);ctx.fillRect(ax-3,ay+2,7,1);ctx.fillRect(ax-2,ay+3,5,1);ctx.fillRect(ax-1,ay+4,3,1)}}
 }
@@ -2023,7 +2109,7 @@ function companion(now){
   return{y:dy,f:()=>{ctx.strokeStyle='#e0483e';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(Math.round(p.x+f*5-camx)+.5,Math.round(p.y-6-camy)+.5);ctx.lineTo(Math.round(dx-f*3-camx)+.5,Math.round(dy-6-camy)+.5);ctx.stroke();drawSpr(msprite('dogPet'),e,now,false,16,16)}}}
 function loop(t){
   if(!S||!S.running)return;
-  if(S.cOn){last=t;rafId=requestAnimationFrame(loop);return}
+  if(S.cOn||S.tokyoOn){last=t;rafId=requestAnimationFrame(loop);return}
   const dt=Math.min(100,t-last);last=t;update(dt,t);if(S.running){render(t);positionTaunt()}rafId=requestAnimationFrame(loop);
 }
 
