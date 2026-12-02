@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="description" content="兩分鐘英文口說小遊戲：抽一個角色，在街上打倒怪獸、跟路人用英文聊天。">
 <meta property="og:title" content="Zombie Speak Run">
 <meta property="og:description" content="兩分鐘英文口說小遊戲：抽一個角色，在街上打倒怪獸、跟路人用英文聊天。">
@@ -301,6 +301,8 @@ button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid 
   .ctrl-hint{display:none}
   .dlg{padding:8px 10px;gap:6px}
 }
+html,body{touch-action:manipulation}
+#game,#charge{-webkit-touch-callout:none}
 .dpad2{display:none;position:absolute;inset:0;z-index:6;pointer-events:none;line-height:1}
 .dpad2 button{position:absolute;pointer-events:auto;width:46px;height:46px;padding:0;border:2px solid rgba(10,15,28,.75);background:rgba(201,204,211,.55);color:rgba(23,32,58,.85);font:700 18px/1 system-ui,sans-serif;box-shadow:2px 2px 0 rgba(10,15,28,.5);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;transition:bottom .2s,top .2s}
 .dpad2 button.on{background:rgba(242,196,67,.85);box-shadow:1px 1px 0 rgba(10,15,28,.5)}
@@ -385,7 +387,7 @@ button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid 
     </div>
   </div>
 
-  <div id="charge" hidden role="dialog" aria-label="加速集氣"><div class="cbox"><div class="ctop2"><h2>⚡ 加速集氣</h2><span class="cbadge" id="cRound">1/2</span><span class="cbadge" id="cBonus"></span><span class="gbtime" id="cTimeB">剩<b id="cSec">5</b>秒</span></div><p class="csub" id="cSub"></p><canvas id="cRoad" width="320" height="60"></canvas><div class="crow"><div class="cprize2"><small>目前可折</small><b id="cPrize">NT$900</b><em id="cNext"></em><span id="cCount">+0</span></div><div id="cRing"><button id="cBtn" type="button" disabled><b id="cBig">3</b><span id="cLbl">預備</span></button></div></div></div></div>
+  <div id="charge" hidden role="dialog" aria-label="加速集氣"><div class="cbox"><div class="ctop2"><h2>⚡ 加速集氣</h2><span class="cbadge" id="cRound">1/2</span><span class="cbadge" id="cBonus"></span><span class="gbtime" id="cTimeB">剩<b id="cSec">5</b>秒</span></div><p class="csub" id="cSub"></p><canvas id="cRoad" width="320" height="78"></canvas><div class="crow"><div class="cprize2"><small>目前可折</small><b id="cPrize">NT$900</b><em id="cNext"></em><span id="cCount">+0</span></div><div id="cRing"><button id="cBtn" type="button" disabled><b id="cBig">3</b><span id="cLbl">預備</span></button></div></div></div></div>
   <div id="final10" hidden><span id="f10n">10</span></div>
 
   <!-- END -->
@@ -422,8 +424,10 @@ const LOGO_IMG={w:new Image(),v:new Image()};LOGO_IMG.w.src=LOGO_WORD;LOGO_IMG.v
 /* ---------- 加速集氣 (charge) ----------
    開場與最後 30 秒各跳一次（第 20、95 秒），每次 5 秒連按，累積。
    折扣門檻（總集氣下數 → 現折）：0 下 900、10 下 1000、30 下 1100、55 下 1200。 */
-const CHARGE_AT=[20000,95000],CHARGE_MS=5000,CHARGE_MAX=55,HOUSE_BONUS=5;
-const TIERS=[[0,900],[10,1000],[30,1100],[55,1200]];
+const CHARGE_AT=[20000,95000],CHARGE_MS=5000,HOUSE_BONUS=5;
+/* 手機（觸控）連點比較容易，門檻各多 5 下 */
+const TOUCH=(()=>{try{return matchMedia('(pointer:coarse)').matches}catch{return false}})(),TX=TOUCH?5:0;
+const TIERS=[[0,900],[10+TX,1000],[30+TX,1100],[55+TX,1200]],CHARGE_MAX=55+TX;
 const SITE='https://ginger-cc-chen.github.io/zombie-speak-run/';
 const CH=(()=>{try{const q=new URLSearchParams(location.search);const c=parseInt(q.get('c'),10);if(!(c>0&&c<1000))return null;return{c,r:q.get('r')||'',n:(q.get('n')||'').trim().slice(0,12)||'朋友'}}catch{return null}})();
 function discountFor(n){let d=TIERS[0][1];for(const [t,v] of TIERS)if(n>=t)d=v;return d}
@@ -432,20 +436,44 @@ function chargeScore(){const b=S.cBursts||0,avg=b?S.cTaps/b:0,fill=b&&b<CHARGE_A
 let actx=null;function beep(f,d){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();const o=actx.createOscillator(),g=actx.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.05,actx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+d);o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+d)}catch{}}
 let chargeTap=()=>{};
 const $id=i=>document.getElementById(i);
+const ROAD_THEME={
+ engineer:{top:'#e9d29a',far:'#5fb4d6',side:'#f6efe0',road:'#4a4f5c',car:'#ff6fb5',deco:'palm'},
+ kid:{top:'#7cc957',far:'#efe2c4',side:'#eadcb8',road:'#5a5f6b',car:'#f2c443',deco:'school'},
+ office:{top:'#aeb2bb',far:'#5d86cf',side:'#c9ccd3',road:'#3a3f4a',car:'#1d3557',deco:'tower'},
+ grad:{top:'#7ccf52',far:'#5daa3c',side:'#e3d6b4',road:'#b9a27c',car:'#f08a3c',deco:'park',dog:true},
+ mom:{top:'#86c35e',far:'#f2c443',side:'#ead8bd',road:'#6b6157',car:'#e88fb8',deco:'market'},
+ retiree:{top:'#3f8f4a',far:'#58a862',side:'#bdb6a8',road:'#857a6a',car:'#2f6f3a',deco:'lantern'},
+ band:{top:'#3a2f5a',far:'#17203a',side:'#8a7f9e',road:'#2b2f3a',car:'#9d4edd',deco:'fest'},
+ kpop:{top:'#2b2f3a',far:'#17203a',side:'#ffd6e8',road:'#2b2f3a',car:'#ff6fb5',deco:'lights'},
+ overtime:{top:'#17203a',far:'#0b1424',side:'#4a4f5c',road:'#1e212a',car:'#f2c443',deco:'night'}};
+function drawScenery(c,W,T,off,th,now){const sh=(off*2)%48;
+  c.fillStyle=th.far;c.fillRect(0,0,W,T);
+  for(let x=-48-sh;x<W+48;x+=48){const k=Math.abs(Math.round((x+sh)/48))%3;
+    if(th.deco==='palm'){c.fillStyle='#8a5a35';c.fillRect(x+10,4,3,T-4);c.fillStyle='#2e8b3a';c.fillRect(x+4,2,15,3);c.fillRect(x+7,0,9,2);c.fillStyle='#f6efe0';c.fillRect(x+30,T-5,8,2)}
+    if(th.deco==='school'){c.fillStyle='#c0453a';c.fillRect(x+2,3,22,T-3);c.fillStyle='#f6efe0';for(let w=0;w<3;w++)c.fillRect(x+4+w*7,6,4,4);c.fillStyle='#f2c443';c.fillRect(x+32,4,8,8);c.fillStyle='#17203a';c.fillRect(x+35,6,2,4)}
+    if(th.deco==='tower'){const h=8+k*3;c.fillStyle='#2b3550';c.fillRect(x+4,T-h,16,h);c.fillRect(x+26,T-h+4,12,h-4);c.fillStyle='#bfe3ff';for(let y=T-h+2;y<T-1;y+=3){c.fillRect(x+6,y,2,1);c.fillRect(x+11,y,2,1);c.fillRect(x+16,y,2,1)}}
+    if(th.deco==='park'){c.fillStyle='#2e6b2a';c.fillRect(x+4,2,12,9);c.fillStyle='#6b4a2b';c.fillRect(x+9,11,2,T-11);c.fillStyle='#f6efe0';c.fillRect(x+28,T-5,7,2);c.fillRect(x+27,T-6,2,4);c.fillRect(x+34,T-6,2,4)}
+    if(th.deco==='market'){const cols=['#e0483e','#2a9d8f','#9d4edd'];c.fillStyle='#8a5a35';c.fillRect(x+4,7,30,T-7);for(let a=0;a<30;a+=6){c.fillStyle=a%12?'#f6efe0':cols[k];c.fillRect(x+4+a,3,6,5)}}
+    if(th.deco==='lantern'){c.fillStyle='#3d4656';c.fillRect(x,3,48,1);c.fillStyle='#e0483e';c.fillRect(x+8,4,6,7);c.fillRect(x+32,4,6,7);c.fillStyle='#f2c443';c.fillRect(x+10,11,2,2);c.fillRect(x+34,11,2,2)}
+    if(th.deco==='fest'){c.fillStyle='#f6efe0';c.fillRect(x,2,48,1);['#e0483e','#f2c443','#2a9d8f','#5d86cf'].forEach((col,q)=>{c.fillStyle=col;c.fillRect(x+q*12+2,3,7,3);c.fillRect(x+q*12+4,6,3,3)});c.fillStyle='rgba(255,230,120,.25)';c.fillRect(x+20,9,8,T-9)}
+    if(th.deco==='lights'){const cols=['#ff6fb5','#5fc8e8','#c9a0ef','#f2c443'];for(let q=0;q<6;q++){const bl=(Math.floor(now/200)+q+k)%4;c.fillStyle='#3d4656';c.fillRect(x+q*8+3,T-6,2,6);c.fillStyle=cols[bl];c.fillRect(x+q*8+2,T-10,4,4)}}
+    if(th.deco==='night'){const h=9+k*3;c.fillStyle='#2b3550';c.fillRect(x+3,T-h,18,h);c.fillRect(x+26,T-h+3,14,h-3);for(let y=T-h+2;y<T-1;y+=3)for(let q=0;q<3;q++){c.fillStyle=(q+y+k)%3?'#f2c443':'#3d4656';c.fillRect(x+5+q*5,y,2,1)}c.fillStyle='#ff6fb5';c.fillRect(x+28,T-h+1,10,2)}
+  }}
 function drawChargeRoad(raw){const cvR=$id('cRoad'),c=cvR.getContext('2d'),W=cvR.width,H=cvR.height;c.imageSmoothingEnabled=false;
+  const th=ROAD_THEME[S&&S.cls]||ROAD_THEME.office,T=16,rt=T+4,rb=H-14;
   const x0=10,x1=W-34,carX=x0+Math.min(1,raw/CHARGE_MAX)*(x1-x0),off=(raw*7)%24;
-  c.fillStyle='#7bc24f';c.fillRect(0,0,W,H);c.fillStyle='#c9ccd3';c.fillRect(0,8,W,4);c.fillRect(0,H-12,W,4);
-  c.fillStyle='#3a3f4a';c.fillRect(0,12,W,H-24);
-  c.fillStyle='#f6efe0';for(let x=-24+((24-off)%24);x<W;x+=24)c.fillRect(x,H/2-1,12,2);
-  // tier flags
+  drawScenery(c,W,T,raw*3,th,performance.now());
+  c.fillStyle=th.side;c.fillRect(0,T,W,4);c.fillRect(0,rb,W,4);c.fillStyle=th.top;c.fillRect(0,rb+4,W,H-rb-4);
+  c.fillStyle=th.road;c.fillRect(0,rt,W,rb-rt);
+  const mid=Math.round((rt+rb)/2);c.fillStyle=th.deco==='park'?'#9a8460':'#f6efe0';for(let x=-24+((24-off)%24);x<W;x+=24)c.fillRect(x,mid-1,12,2);
   c.font='8px Silkscreen, monospace';c.textAlign='center';c.textBaseline='top';
   for(const [t,v] of TIERS.slice(1)){const fx=Math.round(x0+t/CHARGE_MAX*(x1-x0))+14,got=raw>=t;
-    c.fillStyle='#17203a';c.fillRect(fx,2,2,H-14);c.fillStyle=got?'#f2c443':'#e8e2d0';c.fillRect(fx+2,2,14,8);
-    c.fillStyle=got?'#f2c443':'#ffffff';c.fillText('$'+v,fx,H-11)}
-  // car
-  const cx=Math.round(carX),cy=H/2-9,b=$id('cBtn').classList.contains('hit')?1:0;
+    c.fillStyle='#17203a';c.fillRect(fx,T-2,2,rb-T+2);c.fillStyle=got?'#f2c443':'#e8e2d0';c.fillRect(fx+2,T-2,14,8);
+    c.fillStyle='#17203a';c.fillRect(fx-9,H-10,22,9);c.fillStyle=got?'#f2c443':'#ffffff';c.fillText('$'+v,fx+2,H-9)}
+  const cx=Math.round(carX),cy=mid-9,b=$id('cBtn').classList.contains('hit')?1:0;
+  if(th.dog){c.drawImage(msprite('dogPet'),cx+8,cy-4-b,24,24);c.drawImage(msprite(S.cls),cx-14,cy-6,20,20);c.strokeStyle='#e0483e';c.lineWidth=1;c.beginPath();c.moveTo(cx+2,cy+4);c.lineTo(cx+14,cy+8-b);c.stroke();return}
   c.fillStyle='rgba(0,0,0,.3)';c.fillRect(cx+1,cy+15,28,3);
-  c.fillStyle='#e0483e';c.fillRect(cx,cy+5-b,30,9);c.fillRect(cx+6,cy-b,16,6);
+  c.fillStyle=th.car;c.fillRect(cx,cy+5-b,30,9);c.fillRect(cx+6,cy-b,16,6);
   c.fillStyle='#a8dadc';c.fillRect(cx+8,cy+1-b,5,4);c.fillRect(cx+15,cy+1-b,5,4);
   c.fillStyle='#f2c443';c.fillRect(cx+28,cy+7-b,2,3);
   c.fillStyle='#17203a';c.fillRect(cx+3,cy+12,7,5);c.fillRect(cx+20,cy+12,7,5);
@@ -463,7 +491,7 @@ function openCharge(final,cb){
   let n=3;big.textContent=n;lbl.textContent='預備';beep(520,.08);
   const cd=setInterval(()=>{n--;if(n>0){big.textContent=n;beep(520,.08)}else{clearInterval(cd);go()}},700);
   function flash(t){const f=document.createElement('div');f.className='cflash';f.textContent=t;box.append(f);setTimeout(()=>f.remove(),900)}
-  function go(){phase='go';btn.disabled=false;btn.classList.add('go');big.textContent='';lbl.textContent='踩油門！';beep(880,.15);const endT=performance.now()+CHARGE_MS;
+  function go(){phase='go';btn.disabled=false;btn.classList.add('go');big.textContent='';lbl.textContent=(ROAD_THEME[S.cls]&&ROAD_THEME[S.cls].dog)?'衝啊！':'踩油門！';beep(880,.15);const endT=performance.now()+CHARGE_MS;
     const tk=setInterval(()=>{const r=Math.max(0,endT-performance.now());$id('cSec').textContent=Math.ceil(r/1000);$id('cTimeB').classList.toggle('hot',r<2000);if(r<=0){clearInterval(tk);finish()}},40)}
   chargeTap=e=>{if(phase!=='go')return;const now=performance.now();stamps=stamps.filter(s=>now-s<1000);if(stamps.length>=15||(stamps.length&&now-stamps[stamps.length-1]<30))return;stamps.push(now);
     taps++;S.cTaps++;cnt.textContent='+'+taps;btn.classList.add('hit');const up=paintCharge();renderGoals();setTimeout(()=>{btn.classList.remove('hit');paintCharge()},60);
@@ -1730,9 +1758,12 @@ function levelDone(){
 function setHQBtn(){const b=$('#hqBtn');b.classList.toggle('sos',!!(S&&S.battle));b.textContent=S&&S.battle?'🆘 Team Speak 救援（剩 '+S.sos+' 次）':S&&S.scene==='hq'?'走出 HQ':S&&S.scene==='house'?'離開這棟房子':'走回 HQ 回血';b.disabled=!!(S&&S.battle&&S.sos<=0)}
 function openSOS(){rescue()}
 function rescue(){
-  const t=S&&answerTask();if(!t)return;if(S.sos<=0){toast('救援次數用完了，靠自己！');return}
-  S.sos--;setHQBtn();toast('Team Speak 來救援了！答案是「'+t.ans+'」',2600);if(t.ans&&t.mode!=='match')speak(t.ans);
-  answered(t.mode==='tiles'?'tiles':'tap');
+  const t=S&&answerTask();if(!t||t.rescuing)return;if(S.sos<=0){toast('救援次數用完了，靠自己！');return}
+  S.sos--;setHQBtn();t.rescuing=true;if(S.battle)S.battle.t=Math.max(S.battle.t,3500);
+  const ans=t.mode==='match'?t.pairs.map(p=>p[0]+' = '+p[1]).join('、'):t.ans;
+  $('#qLabel').textContent='🆘 Team Speak 救援';$('#qEn').textContent='✅ '+ans;$('#qZh').textContent='正確答案是這句，跟著念一次！';
+  $('#tiles').innerHTML='';$('#slot').hidden=true;if(t.mode!=='match')speak(t.ans);
+  setTimeout(()=>{if(S&&S.running&&answerTask()===t)answered(t.mode==='tiles'?'tiles':'tap')},2200);
 }
 function enterHQ(){
   if(S.talk)closeTalk();
