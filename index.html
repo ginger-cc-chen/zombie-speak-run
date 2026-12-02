@@ -61,62 +61,40 @@ button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid 
 .lvbtns{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
 .lvbtns:empty{display:none}
 .card .eyebrow{font:400 clamp(11px,1.6vw,14px)/1.4 var(--dot);color:#a8dadc;margin-bottom:6px}
-#charge{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;background:radial-gradient(circle at 50% 45%,rgba(96,42,150,.78),rgba(6,8,20,.95) 72%);user-select:none;-webkit-user-select:none;touch-action:manipulation;overflow:hidden}
+#charge{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;justify-content:center;padding:0 8px calc(8px + env(safe-area-inset-bottom,0px));pointer-events:none;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 #charge[hidden]{display:none}
-#charge::before{content:"";position:absolute;inset:-60%;background:repeating-conic-gradient(rgba(242,196,67,.08) 0 9deg,transparent 9deg 18deg);animation:crot 16s linear infinite;pointer-events:none}
-@keyframes crot{to{transform:rotate(1turn)}}
-#charge .cbox{position:relative;width:min(100%,360px);text-align:center;font-family:var(--zh);color:#3a2a22;background:linear-gradient(180deg,#f3ead6,#e8dcc0);border-radius:26px 26px 26px 60px;padding:14px 16px 14px;box-sizing:border-box;box-shadow:inset 0 3px 0 #fffaf0,inset 0 -5px 0 #cdbd9a,0 0 0 3px #3a2a22,0 18px 40px rgba(0,0,0,.5);animation:cin .4s cubic-bezier(.2,1.5,.4,1)}
-@keyframes cin{from{transform:scale(.6) rotate(-4deg);opacity:0}}
-#charge .gbtop{display:flex;align-items:center;gap:8px;padding:0 2px 8px;border-bottom:3px solid #e0483e}
-#charge .grill{font:900 18px/1 monospace;color:#8a7b66;letter-spacing:-2px;transform:skewX(-20deg)}
-#charge h2{margin:0;flex:1;text-align:left;font:900 22px/1 var(--zh);color:#3a2a22;background:none;-webkit-background-clip:initial;background-clip:initial;filter:none}
-#charge h2 i{font-style:normal;color:#e0483e}
-#charge .gbtime{font:700 13px/1 var(--zh);color:#26401f;background:#a9c98a;border:2px solid #5e7a4a;border-radius:8px;padding:5px 8px;white-space:nowrap}
-#charge .gbtime b{font:900 20px/1 var(--zh);margin:0 2px}
-#charge .gbtime.hot{background:#f4b0a2;border-color:#b0483a;color:#5a1a12}
-#charge .gbscreen{position:relative;margin:12px 0 10px;background:#d7dfc4;background-image:linear-gradient(rgba(60,80,40,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(60,80,40,.06) 1px,transparent 1px);background-size:8px 8px;border-radius:12px;padding:10px 12px 10px;box-shadow:inset 0 0 0 3px #8e9a7a,inset 0 4px 10px rgba(0,0,0,.18)}
-#charge .scrtop{display:flex;justify-content:space-between;align-items:center;font:700 12px/1 var(--zh);color:#4a5a3a}
-#charge .cbadge{font:700 11px/1 var(--zh);color:#4a5a3a;background:none;padding:0;min-width:0}
-#charge .cbadge:empty{visibility:hidden}
-#charge .csub{margin:0;font:700 13px/1.3 var(--zh);color:#3a4a2e}
-#charge .cprize{display:flex;align-items:center;gap:8px;margin:10px 0 2px;font:700 13px/1 var(--zh);color:#3a2a22}
-#charge .cprize::after{content:"";flex:1;height:2px;background:#3a2a22;opacity:.7}
-#cPrize{display:block;text-align:center;font:900 clamp(40px,12vw,54px)/1.05 "Noto Sans TC",var(--zh);color:#c62f25;letter-spacing:1px;text-shadow:2px 2px 0 rgba(120,20,10,.25)}
-#cPrize.up{animation:cup .55s}
-@keyframes cup{35%{transform:scale(1.2);color:#ff5a3c}}
-#cMeter{position:relative;height:18px;margin:8px 0 0;border-radius:99px;background:#e9edd9;box-shadow:inset 0 0 0 2px #3a2a22;overflow:hidden}
-#cFill{position:absolute;left:2px;top:2px;bottom:2px;width:0;border-radius:99px;overflow:hidden;background:linear-gradient(90deg,#7fd8f0,#c4f06e 30%,#f6de27 60%,#ff8a3c 85%,#ef4a3b);transition:width .12s ease-out}
-#cFill::after{content:"";position:absolute;top:0;bottom:0;left:-24px;right:-24px;background:repeating-linear-gradient(115deg,rgba(255,255,255,.35) 0 6px,transparent 6px 12px);animation:cstripe .5s linear infinite}
-@keyframes cstripe{to{transform:translateX(13px)}}
-#cMeter.max{animation:cglow .45s infinite alternate}
-@keyframes cglow{to{box-shadow:inset 0 0 0 2px #3a2a22,0 0 14px 3px #ef4a3b}}
-#cChips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 6px;height:auto}
-#cChips span{position:static;transform:none;font:800 14px/1 "Noto Sans TC",var(--zh);color:#8a2a20;background:transparent;border:2px solid #b0483a;border-radius:99px;padding:5px 0;white-space:nowrap;transition:.2s}
-#cChips span.on{color:#fff;background:#c62f25;border-color:#c62f25;box-shadow:0 0 8px rgba(198,47,37,.5)}
-#cNext{display:flex;align-items:center;gap:8px;justify-content:center;font:800 14px/1.4 var(--zh);font-style:normal;color:#3a2a22}
-#cNext::before,#cNext::after{content:"";flex:1;max-width:40px;height:2px;background:#3a2a22;opacity:.5}
-#cNext b{color:#c62f25;font-size:20px;margin:0 2px}
-#charge .pad{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:4px 0 6px}
-#charge .dpad{position:relative;width:50px;height:50px;flex:none}
-#charge .dpad::before,#charge .dpad::after{content:"";position:absolute;background:#6e6258;border-radius:4px;box-shadow:inset 0 -3px 0 #4a4038}
-#charge .dpad::before{left:17px;top:0;width:16px;height:50px}
-#charge .dpad::after{left:0;top:17px;width:50px;height:16px}
-#charge .ab{display:flex;flex-direction:column;gap:8px;flex:none;transform:rotate(-20deg)}
-#charge .ab i{display:block;width:24px;height:24px;border-radius:50%;background:#7a6e66;box-shadow:inset 0 -3px 0 #4a4038,0 1px 0 #fffaf0}
-#cRing{--p:1;width:min(48vw,184px);aspect-ratio:1/1;margin:0;border-radius:50%;padding:7px;box-sizing:border-box;background:#d6c7a6;box-shadow:inset 0 3px 6px rgba(0,0,0,.2)}
-#cBtn{width:100%;height:100%;border-radius:50%;border:none;background:radial-gradient(circle at 35% 28%,#ff8a7a,#e0483e 45%,#b52a20 90%);box-shadow:0 8px 0 #7a1a12,inset 0 -6px 0 rgba(0,0,0,.18),inset 0 4px 0 rgba(255,255,255,.25);color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .05s;text-shadow:0 2px 0 rgba(0,0,0,.25)}
-#cBtn b{font:900 clamp(40px,12vw,56px)/1 "Noto Sans TC",var(--zh)}
+#charge .cbox{position:relative;pointer-events:auto;width:min(100%,520px);box-sizing:border-box;background:var(--panel);border:3px solid var(--gold);box-shadow:0 0 0 3px var(--line),0 -10px 28px rgba(0,0,0,.55);padding:10px 12px 12px;color:var(--paper);font-family:var(--zh);animation:sheetUp .22s ease-out}
+#charge .ctop2{display:flex;align-items:center;gap:6px}
+#charge .ctop2 h2{margin:0;flex:1;font:400 20px/1 var(--pix);color:var(--gold);text-shadow:2px 2px 0 var(--line)}
+#charge .cbadge{font:400 12px/1 var(--dot);color:var(--ink);background:#a8dadc;padding:4px 6px;border:2px solid var(--line)}
+#charge .cbadge:empty{display:none}
+#charge .gbtime{font:400 13px/1 var(--dot);color:var(--paper);background:#0a0f1c;border:2px solid #3a4560;padding:4px 8px;white-space:nowrap}
+#charge .gbtime b{color:var(--gold);font:400 18px/1 var(--pix);margin:0 2px}
+#charge .gbtime.hot{border-color:var(--red)}#charge .gbtime.hot b{color:#ff8a80}
+#charge .csub{margin:6px 0;font:400 12px/1.3 var(--dot);color:#9aa6c4}
+#cRoad{width:100%;height:auto;display:block;image-rendering:pixelated;image-rendering:crisp-edges;border:2px solid var(--line);background:#3a3f4a}
+#charge .crow{display:flex;align-items:center;gap:12px;margin-top:10px}
+#charge .cprize2{flex:1;min-width:0}
+#charge .cprize2 small{display:block;font:400 12px/1.2 var(--dot);color:#9aa6c4}
+#cPrize{display:inline-block;font:400 clamp(28px,8vw,36px)/1.1 var(--pix);color:var(--gold);text-shadow:3px 3px 0 var(--line)}
+#cPrize.up{animation:cup .5s}
+@keyframes cup{40%{transform:scale(1.2);color:#fff}}
+#cNext{display:block;margin-top:2px;font:400 13px/1.4 var(--dot);font-style:normal;color:#ffd1c4}
+#cNext b{color:var(--gold);font:400 16px/1 var(--pix);margin:0 3px}
+#cCount{display:inline-block;margin-top:6px;font:400 15px/1 var(--pix);color:#0a0f1c;background:var(--gold);padding:4px 10px;border:2px solid var(--line)}
+#cRing{flex:none}
+#cBtn{width:116px;height:116px;border-radius:50%;border:4px solid var(--line);background:radial-gradient(circle at 35% 30%,#ff8a7a,#e0483e 55%,#a8281e);box-shadow:0 6px 0 #5a140e;color:#fff;font-family:var(--zh);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .05s}
+#cBtn b{font:400 36px/1 var(--pix)}
 #cBtn b:empty{display:none}
-#cBtn span{font:900 clamp(22px,6.5vw,28px)/1.1 "Noto Sans TC",var(--zh)}
+#cBtn span{font:900 18px/1.1 var(--zh);text-shadow:0 2px 0 rgba(0,0,0,.3)}
 #cBtn.go{animation:cpulse .45s infinite alternate}
-@keyframes cpulse{to{box-shadow:0 8px 0 #7a1a12,inset 0 -6px 0 rgba(0,0,0,.18),0 0 26px 6px rgba(239,74,59,.55)}}
-#cBtn.hit{transform:translateY(6px) scale(.96);box-shadow:0 2px 0 #7a1a12,inset 0 -3px 0 rgba(0,0,0,.18)}
+@keyframes cpulse{to{box-shadow:0 6px 0 #5a140e,0 0 22px 6px rgba(239,74,59,.55)}}
+#cBtn.hit{transform:translateY(5px) scale(.96);box-shadow:0 1px 0 #5a140e}
 #cBtn:disabled{cursor:default}
-#charge .gbbot{display:flex;align-items:center;justify-content:space-between}
-#cCount{font:900 18px/1 "Noto Sans TC",var(--zh);color:#c62f25;border:2px solid #b0483a;border-radius:99px;padding:6px 18px;background:#f6efe0;min-width:64px}
-.cpop{position:fixed;pointer-events:none;font:900 22px "Noto Sans TC",monospace;color:#fff;text-shadow:0 0 6px #e0483e,2px 2px 0 #7a1a12;animation:cpop .6s ease-out forwards;z-index:61}
-.cflash{position:absolute;left:50%;top:30%;font:900 24px/1.2 "Noto Sans TC",var(--zh);color:#fff;background:#c62f25;border-radius:12px;padding:6px 12px;box-shadow:0 4px 0 #7a1a12;white-space:nowrap;pointer-events:none;animation:cflash .9s ease-out forwards;z-index:2}
-@keyframes cflash{0%{transform:translate(-50%,-50%) scale(.4);opacity:0}25%{transform:translate(-50%,-50%) scale(1.15);opacity:1}100%{transform:translate(-50%,-120%) scale(1);opacity:0}}
+.cpop{position:fixed;pointer-events:none;font:400 18px var(--pix);color:var(--gold);text-shadow:2px 2px 0 var(--line);animation:cpop .6s ease-out forwards;z-index:61}
+@keyframes cpop{to{transform:translateY(-50px);opacity:0}}
+.cflash{position:absolute;left:50%;top:-18px;font:400 18px/1.2 var(--pix);color:#0a0f1c;background:var(--gold);border:3px solid var(--line);padding:6px 12px;white-space:nowrap;pointer-events:none;animation:cflash .9s ease-out forwards;z-index:2}
+@keyframes cflash{0%{transform:translate(-50%,0) scale(.5);opacity:0}25%{transform:translate(-50%,-20px) scale(1.1);opacity:1}100%{transform:translate(-50%,-40px);opacity:0}}
 #final10{position:fixed;inset:0;pointer-events:none;z-index:40;display:flex;align-items:center;justify-content:center}
 #final10[hidden]{display:none}
 #final10{animation:f10 1s infinite}
@@ -297,6 +275,24 @@ button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid 
 .lead small.ok{color:#9fe08a}.lead small.err{color:#ff8a80}
 
 @media (max-width:700px){
+  #game .app,.app{padding-left:max(6px,env(safe-area-inset-left,0px));padding-right:max(6px,env(safe-area-inset-right,0px));padding-block:6px 10px;gap:6px}
+  .console{margin-top:6px!important;padding:6px;gap:6px}
+  .console:not(.asking) .qbox,.console:not(.asking) .mic,.console:not(.asking) .answer,.console:not(.asking) #clearBtn{display:none}
+  .console:not(.asking) .side{flex-direction:row}
+  .console:not(.asking) .side .btn{padding:8px 6px;font-size:13px}
+  .console.asking{position:fixed;left:0;right:0;bottom:0;z-index:45;overflow-y:auto;margin:0!important;border-top:3px solid var(--gold);box-shadow:0 -10px 28px rgba(0,0,0,.6);padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px));animation:sheetUp .2s ease-out}
+  .console.asking .goals,.console.asking .side{display:none}
+  .console.asking{max-height:56vh}
+  .console.asking .qbox{padding:8px 10px;gap:8px}
+  .console.asking .qbox .who{display:none}
+  .console.asking .qbox .lbl{font-size:11px;padding:3px 6px;margin-bottom:4px}
+  .console.asking .qbox .en{font-size:17px}
+  .console.asking .qbox .cn{font-size:12px}
+  .console.asking .mic{padding:7px 10px;font-size:12px}
+  .console.asking .mic svg{width:20px;height:20px}
+  .console.asking .tile{font-size:15px;padding:7px 9px}
+  .console.asking .slot{min-height:36px}
+  .console.asking .rescue{font-size:13px;padding:7px 10px}
   .screen{grid-template-columns:1fr}
   .console{grid-template-columns:1fr}
   .mic{width:auto;flex-direction:row;padding:12px}
@@ -305,6 +301,12 @@ button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid 
   .ctrl-hint{display:none}
   .dlg{padding:8px 10px;gap:6px}
 }
+.dpad2{display:none;position:absolute;left:10px;bottom:10px;z-index:6;width:132px;height:132px;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px);line-height:1}
+.dpad2 button{width:44px;height:44px;padding:0;border:2px solid rgba(10,15,28,.8);background:rgba(201,204,211,.62);color:rgba(23,32,58,.85);font:700 18px/1 system-ui,sans-serif;box-shadow:2px 2px 0 rgba(10,15,28,.6);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.dpad2 button.on{background:rgba(242,196,67,.85);transform:translate(1px,1px);box-shadow:1px 1px 0 rgba(10,15,28,.6)}
+.dpad2 .du{grid-column:2;grid-row:1}.dpad2 .dl{grid-column:1;grid-row:2}.dpad2 .dr{grid-column:3;grid-row:2}.dpad2 .dd{grid-column:2;grid-row:3}
+@media (max-width:700px),(pointer:coarse){.dpad2{display:grid}.dpad2.off{display:none}}
+@keyframes sheetUp{from{transform:translateY(40%);opacity:.4}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 
@@ -345,6 +347,7 @@ button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid 
       <div class="battle" id="battle" hidden><div class="bt-top"><span><b id="btName">怪獸</b> <span id="btMsg">纏上你了！完成任務才甩得掉</span></span><span class="bt-time" id="btTime">30</span></div><div class="bt-bar"><i id="btFill"></i></div></div>
       <div class="taunt" id="taunt"></div>
       <div class="ctrl-hint" id="ctrlHint">方向鍵／WASD 或點地圖移動 · 走近就會聊天</div>
+      <div class="dpad2" id="dpad" aria-label="方向鍵"><button type="button" data-k="ArrowUp" class="du" aria-label="上">▲</button><button type="button" data-k="ArrowLeft" class="dl" aria-label="左">◀</button><button type="button" data-k="ArrowRight" class="dr" aria-label="右">▶</button><button type="button" data-k="ArrowDown" class="dd" aria-label="下">▼</button></div>
       <div class="dlg" id="dlg" hidden><span class="nm" id="dlgName"></span><p id="dlgText"></p><div class="btns" id="dlgBtns"></div></div>
       <div class="flash" id="flash"></div>
       <div class="toast" id="toast"></div>
@@ -372,7 +375,7 @@ button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid 
     </div>
   </div>
 
-  <div id="charge" hidden role="dialog" aria-label="加速集氣"><div class="cbox"><div class="gbtop"><span class="grill">///</span><h2><i>⚡</i> 加速集氣</h2><span class="gbtime" id="cTimeB">⏱ 剩 <b id="cSec">5</b> 秒</span></div><div class="gbscreen"><div class="scrtop"><span class="cbadge" id="cRound">1/4</span><p class="csub" id="cSub"></p><span class="cbadge" id="cBonus"></span></div><div class="cprize">目前可折</div><b id="cPrize">NT$800</b><div id="cMeter"><div id="cFill"></div></div><div id="cChips"></div><div id="cNext"></div></div><div class="pad"><span class="dpad" aria-hidden="true"></span><div id="cRing"><button id="cBtn" type="button" disabled><b id="cBig">3</b><span id="cLbl">預備</span></button></div><span class="ab" aria-hidden="true"><i></i><i></i></span></div><div class="gbbot"><span class="grill">///</span><span id="cCount">+0</span><span class="grill">\\\</span></div></div></div>
+  <div id="charge" hidden role="dialog" aria-label="加速集氣"><div class="cbox"><div class="ctop2"><h2>⚡ 加速集氣</h2><span class="cbadge" id="cRound">1/2</span><span class="cbadge" id="cBonus"></span><span class="gbtime" id="cTimeB">剩<b id="cSec">5</b>秒</span></div><p class="csub" id="cSub"></p><canvas id="cRoad" width="320" height="60"></canvas><div class="crow"><div class="cprize2"><small>目前可折</small><b id="cPrize">NT$900</b><em id="cNext"></em><span id="cCount">+0</span></div><div id="cRing"><button id="cBtn" type="button" disabled><b id="cBig">3</b><span id="cLbl">預備</span></button></div></div></div></div>
   <div id="final10" hidden><span id="f10n">10</span></div>
 
   <!-- END -->
@@ -419,25 +422,41 @@ function chargeScore(){const b=S.cBursts||0,avg=b?S.cTaps/b:0,fill=b&&b<CHARGE_A
 let actx=null;function beep(f,d){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();const o=actx.createOscillator(),g=actx.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.05,actx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+d);o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+d)}catch{}}
 let chargeTap=()=>{};
 const $id=i=>document.getElementById(i);
-function paintCharge(){const raw=chargeRaw(),frac=Math.min(1,raw/CHARGE_MAX);$id('cFill').style.width=(frac*100)+'%';$id('cMeter').classList.toggle('max',raw>=CHARGE_MAX);
-  const ch=$id('cChips');if(!ch.dataset.ok){ch.dataset.ok=1;for(const [t,v] of TIERS.slice(1)){const sp=document.createElement('span');sp.dataset.t=t;sp.textContent='$'+v;ch.append(sp)}}
-  for(const sp of ch.children)sp.classList.toggle('on',raw>=+sp.dataset.t);
+function drawChargeRoad(raw){const cvR=$id('cRoad'),c=cvR.getContext('2d'),W=cvR.width,H=cvR.height;c.imageSmoothingEnabled=false;
+  const x0=10,x1=W-34,carX=x0+Math.min(1,raw/CHARGE_MAX)*(x1-x0),off=(raw*7)%24;
+  c.fillStyle='#7bc24f';c.fillRect(0,0,W,H);c.fillStyle='#c9ccd3';c.fillRect(0,8,W,4);c.fillRect(0,H-12,W,4);
+  c.fillStyle='#3a3f4a';c.fillRect(0,12,W,H-24);
+  c.fillStyle='#f6efe0';for(let x=-24+((24-off)%24);x<W;x+=24)c.fillRect(x,H/2-1,12,2);
+  // tier flags
+  c.font='8px Silkscreen, monospace';c.textAlign='center';c.textBaseline='top';
+  for(const [t,v] of TIERS.slice(1)){const fx=Math.round(x0+t/CHARGE_MAX*(x1-x0))+14,got=raw>=t;
+    c.fillStyle='#17203a';c.fillRect(fx,2,2,H-14);c.fillStyle=got?'#f2c443':'#e8e2d0';c.fillRect(fx+2,2,14,8);
+    c.fillStyle=got?'#f2c443':'#ffffff';c.fillText('$'+v,fx,H-11)}
+  // car
+  const cx=Math.round(carX),cy=H/2-9,b=$id('cBtn').classList.contains('hit')?1:0;
+  c.fillStyle='rgba(0,0,0,.3)';c.fillRect(cx+1,cy+15,28,3);
+  c.fillStyle='#e0483e';c.fillRect(cx,cy+5-b,30,9);c.fillRect(cx+6,cy-b,16,6);
+  c.fillStyle='#a8dadc';c.fillRect(cx+8,cy+1-b,5,4);c.fillRect(cx+15,cy+1-b,5,4);
+  c.fillStyle='#f2c443';c.fillRect(cx+28,cy+7-b,2,3);
+  c.fillStyle='#17203a';c.fillRect(cx+3,cy+12,7,5);c.fillRect(cx+20,cy+12,7,5);
+  if(raw>0&&b){c.fillStyle='rgba(255,255,255,.7)';c.fillRect(cx-6,cy+10,4,3);c.fillRect(cx-11,cy+8,3,3)}}
+function paintCharge(){const raw=chargeRaw();drawChargeRoad(raw);
   const d=discountFor(raw),pz=$id('cPrize');let up=false;if(pz.dataset.d!==String(d)){up=!!pz.dataset.d&&+pz.dataset.d<d;pz.textContent='NT$'+d;pz.dataset.d=d;if(up){pz.classList.remove('up');void pz.offsetWidth;pz.classList.add('up')}}
-  const nx=TIERS.find(t=>t[0]>raw),cn=$id('cNext');cn.textContent='';if(nx){const b=document.createElement('b');b.textContent=nx[0]-raw;cn.append('再按',b,'下，折 NT$'+nx[1])}else cn.append('🔥 已達最高折扣！');return up}
+  const nx=TIERS.find(t=>t[0]>raw),cn=$id('cNext');cn.textContent='';if(nx){const bb=document.createElement('b');bb.textContent=nx[0]-raw;cn.append('再踩',bb,'下 → NT$'+nx[1])}else cn.append('🏁 已達最高折扣！');return up}
 function openCharge(final,cb){
   S.cOn=true;if(typeof dict!=='undefined'&&dict&&dict.active())dict.stop().catch(()=>{});if(S.keys)S.keys.clear();
   const t0=performance.now(),ov=$id('charge'),box=ov.querySelector('.cbox'),btn=$id('cBtn'),big=$id('cBig'),lbl=$id('cLbl'),ring=$id('cRing'),cnt=$id('cCount');
   $id('cRound').textContent=final?'FINAL':(S.cBursts+1)+'/'+CHARGE_AT.length;$id('cBonus').textContent=S.cBonus?'+'+S.cBonus+' 加成':'';
-  $id('cSub').textContent=final?'最後一次！5 秒內連按':'5 秒內連按';$id('cSec').textContent='5';$id('cTimeB').classList.remove('hot');
+  $id('cSub').textContent=(final?'最後一次！':'')+'5 秒內狂按油門，車開越遠折扣越高';$id('cSec').textContent='5';$id('cTimeB').classList.remove('hot');
   ov.hidden=false;box.style.animation='none';void box.offsetWidth;box.style.animation='';
   let taps=0,phase='ready',stamps=[];btn.disabled=true;btn.classList.remove('go');cnt.textContent='+0';$id('cPrize').dataset.d='';paintCharge();
   let n=3;big.textContent=n;lbl.textContent='預備';beep(520,.08);
   const cd=setInterval(()=>{n--;if(n>0){big.textContent=n;beep(520,.08)}else{clearInterval(cd);go()}},700);
   function flash(t){const f=document.createElement('div');f.className='cflash';f.textContent=t;box.append(f);setTimeout(()=>f.remove(),900)}
-  function go(){phase='go';btn.disabled=false;btn.classList.add('go');big.textContent='';lbl.textContent='連按集氣';beep(880,.15);const endT=performance.now()+CHARGE_MS;
+  function go(){phase='go';btn.disabled=false;btn.classList.add('go');big.textContent='';lbl.textContent='踩油門！';beep(880,.15);const endT=performance.now()+CHARGE_MS;
     const tk=setInterval(()=>{const r=Math.max(0,endT-performance.now());$id('cSec').textContent=Math.ceil(r/1000);$id('cTimeB').classList.toggle('hot',r<2000);if(r<=0){clearInterval(tk);finish()}},40)}
   chargeTap=e=>{if(phase!=='go')return;const now=performance.now();stamps=stamps.filter(s=>now-s<1000);if(stamps.length>=15||(stamps.length&&now-stamps[stamps.length-1]<30))return;stamps.push(now);
-    taps++;S.cTaps++;cnt.textContent='+'+taps;const up=paintCharge();renderGoals();btn.classList.add('hit');setTimeout(()=>btn.classList.remove('hit'),50);
+    taps++;S.cTaps++;cnt.textContent='+'+taps;btn.classList.add('hit');const up=paintCharge();renderGoals();setTimeout(()=>{btn.classList.remove('hit');paintCharge()},60);
     beep(300+Math.min(chargeRaw()/CHARGE_MAX,1)*700,.03);try{navigator.vibrate&&navigator.vibrate(8)}catch{}
     if(up){flash('升級！NT$'+discountFor(chargeRaw()));beep(1320,.12);try{navigator.vibrate&&navigator.vibrate([20,30,20])}catch{}}
     const r=btn.getBoundingClientRect(),pp=document.createElement('div');pp.className='cpop';pp.textContent='+1';pp.style.left=((e&&e.clientX)||r.left+r.width/2)-12+(Math.random()*24-12)+'px';pp.style.top=((e&&e.clientY)||r.top+r.height/3)-24+'px';document.body.append(pp);setTimeout(()=>pp.remove(),600)};
@@ -1103,7 +1122,7 @@ function newState(name){return{name,cls:'office',coupons:new Set(),houseChat:new
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let camx=0,camy=0;
 const SC=2,BGS=2;let VW=320,VH=192;
-function sizeCanvas(){const mobile=window.innerWidth<700;VW=(mobile?13:20)*TS;VH=12*TS;cv.width=VW*SC;cv.height=VH*SC;ctx.imageSmoothingEnabled=false}
+function sizeCanvas(){const mobile=window.innerWidth<700;VW=(mobile?11:20)*TS;VH=12*TS;if(mobile){const pxPerTile=Math.min(window.innerWidth,700)/11;VH=Math.max(10,Math.min(18,Math.floor((window.innerHeight-150)/pxPerTile)))*TS}cv.width=VW*SC;cv.height=VH*SC;ctx.imageSmoothingEnabled=false}
 sizeCanvas();addEventListener('resize',()=>{sizeCanvas();if(S&&S.running)render()});
 
 /* ---------- UI helpers ---------- */
@@ -1130,6 +1149,7 @@ function answerTask(){if(S.talk&&S.talk.task)return S.talk.task;if(S.battle)retu
 const sideTalk=()=>!!(S.talk&&S.talk.task);
 function refreshQ(){
   const t=answerTask(),vendor=!!(S.talk&&S.talk.kind==='vendor');
+  document.querySelector('.console').classList.toggle('asking',!!t);$('#dpad').classList.toggle('off',!!t);
   {const qc=$('#qClose');qc.hidden=!(t&&!S.battle&&S.talk&&(S.talk.kind==='folk'||vendor));qc.textContent=vendor?'不點了':'不聊了'}
   const who=$('#qWho');$('#qbox').classList.toggle('active',!!t);$('#qbox').classList.toggle('sidetalk',!!t&&!S.battle);
   if(vendor){who.textContent='老闆';who.style.background='var(--orange)'}
@@ -1726,6 +1746,10 @@ addEventListener('keydown',e=>{
   if(KEYMAP[e.key]){S.keys.add(e.key);S.target=null;S.pending=null;e.preventDefault()}
 });
 addEventListener('keyup',e=>{if(S)S.keys.delete(e.key)});
+for(const b of document.querySelectorAll('#dpad button')){const k=b.dataset.k;
+  const on=e=>{e.preventDefault();if(!S||!S.running)return;try{b.setPointerCapture(e.pointerId)}catch{}S.keys.add(k);S.target=null;S.pending=null;b.classList.add('on')};
+  const off=()=>{if(S)S.keys.delete(k);b.classList.remove('on')};
+  b.addEventListener('pointerdown',on);for(const ev of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,off);b.addEventListener('contextmenu',e=>e.preventDefault())}
 addEventListener('blur',()=>{if(S)S.keys.clear()});
 function walkTo(tx,ty){S.target={x:tx*TS+8,y:ty*TS+11};S.pfield=bfs(tx,ty)}
 cv.addEventListener('pointerdown',e=>{
