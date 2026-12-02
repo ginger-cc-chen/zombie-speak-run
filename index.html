@@ -263,7 +263,7 @@ button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid 
 .roles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
 .roles li{display:flex;gap:8px;align-items:center;background:#0a0f1c;padding:6px 8px;font:500 13px/1.3 var(--zh);color:#e8ecf6}
 .roles canvas{width:32px;height:32px;image-rendering:pixelated;flex:none}
-.lead{background:linear-gradient(135deg,#2a2210,#0a0f1c);border:3px solid var(--gold);padding:16px;display:flex;flex-direction:column;gap:10px}
+.lead{margin:12px 0;background:linear-gradient(135deg,#2a2210,#0a0f1c);border:3px solid var(--gold);padding:16px;display:flex;flex-direction:column;gap:10px}
 .lead h3{margin:0;font:400 15px/1 var(--dot);color:var(--gold)}
 .lead b{font:900 clamp(20px,3vw,26px)/1.25 var(--zh);color:#fff}
 .lead p{margin:0;font:500 14px/1.6 var(--zh);color:#cfd7ea}
@@ -301,11 +301,21 @@ button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid 
   .ctrl-hint{display:none}
   .dlg{padding:8px 10px;gap:6px}
 }
-.dpad2{display:none;position:absolute;left:10px;bottom:10px;z-index:6;width:132px;height:132px;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px);line-height:1}
-.dpad2 button{width:44px;height:44px;padding:0;border:2px solid rgba(10,15,28,.8);background:rgba(201,204,211,.62);color:rgba(23,32,58,.85);font:700 18px/1 system-ui,sans-serif;box-shadow:2px 2px 0 rgba(10,15,28,.6);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
-.dpad2 button.on{background:rgba(242,196,67,.85);transform:translate(1px,1px);box-shadow:1px 1px 0 rgba(10,15,28,.6)}
-.dpad2 .du{grid-column:2;grid-row:1}.dpad2 .dl{grid-column:1;grid-row:2}.dpad2 .dr{grid-column:3;grid-row:2}.dpad2 .dd{grid-column:2;grid-row:3}
-@media (max-width:700px),(pointer:coarse){.dpad2{display:grid}.dpad2.off{display:none}}
+.dpad2{display:none;position:absolute;inset:0;z-index:6;pointer-events:none;line-height:1}
+.dpad2 button{position:absolute;pointer-events:auto;width:46px;height:46px;padding:0;border:2px solid rgba(10,15,28,.75);background:rgba(201,204,211,.55);color:rgba(23,32,58,.85);font:700 18px/1 system-ui,sans-serif;box-shadow:2px 2px 0 rgba(10,15,28,.5);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;transition:bottom .2s,top .2s}
+.dpad2 button.on{background:rgba(242,196,67,.85);box-shadow:1px 1px 0 rgba(10,15,28,.5)}
+.dpad2 .du{top:var(--padT,62px);left:50%;margin-left:-23px}
+.dpad2 .dd{bottom:var(--padB,10px);left:50%;margin-left:-23px}
+.dpad2 .dl{left:6px;top:var(--padMid,50%);margin-top:-23px}
+.dpad2 .dr{right:6px;top:var(--padMid,50%);margin-top:-23px}
+@media (max-width:700px),(pointer:coarse){.dpad2{display:block}}
+.qbox.active.mon{background:linear-gradient(135deg,#3b0f1c,#61182b);color:#fff;border-color:var(--red)}
+.qbox.mon .en{color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,.35)}
+.qbox.mon .cn{color:#ffc9c2}
+.qbox.mon .lbl{background:var(--red)!important;color:#fff}
+.qbox.mon .lbl::before{content:"👾 怪獸來了｜"}
+.qbox.mon .say-btn{background:var(--red)}
+@media (max-width:700px){.console.asking.mon{background:#2a1220;border-top-color:var(--red)}.console.asking .qbox.mon .who{display:block}}
 @keyframes sheetUp{from{transform:translateY(40%);opacity:.4}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
@@ -331,7 +341,7 @@ button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid 
       </form>
       </div>
     <div class="col">
-      <div class="ach"><h3>6 種角色</h3><ul class="roles" id="roleList"></ul></div>
+      <div class="ach"><h3>9 種角色・開始後隨機抽一個</h3><ul class="roles" id="roleList"></ul></div>
       <div class="ach"><h3>怪獸圖鑑</h3><ul class="bestiary" id="bestiary"></ul></div>
     </div>
   </section>
@@ -379,7 +389,7 @@ button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid 
   <div id="final10" hidden><span id="f10n">10</span></div>
 
   <!-- END -->
-  <section class="screen px" id="end" hidden>
+  <section class="screen px" id="end" hidden data-x="1">
     <div class="col">
       <div>
         <h1 id="endTitle">Escaped!</h1>
@@ -1147,9 +1157,13 @@ function heartBurst(x,y,n=6,color='#e0483e'){for(let i=0;i<n;i++)S.parts.push({x
 /* ---------- what are we answering? ---------- */
 function answerTask(){if(S.talk&&S.talk.task)return S.talk.task;if(S.battle)return S.battle.m.task;return null}
 const sideTalk=()=>!!(S.talk&&S.talk.task);
+function layoutDpad(){const d=$('#dpad');if(!d)return;const st=$('#stage').getBoundingClientRect(),con=document.querySelector('.console');
+  let vis=st.height;if(con.classList.contains('asking')&&getComputedStyle(con).position==='fixed'){const top=con.getBoundingClientRect().top;vis=Math.max(120,Math.min(st.height,top-st.top))}
+  d.style.setProperty('--padT',(S&&S.battle?122:62)+'px');d.style.setProperty('--padB',(st.height-vis+10)+'px');d.style.setProperty('--padMid',Math.max(110,vis/2+20)+'px')}
+addEventListener('resize',()=>requestAnimationFrame(layoutDpad));
 function refreshQ(){
   const t=answerTask(),vendor=!!(S.talk&&S.talk.kind==='vendor');
-  document.querySelector('.console').classList.toggle('asking',!!t);$('#dpad').classList.toggle('off',!!t);
+  {const con=document.querySelector('.console');con.classList.toggle('asking',!!t);con.classList.toggle('mon',!!(t&&S.battle));$('#qbox').classList.toggle('mon',!!(t&&S.battle));requestAnimationFrame(layoutDpad);setTimeout(layoutDpad,280)}
   {const qc=$('#qClose');qc.hidden=!(t&&!S.battle&&S.talk&&(S.talk.kind==='folk'||vendor));qc.textContent=vendor?'不點了':'不聊了'}
   const who=$('#qWho');$('#qbox').classList.toggle('active',!!t);$('#qbox').classList.toggle('sidetalk',!!t&&!S.battle);
   if(vendor){who.textContent='老闆';who.style.background='var(--orange)'}
@@ -1337,7 +1351,7 @@ function interactables(){
   if(S.scene==='house')return[{kind:'resident',pt:{x:S.house.npc.x,y:S.house.npc.y},range:40},{kind:'machine',pt:S.house.mach,range:24},{kind:'egg',pt:S.house.egg,range:16}];
   return CREW.map(c=>({kind:'crew',c,pt:crewPos(c),range:26}));
 }
-function autoTalkFolk(){if(S.talk||S.battle)return;let best=null,bd=15;for(const f of folk){if(f.done)continue;const d=Math.hypot(f.x-S.p.x,f.y-S.p.y);if(d<bd){bd=d;best=f}}
+function autoTalkFolk(){if(S.talk||S.battle)return;if(S.calmUntil&&S.elapsed<S.calmUntil)return;if(alive().some(m=>Math.hypot(m.x-S.p.x,m.y-S.p.y)<110))return;let best=null,bd=15;for(const f of folk){if(f.done)continue;const d=Math.hypot(f.x-S.p.x,f.y-S.p.y);if(d<bd){bd=d;best=f}}
   if(!best)for(const v of STALLS){if(S.foods.has(v.label))continue;const pt=vendorPoint(v),d=Math.hypot(pt.x-S.p.x,pt.y-S.p.y);if(d<14&&d<bd){bd=d;best=v}}
   if(!best){S.autoSkip=null;return}if(best===S.autoSkip)return;if(best.v)openVendor(best);else openFolk(best)}
 function autoTalk(){if(S.talk)return;const it=nearest();if(!it){S.autoSkip=null;return}if(it.kind==='machine')return;const key=it.c?it.c.id:it.kind;if(key!==S.autoSkip)openIt(it)}
@@ -1364,13 +1378,13 @@ function interact(){if(S.talk)return;const it=nearest();if(it)openIt(it)}
 function alive(){return S.mons.filter(m=>m.state==='chase')}
 function pickSpawn(near){
   const saved=G;G=STREET;const [px,py]=S.scene==='street'?tileOf(S.p):HQX;const d=bfs(px,py);G=saved;
-  if(near){const c=SPAWNS.filter(s=>d[s[1]*SCOLS+s[0]]>=5).sort((a,b)=>d[a[1]*SCOLS+a[0]]-d[b[1]*SCOLS+b[0]]);if(c.length)return c[0]}
+  if(near){const c=SPAWNS.filter(s=>d[s[1]*SCOLS+s[0]]>=3).sort((a,b)=>d[a[1]*SCOLS+a[0]]-d[b[1]*SCOLS+b[0]]);if(c.length)return c[0]}
   const ok=SPAWNS.filter(s=>{const v=d[s[1]*SCOLS+s[0]];return v>=12&&!S.mons.some(m=>Math.hypot(m.x-(s[0]*TS+8),m.y-(s[1]*TS+11))<40)});
   if(ok.length)return ok[Math.random()*ok.length|0];
   let far=SPAWNS[0],fv=-1;for(const s of SPAWNS){const v=d[s[1]*SCOLS+s[0]];if(v>fv){fv=v;far=s}}return far;
 }
 function spawn(type){
-  const near=!S.firstSpawn&&type!=='nian';S.firstSpawn=true;const [sx,sy]=pickSpawn(near);const m={id:++S.uid,type,x:sx*TS+8,y:sy*TS+11,face:-1,state:'chase',t:0,rush:near?2500:0,moving:false,task:makeTask(type),hp:MONS[type].hp||1};
+  const near=!S.firstSpawn&&type!=='nian';S.firstSpawn=true;const [sx,sy]=pickSpawn(near);const m={id:++S.uid,type,x:sx*TS+8,y:sy*TS+11,face:-1,state:'chase',t:0,rush:near?9000:0,moving:false,task:makeTask(type),hp:MONS[type].hp||1};
   S.mons.push(m);if(type==='nian'){S.boss=m;drawGoal()}
   const tl=MONS[type].taunts;if(S.scene==='street')taunt(type,tl[Math.random()*tl.length|0]);
   return m;
@@ -1404,7 +1418,7 @@ function startBattle(m){
   const tl=MONS[m.type].taunts;taunt(m.type,tl[Math.random()*tl.length|0]);
 }
 function drawBattle(){if(!S.battle)return;const s=Math.ceil(S.battle.t/1000);$('#btTime').textContent=s;$('#btFill').style.width=(S.battle.t/300)+'%';$('#battle').classList.toggle('low',s<=8)}
-function endBattle(){const em=S.battle&&S.battle.m;S.battle=null;if(S.talk&&S.talk.kind==='sos')closeTalk();setHQBtn();$('#battle').hidden=true;$('#stage').classList.remove('battling');
+function endBattle(){S.calmUntil=S.elapsed+2500;const em=S.battle&&S.battle.m;S.battle=null;if(S.talk&&S.talk.kind==='sos')closeTalk();setHQBtn();$('#battle').hidden=true;$('#stage').classList.remove('battling');
   for(const m of alive())if(m!==em&&Math.hypot(m.x-S.p.x,m.y-S.p.y)<40){const [sx,sy]=pickSpawn();m.x=sx*TS+8;m.y=sy*TS+11}}
 function battleFail(){
   const m=S.battle.m;recordMiss(m.task,'（時間到沒完成）');endBattle();bite(m);
@@ -2111,6 +2125,7 @@ $('#shareCh').onclick=async()=>{const url=challengeUrl(),msg=S.shareMsg||$('#sha
 function challengeUrl(){const q=new URLSearchParams({c:String(chargeScore().total),r:S.cls,n:(S.name||'').slice(0,12)});return SITE+'?'+q}
 if(CH){const b=$('#chBanner');b.hidden=false;b.textContent='🔥 '+CH.n+(CH.r&&CLASSES[CH.r]?'（'+CLASSES[CH.r].name+'）':'')+' 集氣 '+CH.c+' 下、拿到現折 NT$'+discountFor(CH.c)+'，你能贏嗎？'}
 
+(function(){const lead=$('#lead'),sub=$('#endSub'),share=$('#share'),chr=$('#chResult'),col2=lead.parentElement;sub.after(lead);col2.prepend(chr,share)})();
 /* ---------- role list on title ---------- */
 (function(){const ul=$('#roleList');for(const k of Object.keys(CLASSES)){const li=document.createElement('li');const c=msprite(k),cn=document.createElement('canvas');cn.width=32;cn.height=32;const x=cn.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(c,0,0,32,32);const sp=document.createElement('span');sp.textContent=CLASSES[k].name;li.append(cn,sp);ul.append(li)}})();
 })();
