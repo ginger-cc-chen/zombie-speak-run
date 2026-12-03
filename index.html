@@ -393,8 +393,8 @@ html,body{touch-action:manipulation}
 
   <style>
 #tokyo{position:fixed;inset:0;z-index:70;background:rgba(8,6,24,.92);display:flex;align-items:center;justify-content:center;padding:max(12px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));touch-action:manipulation}
-#tokyo .tkbox{width:min(560px,100%);display:grid;gap:10px}
-#tkCv{width:100%;aspect-ratio:16/9;image-rendering:pixelated;border:4px solid #ff6fb5;box-shadow:0 0 0 4px #1C49FF,0 0 30px rgba(255,111,181,.45);background:#120c2e;display:block}
+#tokyo .tkbox{width:min(560px,100%,calc((100svh - 250px)*4/3));min-width:min(300px,100%);display:grid;gap:10px}
+#tkCv{width:100%;aspect-ratio:4/3;image-rendering:pixelated;border:4px solid #ff6fb5;box-shadow:0 0 0 4px #1C49FF,0 0 30px rgba(255,111,181,.45);background:#120c2e;display:block}
 #tokyo .tkdlg{background:#fff8ec;color:#17203a;border:4px solid #17203a;box-shadow:4px 4px 0 #1C49FF;padding:12px 14px;display:grid;gap:8px;font-family:'Noto Sans TC',sans-serif}
 #tokyo .tkname{font:600 12px 'Pixelify Sans','DotGothic16',monospace;color:#d6337f;letter-spacing:.05em}
 #tokyo .tktxt{font-size:17px;font-weight:700;line-height:1.5;min-height:52px}
@@ -408,7 +408,7 @@ html,body{touch-action:manipulation}
 #tokyo .ticket small{font-size:12px;color:#5b4a66}
 </style>
 <section id="tokyo" hidden role="dialog" aria-label="隱藏關卡：東京">
-  <div class="tkbox"><canvas id="tkCv" width="320" height="180"></canvas>
+  <div class="tkbox"><canvas id="tkCv" width="320" height="240"></canvas>
     <div class="tkdlg"><div class="tkname" id="tkName">TOKYO・東京の通行人</div><div class="tktxt" id="tkTxt"></div><div id="tkTicket" hidden></div><div class="tkbtns" id="tkBtns"></div></div>
   </div>
 </section>
@@ -1816,64 +1816,179 @@ function leaveHQ(silent){
 // 秘密折扣頁網址：填上後東京關卡會出現「打開秘密折扣頁」按鈕
 const TOKYO_URL='';
 var UNDER=null;
-function pickUnder(g){const C=SCOLS,R=SROWS,ok=(x,y)=>x>1&&y>1&&x<C-2&&y<R-2&&'-mpz.'.includes(g[y][x]);
-  const d=new Int16Array(C*R).fill(-1),q=[START[0],START[1]];d[START[1]*C+START[0]]=0;
-  for(let i=0;i<q.length;i+=2){const x=q[i],y=q[i+1];for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const X=x+dx,Y=y+dy;if(X<0||Y<0||X>=C||Y>=R||d[Y*C+X]>=0||SOLID.has(g[Y][X]))continue;d[Y*C+X]=d[y*C+x]+1;q.push(X,Y)}}
-  const near=(x,y,ch)=>{for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const c=(g[y+j]||[])[x+i];if(c&&ch.includes(c))return true}return false};
-  const cand=[];for(let y=2;y<R-2;y++)for(let x=2;x<C-2;x++){const v=d[y*C+x];if(v<8||!ok(x,y)||near(x,y,'IDSO')||Math.hypot(x-HQD[0],y-HQD[1])<6)continue;cand.push([x,y,v])}
-  if(!cand.length)return null;cand.sort((a,b)=>b[2]-a[2]);const top=cand.slice(0,Math.max(1,Math.ceil(cand.length*.25)));const c=top[Math.random()*top.length|0];return[c[0],c[1]]}
-function drawUnder(now,g){if(!UNDER)return;const x=UNDER[0]*TS-camx,y=UNDER[1]*TS-camy;if(x<-30||y<-30||x>VW+30||y>VH+30)return;
-  ctx.fillStyle=`rgba(255,111,181,${.18+g*.3})`;ctx.fillRect(x-2,y-2,20,20);
-  ctx.fillStyle='#3a3f55';ctx.fillRect(x,y,16,16);ctx.fillStyle='#0b0820';ctx.fillRect(x+2,y+2,12,12);
-  for(let i=0;i<4;i++){ctx.fillStyle=i%2?'#6b7290':'#8a91ad';ctx.fillRect(x+3+i,y+3+i*3,10-i*2,2)}
-  ctx.fillStyle='#c9cfe0';ctx.fillRect(x,y,1,16);ctx.fillRect(x+15,y,1,16);
-  const sx=x+8,sy=y-13;ctx.fillStyle='#17203a';ctx.fillRect(sx-1,sy+6,2,7);
-  ctx.font='7px DotGothic16, "Noto Sans TC", sans-serif';const label='地下道↓',tw=Math.ceil(ctx.measureText(label).width)+4;
-  ctx.fillStyle='#17203a';ctx.fillRect(sx-tw/2-1,sy-5,tw+2,10);ctx.fillStyle=Math.floor(now/400)%2?'#ff6fb5':'#ff8fc8';ctx.fillRect(sx-tw/2,sy-4,tw,8);
-  ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,sx,sy);ctx.textAlign='left';ctx.textBaseline='alphabetic'}
+function pickUnder(g){const C=SCOLS,R=SROWS,bad=(x,y)=>x<1||y<1||x>=C-1||y>=R-1||SOLID.has(g[y][x])||'DI'.includes(g[y][x])||(x===START[0]&&y===START[1])||(x===HQX[0]&&y===HQX[1]);
+  for(const [dx,dy] of [[3,0],[-3,0],[3,1],[-3,1],[4,0],[-4,0],[2,1],[-2,1],[4,1],[-4,1],[5,0],[-5,0],[3,2],[-3,2]]){const x=HQD[0]+dx,y=HQD[1]+dy;if(!bad(x,y))return[x,y]}
+  return null}
+function drawUnder(now,g){if(!UNDER)return;const x=UNDER[0]*TS-camx,y=UNDER[1]*TS-camy;if(x<-40||y<-50||x>VW+40||y>VH+40)return;const t=now/1000,pulse=.5+.5*Math.sin(t*3);
+  // glow
+  const gr=ctx.createRadialGradient(x+8,y+9,2,x+8,y+9,22);gr.addColorStop(0,`rgba(255,111,181,${.35+pulse*.25})`);gr.addColorStop(1,'rgba(255,111,181,0)');ctx.fillStyle=gr;ctx.fillRect(x-16,y-14,40,40);
+  // stone rim + stairwell
+  ctx.fillStyle='#9aa0b8';ctx.fillRect(x-2,y+1,20,16);ctx.fillStyle='#c9cfe0';ctx.fillRect(x-2,y+1,20,2);
+  for(let i=0;i<6;i++){const v=Math.round(150-i*22);ctx.fillStyle=`rgb(${v},${v-12},${v+18})`;ctx.fillRect(x+1,y+15-i*2.2,14,2.2)}
+  ctx.fillStyle='#0b0820';ctx.fillRect(x+1,y+3,14,2);
+  // rails
+  ctx.fillStyle='#e8ecf5';ctx.fillRect(x-1,y+2,1,14);ctx.fillRect(x+16,y+2,1,14);ctx.fillStyle='#5a6078';ctx.fillRect(x-1,y+15,1,2);ctx.fillRect(x+16,y+15,1,2);
+  // mini torii
+  ctx.fillStyle='#d8322c';ctx.fillRect(x-3,y-8,2,22);ctx.fillRect(x+17,y-8,2,22);ctx.fillRect(x-4,y-5,24,2);
+  ctx.fillStyle='#17203a';ctx.fillRect(x-6,y-11,28,2);ctx.fillStyle='#e8433b';ctx.fillRect(x-5,y-9,26,2);
+  ctx.fillStyle='#17203a';ctx.fillRect(x+4,y-7,8,6);ctx.fillStyle='#F6DE27';ctx.font='5px DotGothic16, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('東京',x+8,y-4);
+  // sakura sprig + petals
+  ctx.fillStyle='#ffb7d5';for(const [a,b,r] of [[-6,-12,3],[-3,-14,2.5],[-8,-9,2],[22,-12,3],[24,-9,2]]){ctx.beginPath();ctx.arc(x+a,y+b,r,0,7);ctx.fill()}
+  ctx.fillStyle='#ffd6e7';for(let i=0;i<4;i++){const ph=(t*.6+i*.27)%1;ctx.fillRect(x-4+i*7+Math.sin(t*2+i)*3,y-10+ph*28,2,1)}
+  // sign
+  const sx=x+8,sy=y-21+Math.round(Math.sin(t*2));ctx.font='7px DotGothic16, "Noto Sans TC", sans-serif';const label='地下道↓ TOKYO',tw=Math.ceil(ctx.measureText(label).width)+6;
+  ctx.fillStyle='#17203a';ctx.fillRect(sx-tw/2-1,sy-5,tw+2,10);ctx.fillStyle=pulse>.5?'#ff6fb5':'#ff8fc8';ctx.fillRect(sx-tw/2,sy-4,tw,8);
+  ctx.fillStyle='#fff';ctx.fillText(label,sx,sy);ctx.textAlign='left';ctx.textBaseline='alphabetic'}
+
+/* ---- Tokyo: small explorable map ---- */
+const TK_W=760,TK_H=300,TKV_W=320,TKV_H=240;
 const TOKYO_LINES=[
   {jp:'いらっしゃいませ！おめでとう！',zh:'🎉 恭喜你解鎖隱藏關卡：東京！',btn:'這是哪裡？'},
   {jp:'Speak で日本語も学べるよ！',zh:'偷偷跟你說，Speak 也可以學日文囉！',btn:'真的嗎？'},
   {jp:'ないしょだよ〜',zh:'這邊偷偷先給你折扣頁面，不要給別人喔 🤫',btn:null}];
+const TK_FORTUNE=[['大吉','超級好運！今天講英文、日文都會很順 ✨'],['中吉','不錯喔～多開口練習，運氣會更好'],['小吉','小小好運，記得每天練習五分鐘'],['吉','平安順利，適合學一個新單字']];
+const TK_SOLID=[[0,0,TK_W,118],[0,258,TK_W,42],[320,166,10,8],[420,166,10,8],[352,156,6,6],[394,156,6,6],[650,140,40,10]];
+const TK_TREES=[[18,250],[150,252],[285,250],[452,252],[590,250],[728,252],[318,134],[434,134]];
 let tk=null;
+function tkNPCs(){return[
+  {id:'guide',x:374,y:196,name:'東京の通行人',look:{hair:'#1e1410',top:'#ff8fc8',bot:'#ff8fc8',obi:'#F6DE27',bun:1},star:1},
+  {id:'chef',x:156,y:136,name:'ラーメン屋の大將',look:{hair:'#fff',top:'#f6efe0',bot:'#3a3f55',obi:'#d8322c',band:1}},
+  {id:'miko',x:414,y:132,name:'神社の巫女さん',look:{hair:'#1e1410',top:'#fff',bot:'#d8322c',obi:'#d8322c',pony:1}},
+  {id:'kid',x:600,y:146,name:'カラオケ好きの高校生',look:{hair:'#3b2a1f',top:'#1C49FF',bot:'#17203a',obi:'#1C49FF'}},
+  {id:'cat',x:520,y:140,name:'コンビニの猫',cat:1}]}
+function tkBlocked(x,y){if(x<6||x>TK_W-6||y<120||y>TK_H-8)return true;for(const [a,b]of TK_TREES)if(x>a-4&&x<a+4&&y>b-5&&y<b+2)return true;
+  for(const [a,b,w,h] of TK_SOLID)if(x>a&&x<a+w&&y>b&&y<b+h)return true;return false}
 function enterTokyo(){S.tokyoOn=true;S.underReady=false;S.keys.clear();S.target=null;S.pending=null;if(S.talk)closeTalk();$('#taunt').classList.remove('show');
-  S.tokyoVisits=(S.tokyoVisits||0)+1;$('#tokyo').hidden=false;tk={t0:performance.now(),step:-1,petals:Array.from({length:26},()=>({x:Math.random()*320,y:Math.random()*180,v:8+Math.random()*12,s:Math.random()*6}))};
+  S.tokyoVisits=(S.tokyoVisits||0)+1;$('#tokyo').hidden=false;
+  tk={t0:performance.now(),last:performance.now(),p:{x:42,y:226,face:1,moving:false},keys:new Set(),target:null,goNpc:null,talking:null,stairReady:false,camx:0,camy:120,npcs:tkNPCs(),got:!!S.tokyoGot,
+    petals:Array.from({length:40},()=>({x:Math.random()*TK_W,y:Math.random()*TK_H,v:8+Math.random()*12,s:Math.random()*6})),steam:[]};
   try{beep(784,.1);setTimeout(()=>beep(1046,.15),110)}catch{}
-  $('#tkTxt').textContent='（走下地下道……出口好像通到別的地方？）';$('#tkTicket').hidden=true;$('#tkBtns').innerHTML='';
-  setTimeout(()=>tokyoStep(0),1300);requestAnimationFrame(drawTokyo)}
-function tokyoStep(i){if(!tk)return;tk.step=i;const L=TOKYO_LINES[i],t=$('#tkTxt');t.textContent='';const jp=document.createElement('span');jp.className='jp';jp.textContent=L.jp;t.append(jp,L.zh);
-  const b=$('#tkBtns');b.innerHTML='';
-  if(L.btn){const n=document.createElement('button');n.type='button';n.className='pri';n.textContent=L.btn;n.onclick=()=>tokyoStep(i+1);b.append(n);n.focus({preventScroll:true});return}
-  const tc=$('#tkTicket');tc.hidden=false;tc.className='ticket';tc.innerHTML='';const h=document.createElement('b');h.textContent='🎌 SECRET｜Speak 日文隱藏折扣';const sm=document.createElement('small');sm.textContent='只給找到地下道的你，不要外流喔';tc.append(h,sm);
-  if(TOKYO_URL){const a=document.createElement('a');a.className='pink';a.href=TOKYO_URL;a.target='_blank';a.rel='noopener';a.textContent='打開秘密折扣頁 ↗';b.append(a)}
-  const back=document.createElement('button');back.type='button';back.className='pri';back.textContent='回台灣繼續打怪';back.onclick=exitTokyo;b.append(back)}
-function exitTokyo(){$('#tokyo').hidden=true;tk=null;if(!S)return;S.tokyoOn=false;S.keys.clear();S.underReady=false;S.inv=Math.max(S.inv,2000);last=performance.now();toast('回到街上了，小心怪獸！')}
-function drawTokyo(now){if(!tk)return;requestAnimationFrame(drawTokyo);const c=$('#tkCv').getContext('2d'),t=(now-tk.t0)/1000;c.imageSmoothingEnabled=false;
-  const sky=c.createLinearGradient(0,0,0,120);sky.addColorStop(0,'#120c2e');sky.addColorStop(1,'#3b1f5e');c.fillStyle=sky;c.fillRect(0,0,320,180);
-  c.fillStyle='#fff';for(let i=0;i<18;i++)if((i+Math.floor(t*2))%5)c.fillRect((i*53)%320,(i*29)%50,1,1);
-  // tower silhouette
-  c.fillStyle='#e8553f';c.fillRect(238,18,4,70);c.fillRect(234,40,12,3);c.fillRect(231,60,18,3);c.beginPath();c.moveTo(240,8);c.lineTo(226,90);c.lineTo(254,90);c.closePath();c.globalAlpha=.35;c.fill();c.globalAlpha=1;
-  // buildings
-  const B=[[0,52,46,'#231a44'],[44,30,40,'#2c2152'],[82,60,36,'#211940'],[116,22,48,'#2a2050'],[162,48,40,'#1f173b'],[200,34,30,'#2a2050'],[258,40,62,'#231a44']];
-  for(const [x,y,w,col] of B){c.fillStyle=col;c.fillRect(x,y,w,120-y);for(let wy=y+6;wy<112;wy+=8)for(let wx=x+4;wx<x+w-4;wx+=7)if(((wx*7+wy*3)>>2)%3){c.fillStyle=((wx+wy+Math.floor(t))%11)?'#ffd77a':'#6d5f9a';c.fillRect(wx,wy,3,4)}}
-  // vertical neon signs
-  const neon=(x,y,txt,col)=>{c.fillStyle='#0b0820';c.fillRect(x-1,y-1,13,txt.length*11+3);c.fillStyle=col;c.globalAlpha=.75+.25*Math.sin(t*6+x);c.font='10px DotGothic16, sans-serif';c.textAlign='center';[...txt].forEach((ch,i)=>c.fillText(ch,x+5.5,y+10+i*11));c.globalAlpha=1;c.textAlign='left'};
-  neon(36,58,'カラオケ','#ff6fb5');neon(104,36,'ラーメン','#5ef0ff');neon(190,54,'東京','#F6DE27');neon(268,46,'スピーク','#C4F06E');
-  // big screen
-  c.fillStyle='#0b0820';c.fillRect(124,30,34,22);c.fillStyle=Math.floor(t*1.5)%2?'#1C49FF':'#ff6fb5';c.fillRect(126,32,30,18);c.fillStyle='#fff';c.font='7px "Pixelify Sans", monospace';c.textAlign='center';c.fillText(Math.floor(t*1.5)%2?'SPEAK':'日本語',141,44);c.textAlign='left';
-  // street + crossing
-  c.fillStyle='#2b2a3a';c.fillRect(0,120,320,60);c.fillStyle='#3a394c';c.fillRect(0,118,320,4);
-  c.fillStyle='rgba(255,255,255,.85)';for(let i=0;i<9;i++)c.fillRect(70+i*20,140,11,24);
-  // vending machine + sakura
-  c.fillStyle='#d63a3a';c.fillRect(292,92,20,30);c.fillStyle='#bfe6ff';c.fillRect(295,95,14,10);c.fillStyle='#ffe066';for(let i=0;i<4;i++)c.fillRect(295+i*4,108,2,2);
-  c.fillStyle='#5b3a2a';c.fillRect(14,86,5,36);c.fillStyle='#ffb7d5';c.beginPath();c.arc(16,80,18,0,7);c.arc(4,88,11,0,7);c.arc(30,88,12,0,7);c.fill();
-  for(const p of tk.petals){p.y+=p.v/60;p.x+=Math.sin(t*2+p.s)*.4-.2;if(p.y>180){p.y=-4;p.x=Math.random()*320}c.fillStyle='#ffc8de';c.fillRect(p.x,p.y,2,1)}
-  // characters: player walks in, local waves
-  const pk=Math.min(1,t/1.2),px=Math.round(-16+pk*150),py=150,npx=196;
-  try{const ps=msprite(S.cls);c.drawImage(ps,px-16,py-32-(pk<1&&Math.floor(t*8)%2?1:0),32,32)}catch{}
-  try{const ns=folkSprite(3);c.save();c.translate(npx,0);c.scale(-1,1);c.drawImage(ns,-10,py-28-(Math.floor(t*3)%2),20,28);c.restore()}catch{}
-  if(tk.step>=0){const bx=npx-4,by=py-44+(Math.floor(t*3)%2);c.fillStyle='#fff';c.fillRect(bx,by,14,10);c.fillStyle='#17203a';c.fillRect(bx+3,by+10,3,2);c.font='8px DotGothic16, sans-serif';c.fillText('！',bx+3,by+8)}
-  c.fillStyle='rgba(255,111,181,.9)';c.font='8px "Pixelify Sans", monospace';c.fillText('HIDDEN STAGE・TOKYO',6,12)}
+  tkIdle(true);requestAnimationFrame(drawTokyo)}
+function tkBtn(label,cls,fn){const n=document.createElement('button');n.type='button';n.className=cls||'';n.textContent=label;n.onclick=fn;$('#tkBtns').append(n);return n}
+function tkSay(name,jp,zh){$('#tkName').textContent=name;const t=$('#tkTxt');t.textContent='';if(jp){const s=document.createElement('span');s.className='jp';s.textContent=jp;t.append(s)}t.append(zh);$('#tkTicket').hidden=true;$('#tkBtns').innerHTML=''}
+function tkIdle(first){if(!tk)return;tk.talking=null;
+  tkSay('TOKYO・隱藏關卡',first?'ようこそ、東京へ！':'',first?'🎉 你從地下道走到東京了！到處逛逛，找穿粉紅和服的路人聊聊。（方向鍵／WASD，或點畫面走過去）':'自由逛逛：拉麵店、神社、便利商店都有人可以聊天。走回地下道就能回台灣。');
+  if(tk.got)tkBtn('🎌 再看秘密折扣','pink',()=>tkTalk(tk.npcs[0],2));
+  tkBtn('↩ 回台灣繼續打怪','',exitTokyo)}
+function tkTalk(n,step=0){if(!tk)return;tk.talking=n;tk.target=null;tk.goNpc=null;n.done=true;
+  if(n.id==='guide'){const L=TOKYO_LINES[step];tkSay(n.name,L.jp,L.zh);
+    if(L.btn){tkBtn(L.btn,'pri',()=>tkTalk(n,step+1)).focus({preventScroll:true});return}
+    tk.got=S.tokyoGot=true;const tc=$('#tkTicket');tc.hidden=false;tc.className='ticket';tc.innerHTML='';const h=document.createElement('b');h.textContent='🎌 SECRET｜Speak 日文隱藏折扣';const sm=document.createElement('small');sm.textContent='只給找到地下道的你，不要外流喔';tc.append(h,sm);
+    if(TOKYO_URL){const a=document.createElement('a');a.className='pink';a.href=TOKYO_URL;a.target='_blank';a.rel='noopener';a.textContent='打開秘密折扣頁 ↗';$('#tkBtns').append(a)}
+    tkBtn('繼續逛逛','',()=>tkIdle());tkBtn('回台灣繼續打怪','pri',exitTokyo);try{beep(988,.1);setTimeout(()=>beep(1319,.18),120)}catch{}return}
+  if(n.id==='chef'){const L=[['らっしゃい！','歡迎光臨！要來碗拉麵嗎？🍜','想點餐'],['「ラーメンください」','用日文說「ラーメンください」就是「請給我拉麵」。Speak 日文課第一週就會教喔！','好想學'],['まいど！','學會了再來點一碗，大將請你加一顆蛋 🥚',null]][step];
+    tkSay(n.name,L[0],L[1]);if(L[2])tkBtn(L[2],'pri',()=>tkTalk(n,step+1)).focus({preventScroll:true});else tkBtn('好！','pri',()=>tkIdle()).focus({preventScroll:true});return}
+  if(n.id==='miko'){if(step===0){tkSay(n.name,'おみくじ、引いてみる？','要不要抽一支籤？⛩️');tkBtn('抽籤！','pri',()=>tkTalk(n,1)).focus({preventScroll:true});tkBtn('下次吧','',()=>tkIdle());return}
+    const f=TK_FORTUNE[Math.random()*TK_FORTUNE.length|0];tkSay(n.name,'【'+f[0]+'】',f[1]);tkBtn('謝謝！','pri',()=>tkIdle()).focus({preventScroll:true});try{beep(1175,.12)}catch{}return}
+  if(n.id==='kid'){tkSay(n.name,'カラオケ行こうよ！','要不要一起去唱 KTV？日文歌詞看得懂會更好玩喔 🎤');tkBtn('下次一定','pri',()=>tkIdle()).focus({preventScroll:true});return}
+  if(n.id==='cat'){tkSay(n.name,'にゃー','（貓咪看了你一眼，翻身繼續睡。日文的貓叫聲是「にゃー」喔）');tkBtn('摸摸頭','pri',()=>tkIdle()).focus({preventScroll:true});return}}
+function exitTokyo(){$('#tokyo').hidden=true;tk=null;if(!S)return;S.tokyoOn=false;S.keys.clear();S.underReady=false;S.inv=Math.max(S.inv,2000);last=performance.now();toast('回到 Speak HQ 門口了，小心怪獸！')}
+const TK_KEYS={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0],W:[0,-1],S:[0,1],A:[-1,0],D:[1,0]};
+addEventListener('keydown',e=>{if(!tk)return;if(TK_KEYS[e.key]){e.preventDefault();tk.keys.add(e.key);tk.target=null;tk.goNpc=null}});
+addEventListener('keyup',e=>{if(tk)tk.keys.delete(e.key)});
+$('#tkCv').addEventListener('pointerdown',e=>{if(!tk)return;const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*TKV_W+tk.camx,y=(e.clientY-r.top)/r.height*TKV_H+tk.camy;
+  let hit=null;for(const n of tk.npcs)if(Math.abs(n.x-x)<12&&y>n.y-30&&y<n.y+6)hit=n;
+  if(hit){tk.goNpc=hit;tk.target={x:hit.x+(tk.p.x<hit.x?-14:14),y:hit.y+4}}else{tk.goNpc=null;tk.target={x,y}}});
+function tkUpdate(dt){const p=tk.p,sp=62*dt;let kx=0,ky=0;for(const k of tk.keys){const v=TK_KEYS[k];if(v){kx+=v[0];ky+=v[1]}}
+  let dx=0,dy=0;if(kx||ky){const l=Math.hypot(kx,ky);dx=kx/l*sp;dy=ky/l*sp}
+  else if(tk.target){const vx=tk.target.x-p.x,vy=tk.target.y-p.y,d=Math.hypot(vx,vy);if(d<2)tk.target=null;else{dx=vx/d*Math.min(sp,d);dy=vy/d*Math.min(sp,d)}}
+  const ox=p.x,oy=p.y;if(dx&&!tkBlocked(p.x+dx,p.y))p.x+=dx;if(dy&&!tkBlocked(p.x,p.y+dy))p.y+=dy;if(dx)p.face=dx<0?-1:1;
+  p.moving=Math.hypot(p.x-ox,p.y-oy)>.01;if(tk.target&&!p.moving)tk.target=null;
+  // talk when close
+  for(const n of tk.npcs){const d=Math.hypot(n.x-p.x,n.y-p.y);if(d>34)n.near=false;
+    if(d<22&&!n.near&&!tk.talking&&(tk.goNpc===n||!n.done)){n.near=true;tkTalk(n)}}
+  if(tk.talking&&Math.hypot(tk.talking.x-p.x,tk.talking.y-p.y)>46)tkIdle();
+  // stairs back
+  const onStair=p.x>28&&p.x<56&&p.y>186&&p.y<212;if(!onStair&&Math.hypot(p.x-42,p.y-200)>30)tk.stairReady=true;if(onStair&&tk.stairReady){exitTokyo();return}
+  tk.camx+=(Math.max(0,Math.min(TK_W-TKV_W,p.x-TKV_W/2))-tk.camx)*Math.min(1,dt*6);tk.camy+=(Math.max(0,Math.min(TK_H-TKV_H,p.y-150))-tk.camy)*Math.min(1,dt*6)}
+function tkPerson(c,x,y,o,t,face=1){x=Math.round(x);y=Math.round(y);const b=Math.floor(t*3+x)%2;
+  c.fillStyle='rgba(0,0,0,.3)';c.fillRect(x-6,y-1,12,2);c.save();c.translate(x,y);c.scale(face,1);
+  c.fillStyle=o.bot;c.fillRect(-5,-12,10,11);c.fillStyle='#17203a';c.fillRect(-4,-1,3,1);c.fillRect(1,-1,3,1);
+  c.fillStyle=o.top;c.fillRect(-6,-20+b,12,9);c.fillStyle=o.obi;c.fillRect(-6,-13+b,12,2);
+  c.fillStyle='#f1c7a4';c.fillRect(-8,-18+b,2,5);c.fillRect(6,-18+b,2,5);c.fillRect(-4,-28+b,8,8);
+  c.fillStyle=o.hair;c.fillRect(-5,-30+b,10,4);c.fillRect(-5,-27+b,2,4);if(o.bun){c.fillRect(-2,-33+b,5,3);c.fillStyle='#ff6fb5';c.fillRect(2,-32+b,2,2)}if(o.pony){c.fillRect(-7,-27+b,2,8)}
+  if(o.band){c.fillStyle='#d8322c';c.fillRect(-5,-28+b,10,2)}
+  c.fillStyle='#17203a';c.fillRect(0,-25+b,1,1);c.fillRect(3,-25+b,1,1);c.restore()}
+function tkCat(c,x,y,t){x=Math.round(x);y=Math.round(y);c.fillStyle='rgba(0,0,0,.3)';c.fillRect(x-7,y-1,14,2);c.fillStyle='#f2a65a';c.fillRect(x-7,y-7,12,6);c.fillRect(x+2,y-11,6,6);
+  c.fillRect(x+2,y-13,2,2);c.fillRect(x+6,y-13,2,2);c.fillStyle='#d9853a';c.fillRect(x-5,y-7,2,6);c.fillRect(x-1,y-7,2,6);const tw=Math.round(Math.sin(t*2)*2);c.fillStyle='#f2a65a';c.fillRect(x-9,y-6+tw,2,4);
+  c.fillStyle='#17203a';c.fillRect(x+3,y-9,1,1);c.fillRect(x+6,y-9,1,1);if(Math.floor(t)%4===0){c.fillStyle='#fff';c.font='6px "Pixelify Sans", monospace';c.fillText('z',x+9,y-13-(t%1)*4)}}
+function tkSakura(c,x,y,t){c.fillStyle='rgba(0,0,0,.25)';c.beginPath();c.ellipse(x,y,14,3,0,0,7);c.fill();c.fillStyle='#6b4226';c.fillRect(x-2,y-22,4,22);c.fillRect(x-6,y-24,3,6);c.fillRect(x+3,y-26,3,7);
+  const sw=Math.sin(t*1.3+x)*1;for(const [a,b,r,col] of [[-10,-30,10,'#ff9cc6'],[8,-32,11,'#ff9cc6'],[0,-40,12,'#ffb7d5'],[-14,-38,8,'#ffc8de'],[13,-42,8,'#ffc8de'],[0,-28,8,'#ffb7d5']]){c.fillStyle=col;c.beginPath();c.arc(x+a+sw,y+b,r,0,7);c.fill()}
+  c.fillStyle='#fff0f6';for(let i=0;i<7;i++)c.fillRect(x-12+((i*13+x)%24)+sw,y-46+((i*7)%20),2,2)}
+function tkBuildings(c,t){
+  const roof=(x,y,w,h,col,line)=>{c.fillStyle=col;c.beginPath();c.moveTo(x-4,y+h);c.lineTo(x+6,y);c.lineTo(x+w-6,y);c.lineTo(x+w+4,y+h);c.closePath();c.fill();c.fillStyle=line;for(let yy=y+3;yy<y+h;yy+=3)c.fillRect(x+2-(yy-y)/h*6,yy,w-4+(yy-y)/h*12,1)};
+  const lattice=(x,y,w,h)=>{c.fillStyle='#4a2c1c';c.fillRect(x,y,w,h);c.fillStyle='#ffdca0';c.fillRect(x+1,y+1,w-2,h-2);c.fillStyle='#4a2c1c';for(let i=x+3;i<x+w-1;i+=3)c.fillRect(i,y+1,1,h-2)};
+  const lantern=(x,y,txt)=>{const sw=Math.sin(t*2+x)*1.2;c.fillStyle='#17203a';c.fillRect(x-.5,y-4,1,4);c.fillStyle='#e8433b';c.beginPath();c.ellipse(x+sw,y+6,5,7,0,0,7);c.fill();c.fillStyle='#17203a';c.fillRect(x-3+sw,y-1,6,1.5);c.fillRect(x-3+sw,y+12,6,1.5);
+    c.fillStyle='rgba(255,220,120,.25)';c.beginPath();c.arc(x+sw,y+6,10,0,7);c.fill();if(txt){c.fillStyle='#fff';c.font='6px DotGothic16, sans-serif';c.textAlign='center';c.fillText(txt,x+sw,y+8);c.textAlign='left'}};
+  // sky strip + far skyline
+  const sky=c.createLinearGradient(0,0,0,118);sky.addColorStop(0,'#120c2e');sky.addColorStop(1,'#3b1f5e');c.fillStyle=sky;c.fillRect(0,0,TK_W,118);
+  c.fillStyle='#fff';for(let i=0;i<40;i++)if((i+Math.floor(t*2))%6)c.fillRect((i*97)%TK_W,(i*29)%40,1,1);
+  c.fillStyle='#e8553f';c.fillRect(698,4,3,60);c.fillRect(693,24,13,2);c.fillRect(690,42,19,2);
+  c.fillStyle='#ffe08a';c.beginPath();c.arc(120,18,9,0,7);c.fill();
+  // 1 machiya house
+  roof(4,22,84,12,'#3b4256','#525a73');c.fillStyle='#e9dcc0';c.fillRect(10,34,72,22);lattice(16,38,24,14);lattice(50,38,24,14);
+  roof(0,54,92,14,'#3b4256','#525a73');c.fillStyle='#7a4a2c';c.fillRect(6,68,80,50);lattice(12,74,26,22);c.fillStyle='#24305a';c.fillRect(48,80,30,22);c.fillStyle='#fff';c.font='7px DotGothic16, sans-serif';c.fillText('ゆ',60,93);c.fillStyle='#3a2416';c.fillRect(48,102,30,16);
+  // 2 ramen shop
+  c.fillStyle='#5a1f18';c.fillRect(100,40,108,78);roof(98,30,112,12,'#2c2a36','#45424f');
+  c.fillStyle='#17203a';c.fillRect(112,46,84,18);c.fillStyle='#fff3d6';c.fillRect(114,48,80,14);c.fillStyle='#d8322c';c.font='11px DotGothic16, sans-serif';c.textAlign='center';c.fillText('ラーメン',154,59);c.textAlign='left';
+  c.fillStyle='#f2c443';c.fillRect(108,68,92,2);lattice(108,74,28,20);c.fillStyle='#ffdca0';c.fillRect(172,74,28,20);c.fillStyle='#fff';c.beginPath();c.arc(186,86,6,0,Math.PI);c.fill();c.fillStyle='#e8a33b';c.fillRect(181,85,10,2);
+  c.fillStyle='#3a2416';c.fillRect(140,96,30,22);for(let i=0;i<4;i++){c.fillStyle='#24305a';c.fillRect(140+i*7.5,94,6.5,14);c.fillStyle='#fff';c.font='5px DotGothic16, sans-serif';c.fillText('らーめん'[i],141.5+i*7.5,103)}
+  lantern(104,70,'拉');lantern(204,70,'麵');
+  if(Math.random()<.2)tk.steam.push({x:196,y:40,a:1});for(const s of tk.steam){s.y-=.35;s.x+=Math.sin(s.y/6)*.2;s.a-=.012;c.fillStyle=`rgba(255,255,255,${s.a*.35})`;c.beginPath();c.arc(s.x,s.y,3+(1-s.a)*5,0,7);c.fill()}tk.steam=tk.steam.filter(s=>s.a>0);c.fillStyle='#45424f';c.fillRect(193,32,6,10);
+  // 3 two-storey wooden house
+  roof(220,18,76,12,'#4a3a3a','#635050');c.fillStyle='#f1e4c8';c.fillRect(226,30,64,26);c.fillStyle='#ffd77a';c.fillRect(234,36,14,12);c.fillRect(266,36,14,12);c.fillStyle='#7a4a2c';c.fillRect(240,36,2,12);c.fillRect(272,36,2,12);
+  roof(216,54,84,12,'#4a3a3a','#635050');c.fillStyle='#8a5a3a';c.fillRect(222,66,72,52);lattice(228,74,22,18);c.fillStyle='#3a2416';c.fillRect(260,84,24,34);c.fillStyle='#b98a4e';c.fillRect(271,98,2,4);
+  // 4 shrine
+  c.fillStyle='#2d2a20';c.fillRect(304,58,140,60);c.fillStyle='#3d5a3a';c.fillRect(304,58,140,60);for(let i=0;i<10;i++){c.fillStyle='#2f4a2e';c.beginPath();c.arc(310+i*15,60,9,0,7);c.fill()}
+  c.fillStyle='#b8b2a2';c.fillRect(362,100,24,18);
+  c.fillStyle='#3f7a6a';c.beginPath();c.moveTo(332,74);c.quadraticCurveTo(352,70,356,56);c.lineTo(392,56);c.quadraticCurveTo(396,70,416,74);c.closePath();c.fill();c.fillStyle='#2f5c50';c.fillRect(340,72,68,3);
+  c.fillStyle='#d8322c';c.fillRect(346,75,4,25);c.fillRect(398,75,4,25);c.fillStyle='#7a4a2c';c.fillRect(350,78,48,22);c.fillStyle='#f6efe0';c.fillRect(356,82,36,12);c.fillStyle='#f2c443';c.beginPath();c.arc(374,79,3,0,7);c.fill();c.fillStyle='#f6efe0';c.fillRect(373,82,2,12);
+  c.fillStyle='#5a3a2a';c.fillRect(364,94,20,6);
+  // 5 konbini
+  c.fillStyle='#f4f6fb';c.fillRect(452,46,96,72);c.fillStyle='#1C49FF';c.fillRect(452,46,96,8);c.fillStyle='#7bc24f';c.fillRect(452,54,96,3);c.fillStyle='#F6DE27';c.fillRect(452,57,96,3);
+  c.fillStyle='#17203a';c.font='8px "Pixelify Sans", monospace';c.textAlign='center';c.fillText('SPEAK MART',500,70);c.textAlign='left';
+  c.fillStyle='#bfe6ff';c.fillRect(458,76,84,40);c.fillStyle='#e8ecf5';for(let r=0;r<3;r++)c.fillRect(462,84+r*10,36,2);for(let i=0;i<8;i++){c.fillStyle=['#e0483e','#f2c443','#7bc24f','#ff6fb5'][i%4];c.fillRect(463+i*4,80+(i%3)*10,3,4)}
+  c.fillStyle='#9fd0f0';c.fillRect(508,80,30,36);c.fillStyle='#fff';c.fillRect(522,80,2,36);
+  // 6 karaoke
+  c.fillStyle='#2a1d4a';c.fillRect(556,0,84,118);for(let wy=8;wy<104;wy+=12)for(let wx=562;wx<634;wx+=12)if(((wx*7+wy*3)>>2)%3){c.fillStyle=((wx+wy+Math.floor(t))%9)?['#ff6fb5','#5ef0ff','#ffd77a'][(wx+wy)%3]:'#3d2f66';c.fillRect(wx,wy,6,7)}
+  c.fillStyle='#0b0820';c.fillRect(616,10,16,66);c.fillStyle='#ff6fb5';c.globalAlpha=.75+.25*Math.sin(t*6);c.font='12px DotGothic16, sans-serif';c.textAlign='center';[...'カラオケ'].forEach((ch,i)=>c.fillText(ch,624,24+i*15));c.globalAlpha=1;c.textAlign='left';
+  c.fillStyle='#17203a';c.fillRect(578,94,26,24);c.fillStyle='#5ef0ff';c.fillRect(578,92,26,2);
+  // 7 house + vending
+  roof(652,40,104,14,'#3b4256','#525a73');c.fillStyle='#e9dcc0';c.fillRect(658,54,92,64);lattice(666,62,30,20);lattice(712,62,30,20);c.fillStyle='#3a2416';c.fillRect(700,90,20,28);
+  // ground: sidewalks, road, crosswalk, shrine path
+  c.fillStyle='#4a4560';c.fillRect(0,118,TK_W,40);c.fillRect(0,222,TK_W,36);c.fillStyle='rgba(255,255,255,.06)';for(let x=0;x<TK_W;x+=12){c.fillRect(x,118,1,40);c.fillRect(x,222,1,36)}for(let y=130;y<158;y+=12)c.fillRect(0,y,TK_W,1);for(let y=234;y<258;y+=12)c.fillRect(0,y,TK_W,1);
+  c.fillStyle='#2b2a3a';c.fillRect(0,158,TK_W,64);c.fillStyle='#3a394c';c.fillRect(0,158,TK_W,2);c.fillRect(0,220,TK_W,2);c.fillStyle='#F6DE27';for(let x=0;x<TK_W;x+=24)c.fillRect(x,189,12,2);
+  c.fillStyle='rgba(255,255,255,.85)';for(let y=162;y<218;y+=8)c.fillRect(230,y,60,5);
+  c.fillStyle='#b8b2a2';for(let y=120;y<158;y+=8)c.fillRect(364,y,20,6);
+  // underpass exit (stairs up)
+  c.fillStyle='#9aa0b8';c.fillRect(26,186,32,26);for(let i=0;i<6;i++){const v=Math.round(160-i*22);c.fillStyle=`rgb(${v},${v-12},${v+18})`;c.fillRect(29,208-i*3.6,26,3.6)}c.fillStyle='#e8ecf5';c.fillRect(27,186,1,26);c.fillRect(56,186,1,26);
+  c.fillStyle='#d8322c';c.fillRect(24,176,2,24);c.fillRect(58,176,2,24);c.fillStyle='#17203a';c.fillRect(20,172,44,3);c.fillStyle='#e8433b';c.fillRect(21,175,42,2);c.fillRect(24,180,36,2);
+  c.fillStyle='#17203a';c.fillRect(30,164,24,8);c.fillStyle='#F6DE27';c.font='6px DotGothic16, "Noto Sans TC", sans-serif';c.textAlign='center';c.fillText('↓ 台灣',42,170);c.textAlign='left';
+  // river
+  c.fillStyle='#8a8fa6';c.fillRect(0,256,TK_W,4);c.fillStyle='#1b2b55';c.fillRect(0,260,TK_W,40);c.fillStyle='rgba(120,170,255,.35)';for(let i=0;i<30;i++){const x=(i*61+t*12)%TK_W;c.fillRect(x,266+(i*7)%28,10,1)}
+  c.fillStyle='rgba(255,111,181,.25)';for(const x of [104,204,624])c.fillRect(x-3,268,6,20);
+  c.fillStyle='#d8322c';for(let x=0;x<TK_W;x+=20)c.fillRect(x,250,2,8);c.fillRect(0,250,TK_W,2);
+  return lantern}
+function drawTokyo(now){if(!tk)return;requestAnimationFrame(drawTokyo);const dt=Math.min(.05,(now-tk.last)/1000);tk.last=now;tkUpdate(dt);if(!tk)return;
+  const c=$('#tkCv').getContext('2d'),t=(now-tk.t0)/1000;c.imageSmoothingEnabled=false;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,TKV_W,TKV_H);
+  c.save();c.translate(-Math.round(tk.camx),-Math.round(tk.camy));const lantern=tkBuildings(c,t);
+  // depth-sorted objects
+  const objs=[];for(const [x,y] of TK_TREES)objs.push([y,()=>tkSakura(c,x,y,t)]);
+  objs.push([162,()=>{c.fillStyle='#d8322c';c.fillRect(352,112,6,50);c.fillRect(394,112,6,50);c.fillRect(348,124,56,4);c.fillStyle='#17203a';c.fillRect(340,106,72,4);c.fillStyle='#e8433b';c.fillRect(342,110,68,4);c.fillStyle='#17203a';c.fillRect(368,114,16,10);c.fillStyle='#F6DE27';c.font='6px DotGothic16, sans-serif';c.textAlign='center';c.fillText('神社',376,121);c.textAlign='left'}]);
+  for(const x of [320,420])objs.push([174,()=>{c.fillStyle='#9a9484';c.fillRect(x+2,150,6,24);c.fillRect(x-1,148,12,4);c.fillStyle='#ffd77a';c.fillRect(x+3,155,4,5);c.fillStyle='#7a7466';c.fillRect(x,170,10,4)}]);
+  objs.push([150,()=>{for(const [x,col] of [[652,'#d8322c'],[672,'#1C49FF']]){c.fillStyle=col;c.fillRect(x,122,18,28);c.fillStyle='#bfe6ff';c.fillRect(x+2,125,14,10);c.fillStyle='#ffe066';for(let i=0;i<4;i++)c.fillRect(x+2+i*4,138,2,2);c.fillStyle='rgba(191,230,255,.15)';c.fillRect(x-2,120,22,32)}}]);
+  for(const n of tk.npcs)objs.push([n.y,()=>{if(n.cat)tkCat(c,n.x,n.y,t);else tkPerson(c,n.x,n.y,n.look,t,tk.p.x<n.x?-1:1);
+    if(!n.done||tk.talking===n){const by=n.y-(n.cat?22:42)+Math.round(Math.sin(t*4)*1.5);c.fillStyle=n.star?'#ff6fb5':'#fff';c.fillRect(n.x-5,by,10,9);c.fillRect(n.x-1,by+9,2,2);c.fillStyle=n.star?'#fff':'#17203a';c.font='7px "Pixelify Sans", monospace';c.textAlign='center';c.fillText(tk.talking===n?'…':'!',n.x,by+7);c.textAlign='left'}}]);
+  const p=tk.p;objs.push([p.y,()=>{const bob=p.moving&&Math.floor(t*8)%2?1:0;c.fillStyle='rgba(0,0,0,.3)';c.fillRect(Math.round(p.x)-7,Math.round(p.y)-1,14,2);
+    try{const ps=msprite(S.cls);c.save();c.translate(Math.round(p.x),0);c.scale(p.face,1);c.drawImage(ps,-12,Math.round(p.y)-24-bob,24,24);c.restore()}catch{}}]);
+  objs.sort((a,b)=>a[0]-b[0]);for(const o of objs)o[1]();
+  // lantern garland across the street
+  c.strokeStyle='#17203a';c.lineWidth=1;c.beginPath();for(let x=0;x<=TK_W;x+=4)c.lineTo(x,104+Math.sin(x/120*Math.PI)*-6+((x%120)/120)*0);c.stroke();
+  for(let x=10;x<TK_W;x+=30){const y=104-Math.sin(x/120*Math.PI)*6;c.fillStyle=(x/30|0)%2?'#e8433b':'#fff3d6';c.beginPath();c.ellipse(x,y+5,3,4,0,0,7);c.fill()}
+  for(const q of tk.petals){q.y+=q.v/60;q.x+=Math.sin(t*2+q.s)*.4-.25;if(q.y>TK_H||q.x<-4){q.y=-4;q.x=Math.random()*TK_W}c.fillStyle='#ffc8de';c.fillRect(q.x,q.y,2,1)}
+  if(tk.target){c.strokeStyle='rgba(255,111,181,.8)';c.beginPath();c.ellipse(tk.target.x,tk.target.y,5,2,0,0,7);c.stroke()}
+  c.restore();
+  c.fillStyle='rgba(11,8,32,.7)';c.fillRect(0,0,TKV_W,14);c.fillStyle='#ff6fb5';c.font='8px "Pixelify Sans", monospace';c.fillText('HIDDEN STAGE・TOKYO',6,10);c.fillStyle='#fff';c.textAlign='right';c.font='7px DotGothic16, "Noto Sans TC", sans-serif';c.fillText(tk.got?'🎌 折扣已取得・自由逛逛':'找穿粉紅和服的路人 ✿',TKV_W-6,10);c.textAlign='left'}
 /* ---------- input ---------- */
 const KEYMAP={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0],W:[0,-1],S:[0,1],A:[-1,0],D:[1,0]};
 $('#qClose').onclick=()=>{if(S&&S.talk)closeTalk();refreshQ()};
