@@ -335,8 +335,8 @@ html,body{touch-action:manipulation}
         <p class="sub">今年，開口把年獸打回去！</p>
         <div id="chBanner" hidden></div>
         <ul class="rules">
-          <li><b>目標：</b>打倒怪獸、跟 3 個人聊天、加速集氣（集氣越高折扣越高，最高現折 1200 元）。</li>
-          <li><b>加速集氣：</b>開場和最後 30 秒各跳出一次，5 秒內狂按按鈕，集氣條會一直累積。</li>
+          <li><b>目標：</b>打倒怪獸、跟 3 個人用英文聊天，撐到最後打倒年獸！</li>
+          <li><b>獎勵：</b><b>2 分鐘內沒被抓到（或提早打倒年獸），就解鎖 Speak 14 天免費試用</b>，不用留 email、不綁信用卡。</li>
           <li><b>Speak HQ：</b>回血、複習錯題。</li>
         </ul>
       </div>
@@ -430,11 +430,11 @@ html,body{touch-action:manipulation}
     </div>
     <div class="col">
       <div class="lead" id="lead">
-        <h3 id="leadHead">保留 Speak 折扣</h3>
-        <b id="leadTitle"></b>
-        <p id="leadTxt"></p>
-        <form class="leadform" id="leadForm"><input id="leadEmail" type="email" inputmode="email" autocomplete="email" placeholder="your@email.com" required aria-label="Email"><button class="btn go" id="leadBtn" type="submit">寄折扣給我</button></form>
-        <small id="leadNote">會開一個新分頁，留下 email 我們就把折扣寄給你。</small>
+        <h3 id="leadHead">🎁 遊戲獎勵</h3>
+        <b id="leadTitle">Speak 14 天免費試用</b>
+        <p id="leadTxt">不用留 email、不綁信用卡，點一下就解鎖。</p>
+        <a class="btn go" id="trialBtn" target="_blank" rel="noopener">立即解鎖 14 天免費試用 ↗</a>
+        <small id="leadNote">會開一個新分頁，直接開始試用。</small>
       </div>
     </div>
   </section>
@@ -449,7 +449,7 @@ const LOGO_IMG={w:new Image(),v:new Image()};LOGO_IMG.w.src=LOGO_WORD;LOGO_IMG.v
 /* ---------- 加速集氣 (charge) ----------
    開場與最後 30 秒各跳一次（第 20、95 秒），每次 5 秒連按，累積。
    折扣門檻（總集氣下數 → 現折）：0 下 900、10 下 1000、30 下 1100、55 下 1200。 */
-const CHARGE_AT=[20000,95000],CHARGE_MS=5000,HOUSE_BONUS=5;
+const CHARGE_AT=[],CHARGE_MS=5000,HOUSE_BONUS=5;
 /* 手機（觸控）連點比較容易，門檻各多 5 下 */
 const TOUCH=(()=>{try{return matchMedia('(pointer:coarse)').matches}catch{return false}})(),TX=TOUCH?5:0;
 const TIERS=[[0,900],[14+TX,1000],[34+TX,1100],[59+TX,1200]],CHARGE_MAX=59+TX;
@@ -826,7 +826,7 @@ function buildLayout(key){
 const HQ_HELLO={"overtime": "晚上九點還沒下班？我要哭了。", "mom": "今天就是你的時間，歡迎光臨。", "kid": "叔叔我在你這年紀的時候，也是這麼開心的。", "grad": "狗先坐下。對，包含你。", "engineer": "分紅入帳了？先別急著買機票，你連 \"upgrade\" 都還不會。", "office": "嗨，今天又逃過 small talk 了嗎？", "retiree": "叔叔好！聽說你在公園下棋輸給外國人？", "band": "剛剛前面的人手機錄影有遮到你嗎？", "kpop": "要跟我一起隨機舞蹈嗎？"};
 const CREW=[
  {id:'explorer',spr:'explorer',name:'Catcher',tag:'CATCHER',tx:4,ty:6,line:'嗨！我是 Catcher，受傷了找我回血。',skill:'抓提示',patrol:[[4,6],[4,8],[5,9],[3,8]]},
- {id:'coach',spr:'coach',name:'Trainer',tag:'TRAINER',tx:8,ty:7,line:'我是 Trainer，錯的題目我陪你再練一次！',skill:'加油 +15 集氣',patrol:[[8,7],[9,7],[9,8],[7,8]]},
+ {id:'coach',spr:'coach',name:'Trainer',tag:'TRAINER',tx:8,ty:7,line:'我是 Trainer，錯的題目我陪你再練一次！',skill:'陪你練習',patrol:[[8,7],[9,7],[9,8],[7,8]]},
  {id:'mentor',spr:'mentor',name:'Planner',tag:'PLANNER',tx:13,ty:6,line:'我是 Planner，大螢幕上是大家在練英文的即時數據！',skill:'看答案',patrol:[[13,6],[15,6],[14,5],[12,6]]},
  {id:'scholar',spr:'scholar',name:'Leader',tag:'LEADER',tx:16,ty:9,line:'我是 Leader，加油，你已經比昨天更敢開口了！',skill:'聽發音',patrol:[[16,9],[16,10],[14,10],[15,9]]}
 ];
@@ -1206,7 +1206,7 @@ function drawFood(){$('#foodPill').textContent='攤位 '+S.foods.size+'/'+(STALL
 function renderGoals(){if(!S)return;const el=$('#goals');el.innerHTML='';
   const h=document.createElement('div');h.className='gh';h.textContent='目標';el.append(h);
   const total=LEVELS.reduce((a,l)=>a+(l.boss?MONS.nian.hp:l.list.length),0);
-  const items=[['怪獸＋年獸',Math.min(S.goalKills||0,total),total,'白天、下午的怪獸和夜晚的年獸，全部加起來'],['聊天',Math.min(S.chats,3),3,'跟 3 個人用英文聊天（含房子裡的人）'],['集氣',Math.min(chargeRaw(),CHARGE_MAX),CHARGE_MAX,'開場和最後 30 秒各有一次加速集氣，集氣越高折扣越高','NT$'+discountFor(chargeRaw())]];
+  const items=[['怪獸＋年獸',Math.min(S.goalKills||0,total),total,'白天、下午的怪獸和夜晚的年獸，全部加起來'],['聊天',Math.min(S.chats,3),3,'跟 3 個人用英文聊天（含房子裡的人）']];
   for(const [t,n,m,full,lab] of items){const d=document.createElement('div');d.className='goal'+(n>=m?' done':'');d.title=full;const gt=document.createElement('div');gt.className='gt';const sp=document.createElement('span');sp.textContent=(n>=m?'✓ ':'')+t;const bb=document.createElement('b');bb.textContent=lab||n+'/'+m;gt.append(sp,bb);
     const gb=document.createElement('div');gb.className='gb';const i=document.createElement('i');i.style.width=Math.round(n/m*100)+'%';gb.append(i);d.append(gt,gb);el.append(d)}}
 function drawGoal(){renderGoals();const g=$('#goalPill');
@@ -1543,7 +1543,7 @@ function drawCat(c,now){const x=Math.round(c.x-camx),y=Math.round(c.y-camy),w=Ma
 
 
 /* ---------- enterable buildings + hidden coupon quest ---------- */
-const PROMO={title:'Speak 最高現折 1200 元'};
+const PROMO={title:'Speak 14 天免費試用'};
 function catOf(l){l=(l||'').toUpperCase();if(/SUSHI|ROOFTOP|TEA HOUSE|NOODLES|BAKERY|COFFEE|BISTRO|CAFE|RAMEN|BREAKFAST|COOKING|FOOD/.test(l))return'food';if(/MART|MARKET|TOY|PET|PRINT|BOOKS|DUTY|WATCH|CAR|FLOWERS|CAMERA|MERCH|RECORDS|GUITARS|PHOTO/.test(l))return'shop';if(/HOME|DORM|APARTMENT|HOTEL|CAMP/.test(l))return'home';return'work'}
 const GREET={food:'Welcome! Table for one?',shop:'Hi! Looking for anything special?',home:'Oh, hi! Come on in.',work:'Hello! How can I help you today?'};
 /* ---------- interiors: one room recipe per building type ---------- */
@@ -1726,16 +1726,14 @@ function houseTalk(){
   const bi=S.house.bi,b=BUILDINGS[bi],cat=catOf(b.label),has=S.coupons.has(bi),n=S.coupons.size;
   S.talk={kind:'resident',res:true};
   const parts=['「',{en:LABEL_GREET[(b.label||'').toUpperCase()]||GREET[cat]},'」 '];
-  if(!has)parts.push('他靠過來小聲說：「看到牆邊那台金色機器嗎？按下去可以偷偷集氣 +'+HOUSE_BONUS+'，折扣會更高喔。」');
-  else parts.push('（這裡的集氣機你已經按過了。）');
-  dlg(S.house.npc.title,parts,[{label:S.house.npc.done?'已經聊過了':'用英文聊聊',disabled:S.house.npc.done,on:()=>{closeTalk();openFolk(S.house.npc)}},{label:has?'已經集氣過了':'按下集氣機（+'+HOUSE_BONUS+'）',cls:'main',disabled:has,on:collectCoupon},{label:'離開',on:closeTalk}]);
+  dlg(S.house.npc.title,parts,[{label:S.house.npc.done?'已經聊過了':'用英文聊聊',disabled:S.house.npc.done,on:()=>{closeTalk();openFolk(S.house.npc)}},{label:'離開',on:closeTalk}]);
 }
 function collectCoupon(){
   if(!S.house)return;const bi=S.house.bi;
-  if(S.coupons.has(bi)){toast('這裡的集氣機已經按過了');return}
-  S.coupons.add(bi);S.cBonus+=HOUSE_BONUS;renderGoals();
+  if(S.coupons.has(bi)){toast('🎵 練習機：Keep speaking!');return}
+  S.coupons.add(bi);
   heartBurst(S.house.mach.x,S.house.mach.y-14,8,'#f2c443');
-  toast('偷偷集氣 +'+HOUSE_BONUS+'！目前可折 NT$'+discountFor(chargeRaw()),2200);
+  toast('🎵 Speak 練習機：Practice makes perfect!',2200);
   if(S.talk&&S.talk.res)houseTalk();
 }
 
@@ -2232,7 +2230,6 @@ function loop(t){
 function end(win,reason){
   if(!S.running)return;S.running=false;if(S.battle)endBattle();if(S.talk)closeTalk();if(dict&&dict.active())dict.stop().catch(()=>{});
   $('#final10').hidden=true;$('#timer').classList.remove('final');
-  if(!S.cBursts){openCharge(true,()=>endScreen(win,reason));return}
   endScreen(win,reason);
 }
 function endScreen(win,reason){
@@ -2249,8 +2246,8 @@ function endScreen(win,reason){
   else P1.textContent='這局你'+said+'。一年後'+S.future+'，你會更敢開口。';
   ep.append(P1);
   const cr=$('#chResult');cr.hidden=true;
-  if(CH){const me=chargeScore().total;cr.hidden=false;cr.textContent=me>CH.c?'🏆 你集氣 '+me+' 下，贏過 '+CH.n+' 的 '+CH.c+' 下！快把挑戰丟回去':me===CH.c?'🤝 你跟 '+CH.n+' 一樣集氣 '+me+' 下，平手！':'😤 你集氣 '+me+' 下，再 '+(CH.c-me)+' 下就贏 '+CH.n+' 了，再玩一次？'}
-  show('end');buildShare(win,ms);renderLead(win);
+  if(CH){const me=S.kills;cr.hidden=false;cr.textContent=me>CH.c?'🏆 你打倒 '+me+' 隻怪獸，贏過 '+CH.n+' 的 '+CH.c+' 隻！快把挑戰丟回去':me===CH.c?'🤝 你跟 '+CH.n+' 一樣打倒 '+me+' 隻怪獸，平手！':'😤 你打倒 '+me+' 隻，再 '+(CH.c-me)+' 隻就贏 '+CH.n+' 了，再玩一次？'}
+  show('end');buildShare(win,ms);renderLead(win||reason==='time');
 }
 $('#againBtn').onclick=()=>start(S.name);
 $('#homeBtn').onclick=()=>show('title');
@@ -2278,7 +2275,7 @@ const VERDICT={
  kpop:["你聊到偶像忘了看倒數。", "練了十句，講出兩句，偶像有笑。", "一句 Hi，夠你重播一整晚。"],
  overtime:["客戶的英文語音，你敢開兩倍速。", "英文會議跟得上，笑點慢半拍。", "一整天就 Bye 講得最順。"]};
 /* 全部通關 = 英文很好；目標完成一半以上 = 英文中等；其餘 = 英文普通 */
-function verdict(win){const tot=LEVELS.reduce((a,l)=>a+(l.boss?MONS.nian.hp:l.list.length),0),done=Math.min(S.goalKills||0,tot)/tot*3+Math.min(S.chats,3)+Math.min(3,chargeScore().total/40*3);const lv=win?0:done>=4.5?1:2;
+function verdict(win){const tot=LEVELS.reduce((a,l)=>a+(l.boss?MONS.nian.hp:l.list.length),0),done=Math.min(S.goalKills||0,tot)/tot*3+Math.min(S.chats,3);const lv=win?0:done>=3?1:2;
   return{lv,label:['英文很好','英文中等','英文普通'][lv],txt:(VERDICT[S.cls]||VERDICT.office)[lv]}}
 function cardTitle(win){return verdict(win).txt}
 function _oldTitle(win){if(win&&S.kills&&S.voiceKills>=S.kills)return'金麥克風';if(S.foods.size>=6)return'夜市美食家';if(S.chats>=8)return'夜市社交王';if(win&&S.bitten===0)return'毫髮無傷';return win?'年獸剋星':'明年再戰'}
@@ -2302,7 +2299,7 @@ function makeCard(win,ms){
   // name
   c.textBaseline='alphabetic';fit(cl.name,'900 #px "Noto Sans TC", sans-serif',112,pw-100);c.fillStyle=NAVY;c.fillText(cl.name,W/2+5,585);c.fillStyle='#fff';c.fillText(cl.name,W/2,578);
   // stats
-  const stats=[[S.kills+'','打倒怪獸'],S.voiceAll?[S.voiceAll+'','開口說英文']:[S.okAll+'','答對題數'],[chargeScore().total+'','集氣']];
+  const stats=[[S.kills+'','打倒怪獸'],S.voiceAll?[S.voiceAll+'','開口說英文']:[S.okAll+'','答對題數'],[S.chats+'','英文聊天']];
   const cw=(pw-80)/3,sx0=px+40;stats.forEach(([v,l],i)=>{const x=sx0+cw*i+cw/2;c.font='700 104px Silkscreen, monospace';c.fillStyle=NAVY;c.fillText(v,x+5,725);c.fillStyle=YEL;c.fillText(v,x,720);c.font='800 42px "Noto Sans TC", sans-serif';c.fillStyle='#fff';c.fillText(l,x,790);
     if(i){c.fillStyle='rgba(255,255,255,.55)';c.fillRect(sx0+cw*i-2,640,4,160)}});
   // speech bubble
@@ -2314,7 +2311,7 @@ function makeCard(win,ms){
   const mons=[...(S.monTypes||['goldfish','blank','fear']),'nian'];const sz=m=>m==='nian'?[130,110]:[96,96];const tot=mons.reduce((a,m)=>a+sz(m)[0],0)+(mons.length-1)*40;let mx=W/2-tot/2;
   for(const m of mons){const [w,h]=sz(m);c.drawImage(msprite(m),mx,1130-h,w,h);mx+=w+40}
   // discount
-  const d='現折 NT$'+discountFor(chargeScore().total).toLocaleString('en-US');fit(d,'900 #px "Noto Sans TC", sans-serif',72,pw-260);const dw=c.measureText(d).width+110;pbox(W/2-dw/2,1178,dw,104,YEL,DARK,8);c.fillStyle=DARK;c.textBaseline='middle';c.fillText(d,W/2,1232);c.textBaseline='alphabetic';
+  const d='🎁 Speak 14 天免費試用';fit(d,'900 #px "Noto Sans TC", sans-serif',72,pw-260);const dw=c.measureText(d).width+110;pbox(W/2-dw/2,1178,dw,104,YEL,DARK,8);c.fillStyle=DARK;c.textBaseline='middle';c.fillText(d,W/2,1232);c.textBaseline='alphabetic';
   return cv2;
 }
 function buildShare(win,ms){
@@ -2322,8 +2319,8 @@ function buildShare(win,ms){
   if(cardUrl)URL.revokeObjectURL(cardUrl);cardBlob=null;
   cv2.toBlob(b=>{if(!b)return;cardBlob=b;cardUrl=URL.createObjectURL(b);$('#shareImg').src=cardUrl},'image/png');
   const cl=CLASSES[S.cls];
-  const sc=chargeScore().total;
-  S.shareMsg='我在 Zombie Speak Run 抽到【'+cl.name+'】，集氣 '+sc+' 下拿到現折 NT$'+discountFor(sc)+'！結果是：「'+cardTitle(win)+'」'+(CH&&sc>CH.c?'（還贏了 '+CH.n+'）':'')+'你能贏我嗎？';
+  const sc=S.kills;
+  S.shareMsg='我在 Zombie Speak Run 抽到【'+cl.name+'】，打倒 '+sc+' 隻怪獸，還解鎖了 Speak 14 天免費試用！結果是：「'+cardTitle(win)+'」'+(CH&&sc>CH.c?'（還贏了 '+CH.n+'）':'')+'你能贏我嗎？';
   $('#shareText').value=S.shareMsg+' 👉 '+challengeUrl();
 }
 $('#dlCard').onclick=()=>{
@@ -2342,31 +2339,20 @@ $('#copyText').onclick=()=>{const ta=$('#shareText');
    [日期, Email, 角色, 集氣, 折扣 NT$] to the "Zombie Speak Run" sheet. */
 const SHEET_URL='https://script.google.com/macros/s/AKfycbytMI6UI4jL2W0PApDs3NWb5lCeUHJEVFto3uKzvJg6HNtt1LLXG9KQVHZZ6N3fTjuW/exec';
 function nowTW(){try{return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).format(new Date())}catch{return new Date().toISOString().slice(0,16).replace('T',' ')}}
-function renderLead(win){
-  const cs=chargeScore(),d=discountFor(cs.total);
-  $('#leadTitle').textContent='Speak 現折 NT$'+d;
-  $('#leadTxt').textContent='你總共集氣 '+cs.total+' 下，解鎖現折 NT$'+d+'！留下 email，我們會在 2027/01/05 把折扣連結寄給你。';
-  const note=$('#leadNote'),btn=$('#leadBtn'),inp=$('#leadEmail');note.className='';btn.disabled=false;btn.textContent='寄折扣給我';inp.disabled=false;
-  note.textContent=SHEET_URL?'只用來寄折扣，不會拿去做別的事。':'（測試中：email 還不會真的送出）';
-}
-$('#leadForm').addEventListener('submit',async e=>{e.preventDefault();
-  const inp=$('#leadEmail'),note=$('#leadNote'),btn=$('#leadBtn'),email=inp.value.trim();
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){note.className='err';note.textContent='email 格式好像不對，再檢查一下';return}
-  const cs=chargeScore(),d=discountFor(cs.total);
-  if(!SHEET_URL){note.className='err';note.textContent='表單還沒接上，請截圖這個畫面保留紀錄。';return}
-  btn.disabled=true;btn.textContent='送出中…';
-  try{await fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({date:nowTW(),email,role:CLASSES[S.cls].name,charge:String(cs.total),discount:String(d)})});
-    note.className='ok';note.textContent='收到了！2027/01/05 會把 NT$'+d+' 折扣連結寄到 '+email;btn.textContent='已送出 ✓';inp.disabled=true}
-  catch{btn.disabled=false;btn.textContent='寄折扣給我';note.className='err';note.textContent='送出失敗，請檢查網路再試一次'}
-});
+// 14 天免費試用連結：填上後結算畫面的按鈕就會直接打開
+const TRIAL_URL='';
+function renderLead(ok){const a=$('#trialBtn');a.hidden=!ok;$('#leadNote').hidden=!ok;$('#leadHead').textContent=ok?'🎁 成功解鎖':'🎁 差一點！';
+  $('#leadTxt').textContent=ok?'不用留 email、不綁信用卡，點一下就解鎖。':'2 分鐘內不要被抓到，就能解鎖 Speak 14 天免費試用（不綁信用卡），再挑戰一次！';
+  if(TRIAL_URL)a.href=TRIAL_URL;else a.removeAttribute('href')}
+$('#trialBtn').addEventListener('click',e=>{if(!TRIAL_URL){e.preventDefault();toast('試用連結準備中，請稍後再試')}});
 
 $('#shareCh').onclick=async()=>{const url=challengeUrl(),msg=S.shareMsg||$('#shareText').value;
   if(navigator.share){try{const data={text:msg,url};if(cardBlob){const f=[new File([cardBlob],'zombie-speak-run.png',{type:'image/png'})];if(navigator.canShare&&navigator.canShare({files:f}))data.files=f}await navigator.share(data);return}catch(e){if(e&&e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(msg+' 👉 '+url);$('#shareNote').textContent='已複製挑戰文字和連結，貼給朋友吧！'}catch{const ta=$('#shareText');ta.focus();ta.select();$('#shareNote').textContent='已選取挑戰文字，按複製貼給朋友。'}};
 
 /* ---------- challenge link ---------- */
-function challengeUrl(){const q=new URLSearchParams({c:String(chargeScore().total),r:S.cls,n:(S.name||'').slice(0,12)});return SITE+'?'+q}
-if(CH){const b=$('#chBanner');b.hidden=false;b.textContent='🔥 '+CH.n+(CH.r&&CLASSES[CH.r]?'（'+CLASSES[CH.r].name+'）':'')+' 集氣 '+CH.c+' 下、拿到現折 NT$'+discountFor(CH.c)+'，你能贏嗎？'}
+function challengeUrl(){const q=new URLSearchParams({c:String(S.kills),r:S.cls,n:(S.name||'').slice(0,12)});return SITE+'?'+q}
+if(CH){const b=$('#chBanner');b.hidden=false;b.textContent='🔥 '+CH.n+(CH.r&&CLASSES[CH.r]?'（'+CLASSES[CH.r].name+'）':'')+' 打倒了 '+CH.c+' 隻怪獸，你能贏嗎？'}
 
 (function(){const lead=$('#lead'),sub=$('#endSub'),share=$('#share'),chr=$('#chResult'),col2=lead.parentElement;sub.after(lead);col2.prepend(chr,share)})();
 /* ---------- role list on title ---------- */
