@@ -2274,7 +2274,7 @@ let cardBlob=null,cardUrl=null,downloadsApi=null;
 use('downloads').then(d=>{downloadsApi=d;if(!d&&!window.claude){$('#shareNote').textContent='圖卡可以直接貼到 Threads、IG 限動。';return}if(!d){$('#dlCard').hidden=true;$('#shareNote').textContent='這裡不能直接下載，請長按（或右鍵）圖卡另存。'}});
 function wrapText(c,text,x,y,maxW,lh){let line='',yy=y;for(const ch of [...text]){const t=line+ch;if(c.measureText(t).width>maxW&&line){c.fillText(line,x,yy);line=ch;yy+=lh}else line=t}if(line)c.fillText(line,x,yy);return yy+lh}
 const VERDICT={
- engineer:["你一開口，面試官開始自我介紹", "英文 meeting 不再〈開不了口〉，至少會說 LGTM", "英文講到一半 404，〈不能說的秘密〉是你其實很努力"],
+ engineer:["你一開口，面試官開始自我介紹", "英文 meeting 不再〈開不了口〉，至少會說 LGTM", "最美的不是下雨，是曾經開口說英文的你"],
  kid:["用英文說完喜歡，〈戀愛ing〉正式開始", "聊了三句、約到下次，曖昧剛剛好", "一句 Hi，夠你回味到畢業"],
  office:["總部說，下場會議也你主持", "老闆英文講很快，你還是〈倔強〉地跟上了", "練了三遍 Hi，第四遍終於開麥"],
  grad:["你一開口，狗真的坐下了", "狗跑了三圈，你聊了兩句", "被狗拖著走，順便說了聲 Hi"],
