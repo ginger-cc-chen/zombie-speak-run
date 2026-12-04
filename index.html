@@ -407,14 +407,11 @@ html,body{touch-action:manipulation}
 #tokyo .ticket b{font-size:18px;color:#d6337f}
 #tokyo .ticket small{font-size:12px;color:#5b4a66}
 #tokyo .tkwrap{position:relative}
-#tokyo .tkpad{display:none;position:absolute;right:8px;bottom:8px;width:126px;height:126px;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:2px;touch-action:none;user-select:none;-webkit-user-select:none}
-#tokyo .tkpad button{padding:0;border:2px solid rgba(10,15,28,.8);background:rgba(255,248,236,.6);color:#17203a;font:700 18px/1 sans-serif;border-radius:10px;touch-action:none;-webkit-tap-highlight-color:transparent}
-#tokyo .tkpad button.on{background:rgba(255,111,181,.9);color:#fff}
-#tokyo .tkpad .u{grid-area:1/2}#tokyo .tkpad .l{grid-area:2/1}#tokyo .tkpad .r{grid-area:2/3}#tokyo .tkpad .d{grid-area:3/2}
-@media (max-width:700px),(pointer:coarse){#tokyo .tkpad{display:grid}}
+#tokyo .tkd{--padT:8px;--padB:8px;--padMid:50%}
+.dpad2,.dpad2 *,#tokyo .tkwrap,#tokyo .tkwrap *,#stage,#stage *{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 </style>
 <section id="tokyo" hidden role="dialog" aria-label="隱藏關卡：東京">
-  <div class="tkbox"><div class="tkwrap"><canvas id="tkCv" width="320" height="240"></canvas><div class="tkpad" id="tkPad" aria-label="方向鍵"><button type="button" class="u" data-k="ArrowUp" aria-label="上">▲</button><button type="button" class="l" data-k="ArrowLeft" aria-label="左">◀</button><button type="button" class="r" data-k="ArrowRight" aria-label="右">▶</button><button type="button" class="d" data-k="ArrowDown" aria-label="下">▼</button></div></div>
+  <div class="tkbox"><div class="tkwrap"><canvas id="tkCv" width="320" height="240"></canvas><div class="dpad2 tkd" id="tkPad" aria-label="方向鍵"><button type="button" data-k="ArrowUp" class="du" aria-label="上">▲</button><button type="button" data-k="ArrowLeft" class="dl" aria-label="左">◀</button><button type="button" data-k="ArrowRight" class="dr" aria-label="右">▶</button><button type="button" data-k="ArrowDown" class="dd" aria-label="下">▼</button></div></div>
     <div class="tkdlg"><div class="tkname" id="tkName">TOKYO・東京の通行人</div><div class="tktxt" id="tkTxt"></div><div id="tkTicket" hidden></div><div class="tkbtns" id="tkBtns"></div></div>
   </div>
 </section>
@@ -2014,6 +2011,8 @@ for(const b of document.querySelectorAll('#dpad button')){const k=b.dataset.k;
   const off=()=>{if(S)S.keys.delete(k);b.classList.remove('on')};
   b.addEventListener('pointerdown',on);for(const ev of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,off);b.addEventListener('contextmenu',e=>e.preventDefault())}
 addEventListener('blur',()=>{if(S)S.keys.clear()});
+for(const b of document.querySelectorAll('.dpad2 button'))b.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
+document.addEventListener('selectstart',e=>{const t=e.target&&(e.target.closest?e.target:e.target.parentElement);if(t&&t.closest('.dpad2,#tokyo .tkwrap,#stage'))e.preventDefault()});
 function walkTo(tx,ty){S.target={x:tx*TS+8,y:ty*TS+11};S.pfield=bfs(tx,ty)}
 cv.addEventListener('pointerdown',e=>{
   if(!S||!S.running||S.transition||S.battle)return;
