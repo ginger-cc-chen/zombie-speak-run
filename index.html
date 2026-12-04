@@ -406,9 +406,15 @@ html,body{touch-action:manipulation}
 #tokyo .ticket{border:3px dashed #d6337f;background:#fff0f7;padding:10px 12px;display:grid;gap:2px}
 #tokyo .ticket b{font-size:18px;color:#d6337f}
 #tokyo .ticket small{font-size:12px;color:#5b4a66}
+#tokyo .tkwrap{position:relative}
+#tokyo .tkpad{display:none;position:absolute;right:8px;bottom:8px;width:126px;height:126px;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:2px;touch-action:none;user-select:none;-webkit-user-select:none}
+#tokyo .tkpad button{padding:0;border:2px solid rgba(10,15,28,.8);background:rgba(255,248,236,.6);color:#17203a;font:700 18px/1 sans-serif;border-radius:10px;touch-action:none;-webkit-tap-highlight-color:transparent}
+#tokyo .tkpad button.on{background:rgba(255,111,181,.9);color:#fff}
+#tokyo .tkpad .u{grid-area:1/2}#tokyo .tkpad .l{grid-area:2/1}#tokyo .tkpad .r{grid-area:2/3}#tokyo .tkpad .d{grid-area:3/2}
+@media (max-width:700px),(pointer:coarse){#tokyo .tkpad{display:grid}}
 </style>
 <section id="tokyo" hidden role="dialog" aria-label="隱藏關卡：東京">
-  <div class="tkbox"><canvas id="tkCv" width="320" height="240"></canvas>
+  <div class="tkbox"><div class="tkwrap"><canvas id="tkCv" width="320" height="240"></canvas><div class="tkpad" id="tkPad" aria-label="方向鍵"><button type="button" class="u" data-k="ArrowUp" aria-label="上">▲</button><button type="button" class="l" data-k="ArrowLeft" aria-label="左">◀</button><button type="button" class="r" data-k="ArrowRight" aria-label="右">▶</button><button type="button" class="d" data-k="ArrowDown" aria-label="下">▼</button></div></div>
     <div class="tkdlg"><div class="tkname" id="tkName">TOKYO・東京の通行人</div><div class="tktxt" id="tkTxt"></div><div id="tkTicket" hidden></div><div class="tkbtns" id="tkBtns"></div></div>
   </div>
 </section>
@@ -1884,6 +1890,9 @@ function exitTokyo(){$('#tokyo').hidden=true;tk=null;if(!S)return;S.tokyoOn=fals
 const TK_KEYS={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0],W:[0,-1],S:[0,1],A:[-1,0],D:[1,0]};
 addEventListener('keydown',e=>{if(!tk)return;if(TK_KEYS[e.key]){e.preventDefault();tk.keys.add(e.key);tk.target=null;tk.goNpc=null}});
 addEventListener('keyup',e=>{if(tk)tk.keys.delete(e.key)});
+for(const b of document.querySelectorAll('#tkPad button')){const k=b.dataset.k,off=()=>{b.classList.remove('on');if(tk)tk.keys.delete(k)};
+  b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(!tk)return;try{b.setPointerCapture(e.pointerId)}catch{}b.classList.add('on');tk.keys.add(k);tk.target=null;tk.goNpc=null});
+  for(const ev of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,off);b.addEventListener('contextmenu',e=>e.preventDefault())}
 $('#tkCv').addEventListener('pointerdown',e=>{if(!tk)return;const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*TKV_W+tk.camx,y=(e.clientY-r.top)/r.height*TKV_H+tk.camy;
   let hit=null;for(const n of tk.npcs)if(Math.abs(n.x-x)<12&&y>n.y-30&&y<n.y+6)hit=n;
   if(hit){tk.goNpc=hit;tk.target={x:hit.x+(tk.p.x<hit.x?-14:14),y:hit.y+4}}else{tk.goNpc=null;tk.target={x,y}}});
