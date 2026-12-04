@@ -2274,18 +2274,18 @@ let cardBlob=null,cardUrl=null,downloadsApi=null;
 use('downloads').then(d=>{downloadsApi=d;if(!d&&!window.claude){$('#shareNote').textContent='圖卡可以直接貼到 Threads、IG 限動。';return}if(!d){$('#dlCard').hidden=true;$('#shareNote').textContent='這裡不能直接下載，請長按（或右鍵）圖卡另存。'}});
 function wrapText(c,text,x,y,maxW,lh){let line='',yy=y;for(const ch of [...text]){const t=line+ch;if(c.measureText(t).width>maxW&&line){c.fillText(line,x,yy);line=ch;yy+=lh}else line=t}if(line)c.fillText(line,x,yy);return yy+lh}
 const VERDICT={
- engineer:["你一開口，面試官開始自我介紹。", "英文文件，你敢不開 AI 就看原文。", "忘了叫什麼，先說 this thing。"],
- kid:["借支筆而已，聊到一起放學。", "聊了三句，有約到下次。", "一句 Hi，夠你回味到畢業。"],
- office:["總部說下場也你主持。", "漏聽兩句，還接得上一句。", "練了三遍 Hi，第四遍終於開麥。"],
- grad:["你一開口，狗還真的坐下了。", "狗跑了三圈，你聊了兩句。", "狗把你拖過去，你順便說了聲 Hi。"],
- mom:["媽用英文聊到對方拿出全家福。", "媽借到傘，剛剛誰叫她別問？", "媽用英文問到廁所，全家得救。"],
- retiree:["你問個路，當地人把你拉進群組。", "問了兩次，這次知道往哪走。", "叔叔練了一路，終於說了聲 Excuse me。"],
- band:["跟外國團員聊到開始收器材。", "副歌會兩句，隔壁剛好也只會這兩句。", "只會唱 Oh，剛好每首都有。"],
- kpop:["你聊到偶像忘了看倒數。", "練了十句，講出兩句，偶像有笑。", "一句 Hi，夠你重播一整晚。"],
- overtime:["客戶的英文語音，你敢開兩倍速。", "英文會議跟得上，笑點慢半拍。", "一整天就 Bye 講得最順。"]};
-/* 全部通關 = 英文很好；目標完成一半以上 = 英文中等；其餘 = 英文普通 */
+ engineer:["你一開口，面試官開始自我介紹", "英文文件不開 AI，這才叫〈倔強〉", "單字忘了先說 this thing，愛要勇敢說出口"],
+ kid:["一句英文吹起〈告白氣球〉，放學一起走", "聊了三句、約到下次，曖昧剛剛好", "一句 Hi，夠你回味到畢業"],
+ office:["總部說，下場會議也你主持", "漏聽兩句還接得上，職場〈小幸運〉", "練了三遍 Hi，第四遍終於開麥"],
+ grad:["你一開口，狗真的坐下了", "狗跑了三圈，你聊了兩句", "被狗拖著走，順便說了聲 Hi"],
+ mom:["媽用英文聊到對方拿出全家福", "媽借到傘，誰說要〈晴天〉才能出門", "媽用英文問到廁所，全家得救"],
+ retiree:["問個路，被當地人拉進群組", "問了兩次，這次知道往哪走", "練了一路，終於說出 Excuse me，〈勇氣〉滿分"],
+ band:["跟外國團員聊到開始收器材，安可！", "副歌只會兩句，隔壁剛好也只會這兩句", "只會唱 Oh，剛好每首都有"],
+ kpop:["聊到偶像，忘了看倒數", "練了十句講出兩句，偶像有笑", "一句 Hi，夠你重播一整晚"],
+ overtime:["客戶的英文語音，你敢開兩倍速", "英文會議跟得上，笑點慢半拍", "一整天就 Bye 講得最順"]};
+/* 打倒年獸 = 年獸剋星；目標完成一半以上 = 街頭常客；其餘 = 最佳勇氣獎 */
 function verdict(win){const tot=LEVELS.reduce((a,l)=>a+(l.boss?MONS.nian.hp:l.list.length),0),done=Math.min(S.goalKills||0,tot)/tot*3+Math.min(S.chats,3);const lv=win?0:done>=3?1:2;
-  return{lv,label:['英文很好','英文中等','英文普通'][lv],txt:(VERDICT[S.cls]||VERDICT.office)[lv]}}
+  return{lv,label:['年獸剋星','街頭常客','最佳勇氣獎'][lv],txt:(VERDICT[S.cls]||VERDICT.office)[lv]}}
 function cardTitle(win){return verdict(win).txt}
 function _oldTitle(win){if(win&&S.kills&&S.voiceKills>=S.kills)return'金麥克風';if(S.foods.size>=6)return'夜市美食家';if(S.chats>=8)return'夜市社交王';if(win&&S.bitten===0)return'毫髮無傷';return win?'年獸剋星':'明年再戰'}
 function makeCard(win,ms){
